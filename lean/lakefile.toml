@@ -1,0 +1,18 @@
+name = "finite_simple_group_obstruction_forcing"
+version = "0.1.0"
+defaultTargets = ["AuditAll"]
+
+[[lean_lib]]
+name = "GroupCohomologyObstruction"
+
+[[lean_lib]]
+name = "ModularLatticeDiversity"
+
+[[lean_lib]]
+name = "BidirectionalForcingChisel"
+
+[[lean_lib]]
+name = "FiniteSimpleGroupWitnesses"
+
+[[lean_lib]]
+name = "AuditAll"

@@ -1,0 +1,2146 @@
+{
+  "groups": {
+    "V4_via_Q8": {
+      "description": "Abelian control (central-type pinch collapse)",
+      "cover_order": 8,
+      "center_order": 2,
+      "quotient_order": 4,
+      "cover_commutator_order": 2,
+      "cover_is_perfect": false,
+      "cocycle_audit": {
+        "quotient_order": 4,
+        "center_order": 2,
+        "cocycle_checks_passed": 64,
+        "commuting_pairs": 16,
+        "nontrivial_flux_pairs": 6,
+        "flux_gauge_invariant": true,
+        "total_conjugacy_classes_kG": 4,
+        "faithful_alpha_regular_classes": 1
+      },
+      "sectors": {
+        "sector_0_ord_1": {
+          "cocycle_order_m": 1,
+          "quotient_order": 4,
+          "degrees": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "r_alpha": 4,
+          "d_min": 1,
+          "d_max": 1,
+          "max_degree_rounding_err": 1.3322676295501878e-15,
+          "forcing": {
+            "G_order": 4,
+            "m": 1,
+            "r_alpha": 4,
+            "d_min": 1,
+            "d_max": 1,
+            "H_plancherel_bits": 2.0,
+            "H_uniform_r_bits": 2.0,
+            "r_alpha_ceiling_G_over_m2": 4,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 4.0,
+                "Phi_gamma": 2.0,
+                "Delta_gamma": 0.0,
+                "L1_local_floor": 2.0,
+                "L2_class_floor": 2.0,
+                "L_best_log2": 2.0,
+                "U_simplex_log2": 2.0,
+                "pinch_window_width_bits": 0.0,
+                "pinch_collapsed": true
+              },
+              "gamma_3.0": {
+                "S_gamma": 4.0,
+                "Phi_gamma": 2.0,
+                "Delta_gamma": 0.0,
+                "L1_local_floor": 2.0,
+                "L2_class_floor": 2.0,
+                "L_best_log2": 2.0,
+                "U_simplex_log2": 2.0,
+                "pinch_window_width_bits": 0.0,
+                "pinch_collapsed": true
+              },
+              "gamma_4.0": {
+                "S_gamma": 4.0,
+                "Phi_gamma": 2.0,
+                "Delta_gamma": 0.0,
+                "L1_local_floor": 2.0,
+                "L2_class_floor": 2.0,
+                "L_best_log2": 2.0,
+                "U_simplex_log2": 2.0,
+                "pinch_window_width_bits": 0.0,
+                "pinch_collapsed": true
+              }
+            }
+          }
+        },
+        "sector_1_ord_2": {
+          "cocycle_order_m": 2,
+          "quotient_order": 4,
+          "degrees": [
+            2
+          ],
+          "r_alpha": 1,
+          "d_min": 2,
+          "d_max": 2,
+          "max_degree_rounding_err": 1.3322676295501878e-15,
+          "forcing": {
+            "G_order": 4,
+            "m": 2,
+            "r_alpha": 1,
+            "d_min": 2,
+            "d_max": 2,
+            "H_plancherel_bits": 0.0,
+            "H_uniform_r_bits": 0.0,
+            "r_alpha_ceiling_G_over_m2": 1,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 4.756828,
+                "Phi_gamma": 2.25,
+                "Delta_gamma": 0.25,
+                "L1_local_floor": 2.25,
+                "L2_class_floor": 2.25,
+                "L_best_log2": 2.25,
+                "U_simplex_log2": 2.25,
+                "pinch_window_width_bits": 0.0,
+                "pinch_collapsed": true
+              },
+              "gamma_3.0": {
+                "S_gamma": 8.0,
+                "Phi_gamma": 3.0,
+                "Delta_gamma": 1.0,
+                "L1_local_floor": 3.0,
+                "L2_class_floor": 3.0,
+                "L_best_log2": 3.0,
+                "U_simplex_log2": 3.0,
+                "pinch_window_width_bits": 0.0,
+                "pinch_collapsed": true
+              },
+              "gamma_4.0": {
+                "S_gamma": 16.0,
+                "Phi_gamma": 4.0,
+                "Delta_gamma": 2.0,
+                "L1_local_floor": 4.0,
+                "L2_class_floor": 4.0,
+                "L_best_log2": 4.0,
+                "U_simplex_log2": 4.0,
+                "pinch_window_width_bits": 0.0,
+                "pinch_collapsed": true
+              }
+            }
+          }
+        }
+      },
+      "obstruction_comparisons": [
+        {
+          "sector": "sector_1_ord_2",
+          "m": 2,
+          "class_compression_kappa": 0.75,
+          "dH_plancherel_untwisted_minus_twisted": 2.0,
+          "dPhi_2.25_twisted_minus_untwisted": 0.25,
+          "dPhi_3.0_twisted_minus_untwisted": 1.0
+        }
+      ]
+    },
+    "C3xC3_via_Heis3": {
+      "description": "Abelian control (central-type pinch collapse)",
+      "cover_order": 27,
+      "center_order": 3,
+      "quotient_order": 9,
+      "cover_commutator_order": 3,
+      "cover_is_perfect": false,
+      "cocycle_audit": {
+        "quotient_order": 9,
+        "center_order": 3,
+        "cocycle_checks_passed": 729,
+        "commuting_pairs": 81,
+        "nontrivial_flux_pairs": 48,
+        "flux_gauge_invariant": true,
+        "total_conjugacy_classes_kG": 9,
+        "faithful_alpha_regular_classes": 1
+      },
+      "sectors": {
+        "sector_0_ord_1": {
+          "cocycle_order_m": 1,
+          "quotient_order": 9,
+          "degrees": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "r_alpha": 9,
+          "d_min": 1,
+          "d_max": 1,
+          "max_degree_rounding_err": 6.328271240363392e-15,
+          "forcing": {
+            "G_order": 9,
+            "m": 1,
+            "r_alpha": 9,
+            "d_min": 1,
+            "d_max": 1,
+            "H_plancherel_bits": 3.169925,
+            "H_uniform_r_bits": 3.169925,
+            "r_alpha_ceiling_G_over_m2": 9,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 9.0,
+                "Phi_gamma": 3.169925,
+                "Delta_gamma": 0.0,
+                "L1_local_floor": 3.169925,
+                "L2_class_floor": 3.169925,
+                "L_best_log2": 3.169925,
+                "U_simplex_log2": 3.169925,
+                "pinch_window_width_bits": 0.0,
+                "pinch_collapsed": true
+              },
+              "gamma_3.0": {
+                "S_gamma": 9.0,
+                "Phi_gamma": 3.169925,
+                "Delta_gamma": 0.0,
+                "L1_local_floor": 3.169925,
+                "L2_class_floor": 3.169925,
+                "L_best_log2": 3.169925,
+                "U_simplex_log2": 3.169925,
+                "pinch_window_width_bits": 0.0,
+                "pinch_collapsed": true
+              },
+              "gamma_4.0": {
+                "S_gamma": 9.0,
+                "Phi_gamma": 3.169925,
+                "Delta_gamma": 0.0,
+                "L1_local_floor": 3.169925,
+                "L2_class_floor": 3.169925,
+                "L_best_log2": 3.169925,
+                "U_simplex_log2": 3.169925,
+                "pinch_window_width_bits": 0.0,
+                "pinch_collapsed": true
+              }
+            }
+          }
+        },
+        "sector_1_ord_3": {
+          "cocycle_order_m": 3,
+          "quotient_order": 9,
+          "degrees": [
+            3
+          ],
+          "r_alpha": 1,
+          "d_min": 3,
+          "d_max": 3,
+          "max_degree_rounding_err": 6.328271240363392e-15,
+          "forcing": {
+            "G_order": 9,
+            "m": 3,
+            "r_alpha": 1,
+            "d_min": 3,
+            "d_max": 3,
+            "H_plancherel_bits": 0.0,
+            "H_uniform_r_bits": 0.0,
+            "r_alpha_ceiling_G_over_m2": 1,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 11.844666,
+                "Phi_gamma": 3.566166,
+                "Delta_gamma": 0.396241,
+                "L1_local_floor": 3.566166,
+                "L2_class_floor": 3.566166,
+                "L_best_log2": 3.566166,
+                "U_simplex_log2": 3.566166,
+                "pinch_window_width_bits": 0.0,
+                "pinch_collapsed": true
+              },
+              "gamma_3.0": {
+                "S_gamma": 27.0,
+                "Phi_gamma": 4.754888,
+                "Delta_gamma": 1.584963,
+                "L1_local_floor": 4.754888,
+                "L2_class_floor": 4.754888,
+                "L_best_log2": 4.754888,
+                "U_simplex_log2": 4.754888,
+                "pinch_window_width_bits": 0.0,
+                "pinch_collapsed": true
+              },
+              "gamma_4.0": {
+                "S_gamma": 81.0,
+                "Phi_gamma": 6.33985,
+                "Delta_gamma": 3.169925,
+                "L1_local_floor": 6.33985,
+                "L2_class_floor": 6.33985,
+                "L_best_log2": 6.33985,
+                "U_simplex_log2": 6.33985,
+                "pinch_window_width_bits": 0.0,
+                "pinch_collapsed": true
+              }
+            }
+          }
+        },
+        "sector_2_ord_3": {
+          "cocycle_order_m": 3,
+          "quotient_order": 9,
+          "degrees": [
+            3
+          ],
+          "r_alpha": 1,
+          "d_min": 3,
+          "d_max": 3,
+          "max_degree_rounding_err": 6.328271240363392e-15,
+          "forcing": {
+            "G_order": 9,
+            "m": 3,
+            "r_alpha": 1,
+            "d_min": 3,
+            "d_max": 3,
+            "H_plancherel_bits": 0.0,
+            "H_uniform_r_bits": 0.0,
+            "r_alpha_ceiling_G_over_m2": 1,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 11.844666,
+                "Phi_gamma": 3.566166,
+                "Delta_gamma": 0.396241,
+                "L1_local_floor": 3.566166,
+                "L2_class_floor": 3.566166,
+                "L_best_log2": 3.566166,
+                "U_simplex_log2": 3.566166,
+                "pinch_window_width_bits": 0.0,
+                "pinch_collapsed": true
+              },
+              "gamma_3.0": {
+                "S_gamma": 27.0,
+                "Phi_gamma": 4.754888,
+                "Delta_gamma": 1.584963,
+                "L1_local_floor": 4.754888,
+                "L2_class_floor": 4.754888,
+                "L_best_log2": 4.754888,
+                "U_simplex_log2": 4.754888,
+                "pinch_window_width_bits": 0.0,
+                "pinch_collapsed": true
+              },
+              "gamma_4.0": {
+                "S_gamma": 81.0,
+                "Phi_gamma": 6.33985,
+                "Delta_gamma": 3.169925,
+                "L1_local_floor": 6.33985,
+                "L2_class_floor": 6.33985,
+                "L_best_log2": 6.33985,
+                "U_simplex_log2": 6.33985,
+                "pinch_window_width_bits": 0.0,
+                "pinch_collapsed": true
+              }
+            }
+          }
+        }
+      },
+      "obstruction_comparisons": [
+        {
+          "sector": "sector_1_ord_3",
+          "m": 3,
+          "class_compression_kappa": 0.888889,
+          "dH_plancherel_untwisted_minus_twisted": 3.169925,
+          "dPhi_2.25_twisted_minus_untwisted": 0.396241,
+          "dPhi_3.0_twisted_minus_untwisted": 1.584963
+        },
+        {
+          "sector": "sector_2_ord_3",
+          "m": 3,
+          "class_compression_kappa": 0.888889,
+          "dH_plancherel_untwisted_minus_twisted": 3.169925,
+          "dPhi_2.25_twisted_minus_untwisted": 0.396241,
+          "dPhi_3.0_twisted_minus_untwisted": 1.584963
+        }
+      ]
+    },
+    "S4_via_GL2F3": {
+      "description": "Non-abelian solvable control",
+      "cover_order": 48,
+      "center_order": 2,
+      "quotient_order": 24,
+      "cover_commutator_order": 24,
+      "cover_is_perfect": false,
+      "cocycle_audit": {
+        "quotient_order": 24,
+        "center_order": 2,
+        "cocycle_checks_passed": 13824,
+        "commuting_pairs": 120,
+        "nontrivial_flux_pairs": 24,
+        "flux_gauge_invariant": true,
+        "total_conjugacy_classes_kG": 5,
+        "faithful_alpha_regular_classes": 3
+      },
+      "sectors": {
+        "sector_0_ord_1": {
+          "cocycle_order_m": 1,
+          "quotient_order": 24,
+          "degrees": [
+            1,
+            1,
+            2,
+            3,
+            3
+          ],
+          "r_alpha": 5,
+          "d_min": 1,
+          "d_max": 3,
+          "max_degree_rounding_err": 2.6645352591003757e-15,
+          "forcing": {
+            "G_order": 24,
+            "m": 1,
+            "r_alpha": 5,
+            "d_min": 1,
+            "d_max": 3,
+            "H_plancherel_bits": 1.874185,
+            "H_uniform_r_bits": 2.321928,
+            "r_alpha_ceiling_G_over_m2": 24,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 30.446161,
+                "Phi_gamma": 4.928188,
+                "Delta_gamma": 0.343226,
+                "L1_local_floor": 4.584963,
+                "L2_class_floor": 4.867842,
+                "L_best_log2": 4.867842,
+                "U_simplex_log2": 5.048075,
+                "pinch_window_width_bits": 0.180233,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 64.0,
+                "Phi_gamma": 6.0,
+                "Delta_gamma": 1.415037,
+                "L1_local_floor": 4.584963,
+                "L2_class_floor": 5.71648,
+                "L_best_log2": 5.71648,
+                "U_simplex_log2": 6.54601,
+                "pinch_window_width_bits": 0.829531,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 180.0,
+                "Phi_gamma": 7.491853,
+                "Delta_gamma": 2.906891,
+                "L1_local_floor": 4.584963,
+                "L2_class_floor": 6.847997,
+                "L_best_log2": 6.847997,
+                "U_simplex_log2": 8.658211,
+                "pinch_window_width_bits": 1.810215,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        },
+        "sector_1_ord_2": {
+          "cocycle_order_m": 2,
+          "quotient_order": 24,
+          "degrees": [
+            2,
+            2,
+            4
+          ],
+          "r_alpha": 3,
+          "d_min": 2,
+          "d_max": 4,
+          "max_degree_rounding_err": 2.6645352591003757e-15,
+          "forcing": {
+            "G_order": 24,
+            "m": 2,
+            "r_alpha": 3,
+            "d_min": 2,
+            "d_max": 4,
+            "H_plancherel_bits": 1.251629,
+            "H_uniform_r_bits": 1.584963,
+            "r_alpha_ceiling_G_over_m2": 6,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 32.141074,
+                "Phi_gamma": 5.006346,
+                "Delta_gamma": 0.421384,
+                "L1_local_floor": 4.834963,
+                "L2_class_floor": 4.959963,
+                "L_best_log2": 4.959963,
+                "U_simplex_log2": 5.006346,
+                "pinch_window_width_bits": 0.046384,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 80.0,
+                "Phi_gamma": 6.321928,
+                "Delta_gamma": 1.736966,
+                "L1_local_floor": 5.584963,
+                "L2_class_floor": 6.084963,
+                "L_best_log2": 6.084963,
+                "U_simplex_log2": 6.321928,
+                "pinch_window_width_bits": 0.236966,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 288.0,
+                "Phi_gamma": 8.169925,
+                "Delta_gamma": 3.584963,
+                "L1_local_floor": 6.584963,
+                "L2_class_floor": 7.584963,
+                "L_best_log2": 7.584963,
+                "U_simplex_log2": 8.169925,
+                "pinch_window_width_bits": 0.584963,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        }
+      },
+      "obstruction_comparisons": [
+        {
+          "sector": "sector_1_ord_2",
+          "m": 2,
+          "class_compression_kappa": 0.4,
+          "dH_plancherel_untwisted_minus_twisted": 0.622556,
+          "dPhi_2.25_twisted_minus_untwisted": 0.078158,
+          "dPhi_3.0_twisted_minus_untwisted": 0.321928
+        }
+      ]
+    },
+    "A5_via_SL2F5": {
+      "description": "Finite simple group A_5 = PSL(2,5), M=Z_2",
+      "cover_order": 120,
+      "center_order": 2,
+      "quotient_order": 60,
+      "cover_commutator_order": 120,
+      "cover_is_perfect": true,
+      "cocycle_audit": {
+        "quotient_order": 60,
+        "center_order": 2,
+        "cocycle_checks_passed": 2000,
+        "commuting_pairs": 300,
+        "nontrivial_flux_pairs": 30,
+        "flux_gauge_invariant": true,
+        "total_conjugacy_classes_kG": 5,
+        "faithful_alpha_regular_classes": 4
+      },
+      "sectors": {
+        "sector_0_ord_1": {
+          "cocycle_order_m": 1,
+          "quotient_order": 60,
+          "degrees": [
+            1,
+            3,
+            3,
+            4,
+            5
+          ],
+          "r_alpha": 5,
+          "d_min": 1,
+          "d_max": 5,
+          "max_degree_rounding_err": 1.163513729807164e-13,
+          "forcing": {
+            "G_order": 60,
+            "m": 1,
+            "r_alpha": 5,
+            "d_min": 1,
+            "d_max": 5,
+            "H_plancherel_bits": 1.954306,
+            "H_uniform_r_bits": 2.321928,
+            "r_alpha_ceiling_G_over_m2": 60,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 84.700469,
+                "Phi_gamma": 6.404298,
+                "Delta_gamma": 0.497407,
+                "L1_local_floor": 5.906891,
+                "L2_class_floor": 6.355011,
+                "L_best_log2": 6.355011,
+                "U_simplex_log2": 6.594271,
+                "pinch_window_width_bits": 0.239261,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 244.0,
+                "Phi_gamma": 7.930737,
+                "Delta_gamma": 2.023847,
+                "L1_local_floor": 5.906891,
+                "L2_class_floor": 7.699372,
+                "L_best_log2": 7.699372,
+                "U_simplex_log2": 8.724738,
+                "pinch_window_width_bits": 1.025366,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 1044.0,
+                "Phi_gamma": 10.027906,
+                "Delta_gamma": 4.121015,
+                "L1_local_floor": 5.906891,
+                "L2_class_floor": 9.491853,
+                "L_best_log2": 9.491853,
+                "U_simplex_log2": 11.616549,
+                "pinch_window_width_bits": 2.124696,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        },
+        "sector_1_ord_2": {
+          "cocycle_order_m": 2,
+          "quotient_order": 60,
+          "degrees": [
+            2,
+            2,
+            4,
+            6
+          ],
+          "r_alpha": 4,
+          "d_min": 2,
+          "d_max": 6,
+          "max_degree_rounding_err": 1.163513729807164e-13,
+          "forcing": {
+            "G_order": 60,
+            "m": 2,
+            "r_alpha": 4,
+            "d_min": 2,
+            "d_max": 6,
+            "H_plancherel_bits": 1.471602,
+            "H_uniform_r_bits": 2.0,
+            "r_alpha_ceiling_G_over_m2": 15,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 88.484119,
+                "Phi_gamma": 6.467347,
+                "Delta_gamma": 0.560456,
+                "L1_local_floor": 6.156891,
+                "L2_class_floor": 6.395252,
+                "L_best_log2": 6.395252,
+                "U_simplex_log2": 6.525837,
+                "pinch_window_width_bits": 0.130585,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 296.0,
+                "Phi_gamma": 8.209453,
+                "Delta_gamma": 2.302563,
+                "L1_local_floor": 6.906891,
+                "L2_class_floor": 7.860336,
+                "L_best_log2": 7.860336,
+                "U_simplex_log2": 8.477976,
+                "pinch_window_width_bits": 0.61764,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 1584.0,
+                "Phi_gamma": 10.629357,
+                "Delta_gamma": 4.722466,
+                "L1_local_floor": 7.906891,
+                "L2_class_floor": 9.813781,
+                "L_best_log2": 9.813781,
+                "U_simplex_log2": 11.199672,
+                "pinch_window_width_bits": 1.385891,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        }
+      },
+      "obstruction_comparisons": [
+        {
+          "sector": "sector_1_ord_2",
+          "m": 2,
+          "class_compression_kappa": 0.2,
+          "dH_plancherel_untwisted_minus_twisted": 0.482704,
+          "dPhi_2.25_twisted_minus_untwisted": 0.063049,
+          "dPhi_3.0_twisted_minus_untwisted": 0.278716
+        }
+      ]
+    },
+    "PSL2_7_via_SL2F7": {
+      "description": "Finite simple group PSL(2,7) = Aut(Fano), M=Z_2",
+      "cover_order": 336,
+      "center_order": 2,
+      "quotient_order": 168,
+      "cover_commutator_order": 336,
+      "cover_is_perfect": true,
+      "cocycle_audit": {
+        "quotient_order": 168,
+        "center_order": 2,
+        "cocycle_checks_passed": 2000,
+        "commuting_pairs": 1008,
+        "nontrivial_flux_pairs": 84,
+        "flux_gauge_invariant": true,
+        "total_conjugacy_classes_kG": 6,
+        "faithful_alpha_regular_classes": 5
+      },
+      "sectors": {
+        "sector_0_ord_1": {
+          "cocycle_order_m": 1,
+          "quotient_order": 168,
+          "degrees": [
+            1,
+            3,
+            3,
+            6,
+            7,
+            8
+          ],
+          "r_alpha": 6,
+          "d_min": 1,
+          "d_max": 8,
+          "max_degree_rounding_err": 9.769962616701378e-15,
+          "forcing": {
+            "G_order": 168,
+            "m": 1,
+            "r_alpha": 6,
+            "d_min": 1,
+            "d_max": 8,
+            "H_plancherel_bits": 2.021504,
+            "H_uniform_r_bits": 2.584963,
+            "r_alpha_ceiling_G_over_m2": 168,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 268.36937,
+                "Phi_gamma": 8.068076,
+                "Delta_gamma": 0.675759,
+                "L1_local_floor": 7.392317,
+                "L2_class_floor": 7.993237,
+                "L_best_log2": 7.993237,
+                "U_simplex_log2": 8.290543,
+                "pinch_window_width_bits": 0.297306,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 1126.0,
+                "Phi_gamma": 10.136991,
+                "Delta_gamma": 2.744674,
+                "L1_local_floor": 7.392317,
+                "L2_class_floor": 9.795995,
+                "L_best_log2": 9.795995,
+                "U_simplex_log2": 11.026554,
+                "pinch_window_width_bits": 1.230559,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 7956.0,
+                "Phi_gamma": 12.957828,
+                "Delta_gamma": 5.56551,
+                "L1_local_floor": 7.392317,
+                "L2_class_floor": 12.199672,
+                "L_best_log2": 12.199672,
+                "U_simplex_log2": 14.697728,
+                "pinch_window_width_bits": 2.498055,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        },
+        "sector_1_ord_2": {
+          "cocycle_order_m": 2,
+          "quotient_order": 168,
+          "degrees": [
+            4,
+            4,
+            6,
+            6,
+            8
+          ],
+          "r_alpha": 5,
+          "d_min": 4,
+          "d_max": 8,
+          "max_degree_rounding_err": 9.769962616701378e-15,
+          "forcing": {
+            "G_order": 168,
+            "m": 2,
+            "r_alpha": 5,
+            "d_min": 4,
+            "d_max": 8,
+            "H_plancherel_bits": 2.129016,
+            "H_uniform_r_bits": 2.321928,
+            "r_alpha_ceiling_G_over_m2": 42,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 265.575665,
+                "Phi_gamma": 8.052979,
+                "Delta_gamma": 0.660662,
+                "L1_local_floor": 7.642317,
+                "L2_class_floor": 8.026116,
+                "L_best_log2": 8.026116,
+                "U_simplex_log2": 8.247214,
+                "pinch_window_width_bits": 0.221098,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 1072.0,
+                "Phi_gamma": 10.066089,
+                "Delta_gamma": 2.673772,
+                "L1_local_floor": 8.392317,
+                "L2_class_floor": 9.927512,
+                "L_best_log2": 9.927512,
+                "U_simplex_log2": 10.896319,
+                "pinch_window_width_bits": 0.968807,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 7200.0,
+                "Phi_gamma": 12.813781,
+                "Delta_gamma": 5.421464,
+                "L1_local_floor": 9.392317,
+                "L2_class_floor": 12.462707,
+                "L_best_log2": 12.462707,
+                "U_simplex_log2": 14.499846,
+                "pinch_window_width_bits": 2.037139,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        }
+      },
+      "obstruction_comparisons": [
+        {
+          "sector": "sector_1_ord_2",
+          "m": 2,
+          "class_compression_kappa": 0.166667,
+          "dH_plancherel_untwisted_minus_twisted": -0.107512,
+          "dPhi_2.25_twisted_minus_untwisted": -0.015097,
+          "dPhi_3.0_twisted_minus_untwisted": -0.070902
+        }
+      ]
+    },
+    "PSL2_8_via_SL2F8": {
+      "description": "Finite simple group PSL(2,8) (char 2, M=1 control)",
+      "cover_order": 504,
+      "center_order": 1,
+      "quotient_order": 504,
+      "cover_commutator_order": 504,
+      "cover_is_perfect": true,
+      "cocycle_audit": {
+        "quotient_order": 504,
+        "center_order": 1,
+        "cocycle_checks_passed": 2000,
+        "commuting_pairs": 4536,
+        "nontrivial_flux_pairs": 0,
+        "flux_gauge_invariant": true,
+        "total_conjugacy_classes_kG": 9,
+        "faithful_alpha_regular_classes": 9
+      },
+      "sectors": {
+        "sector_0_ord_1": {
+          "cocycle_order_m": 1,
+          "quotient_order": 504,
+          "degrees": [
+            1,
+            7,
+            7,
+            7,
+            7,
+            8,
+            9,
+            9,
+            9
+          ],
+          "r_alpha": 9,
+          "d_min": 1,
+          "d_max": 9,
+          "max_degree_rounding_err": 4.3520742565306136e-14,
+          "forcing": {
+            "G_order": 504,
+            "m": 1,
+            "r_alpha": 9,
+            "d_min": 1,
+            "d_max": 9,
+            "H_plancherel_bits": 2.975163,
+            "H_uniform_r_bits": 3.169925,
+            "r_alpha_ceiling_G_over_m2": 504,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 848.332093,
+                "Phi_gamma": 9.728485,
+                "Delta_gamma": 0.751205,
+                "L1_local_floor": 8.97728,
+                "L2_class_floor": 9.703199,
+                "L_best_log2": 9.703199,
+                "U_simplex_log2": 10.084143,
+                "pinch_window_width_bits": 0.380943,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 4072.0,
+                "Phi_gamma": 11.991522,
+                "Delta_gamma": 3.014242,
+                "L1_local_floor": 8.97728,
+                "L2_class_floor": 11.880957,
+                "L_best_log2": 11.880957,
+                "U_simplex_log2": 13.432339,
+                "pinch_window_width_bits": 1.551382,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 33384.0,
+                "Phi_gamma": 15.026869,
+                "Delta_gamma": 6.049589,
+                "L1_local_floor": 8.97728,
+                "L2_class_floor": 14.784635,
+                "L_best_log2": 14.784635,
+                "U_simplex_log2": 17.90844,
+                "pinch_window_width_bits": 3.123805,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        }
+      },
+      "obstruction_comparisons": []
+    },
+    "A6_via_SL2F9_2A6": {
+      "description": "Finite simple group A_6 = PSL(2,9), 2-part of M=Z_6",
+      "cover_order": 720,
+      "center_order": 2,
+      "quotient_order": 360,
+      "cover_commutator_order": 720,
+      "cover_is_perfect": true,
+      "cocycle_audit": {
+        "quotient_order": 360,
+        "center_order": 2,
+        "cocycle_checks_passed": 2000,
+        "commuting_pairs": 2520,
+        "nontrivial_flux_pairs": 180,
+        "flux_gauge_invariant": true,
+        "total_conjugacy_classes_kG": 7,
+        "faithful_alpha_regular_classes": 6
+      },
+      "sectors": {
+        "sector_0_ord_1": {
+          "cocycle_order_m": 1,
+          "quotient_order": 360,
+          "degrees": [
+            1,
+            5,
+            5,
+            8,
+            8,
+            9,
+            10
+          ],
+          "r_alpha": 7,
+          "d_min": 1,
+          "d_max": 10,
+          "max_degree_rounding_err": 5.009326287108706e-13,
+          "forcing": {
+            "G_order": 360,
+            "m": 1,
+            "r_alpha": 7,
+            "d_min": 1,
+            "d_max": 10,
+            "H_plancherel_bits": 2.441558,
+            "H_uniform_r_bits": 2.807355,
+            "r_alpha_ceiling_G_over_m2": 360,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 609.160978,
+                "Phi_gamma": 9.25068,
+                "Delta_gamma": 0.758827,
+                "L1_local_floor": 8.491853,
+                "L2_class_floor": 9.202415,
+                "L_best_log2": 9.202415,
+                "U_simplex_log2": 9.53775,
+                "pinch_window_width_bits": 0.335334,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 3004.0,
+                "Phi_gamma": 11.552669,
+                "Delta_gamma": 3.060816,
+                "L1_local_floor": 8.491853,
+                "L2_class_floor": 11.334102,
+                "L_best_log2": 11.334102,
+                "U_simplex_log2": 12.702707,
+                "pinch_window_width_bits": 1.368605,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 26004.0,
+                "Phi_gamma": 14.666446,
+                "Delta_gamma": 6.174593,
+                "L1_local_floor": 8.491853,
+                "L2_class_floor": 14.176351,
+                "L_best_log2": 14.176351,
+                "U_simplex_log2": 16.93528,
+                "pinch_window_width_bits": 2.758929,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        },
+        "sector_1_ord_2": {
+          "cocycle_order_m": 2,
+          "quotient_order": 360,
+          "degrees": [
+            4,
+            4,
+            8,
+            8,
+            10,
+            10
+          ],
+          "r_alpha": 6,
+          "d_min": 4,
+          "d_max": 10,
+          "max_degree_rounding_err": 5.009326287108706e-13,
+          "forcing": {
+            "G_order": 360,
+            "m": 2,
+            "r_alpha": 6,
+            "d_min": 4,
+            "d_max": 10,
+            "H_plancherel_bits": 2.311933,
+            "H_uniform_r_bits": 2.584963,
+            "r_alpha_ceiling_G_over_m2": 90,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 616.180198,
+                "Phi_gamma": 9.267209,
+                "Delta_gamma": 0.775355,
+                "L1_local_floor": 8.741853,
+                "L2_class_floor": 9.230214,
+                "L_best_log2": 9.230214,
+                "U_simplex_log2": 9.508463,
+                "pinch_window_width_bits": 0.278249,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 3152.0,
+                "Phi_gamma": 11.622052,
+                "Delta_gamma": 3.130199,
+                "L1_local_floor": 9.491853,
+                "L2_class_floor": 11.445298,
+                "L_best_log2": 11.445298,
+                "U_simplex_log2": 12.623262,
+                "pinch_window_width_bits": 1.177964,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 28704.0,
+                "Phi_gamma": 14.808964,
+                "Delta_gamma": 6.317111,
+                "L1_local_floor": 10.491853,
+                "L2_class_floor": 14.398744,
+                "L_best_log2": 14.398744,
+                "U_simplex_log2": 16.81978,
+                "pinch_window_width_bits": 2.421036,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        }
+      },
+      "obstruction_comparisons": [
+        {
+          "sector": "sector_1_ord_2",
+          "m": 2,
+          "class_compression_kappa": 0.142857,
+          "dH_plancherel_untwisted_minus_twisted": 0.129625,
+          "dPhi_2.25_twisted_minus_untwisted": 0.016529,
+          "dPhi_3.0_twisted_minus_untwisted": 0.069383
+        }
+      ]
+    },
+    "A6_via_Valentiner_3A6": {
+      "description": "Finite simple group A_6, 3-part of M=Z_6",
+      "cover_order": 1080,
+      "center_order": 3,
+      "quotient_order": 360,
+      "cover_commutator_order": 1080,
+      "cover_is_perfect": true,
+      "cocycle_audit": {
+        "quotient_order": 360,
+        "center_order": 3,
+        "cocycle_checks_passed": 2000,
+        "commuting_pairs": 2520,
+        "nontrivial_flux_pairs": 480,
+        "flux_gauge_invariant": true,
+        "total_conjugacy_classes_kG": 7,
+        "faithful_alpha_regular_classes": 5
+      },
+      "sectors": {
+        "sector_0_ord_1": {
+          "cocycle_order_m": 1,
+          "quotient_order": 360,
+          "degrees": [
+            1,
+            5,
+            5,
+            8,
+            8,
+            9,
+            10
+          ],
+          "r_alpha": 7,
+          "d_min": 1,
+          "d_max": 10,
+          "max_degree_rounding_err": 7.549516567451064e-14,
+          "forcing": {
+            "G_order": 360,
+            "m": 1,
+            "r_alpha": 7,
+            "d_min": 1,
+            "d_max": 10,
+            "H_plancherel_bits": 2.441558,
+            "H_uniform_r_bits": 2.807355,
+            "r_alpha_ceiling_G_over_m2": 360,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 609.160978,
+                "Phi_gamma": 9.25068,
+                "Delta_gamma": 0.758827,
+                "L1_local_floor": 8.491853,
+                "L2_class_floor": 9.202415,
+                "L_best_log2": 9.202415,
+                "U_simplex_log2": 9.53775,
+                "pinch_window_width_bits": 0.335334,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 3004.0,
+                "Phi_gamma": 11.552669,
+                "Delta_gamma": 3.060816,
+                "L1_local_floor": 8.491853,
+                "L2_class_floor": 11.334102,
+                "L_best_log2": 11.334102,
+                "U_simplex_log2": 12.702707,
+                "pinch_window_width_bits": 1.368605,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 26004.0,
+                "Phi_gamma": 14.666446,
+                "Delta_gamma": 6.174593,
+                "L1_local_floor": 8.491853,
+                "L2_class_floor": 14.176351,
+                "L_best_log2": 14.176351,
+                "U_simplex_log2": 16.93528,
+                "pinch_window_width_bits": 2.758929,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        },
+        "sector_1_ord_3": {
+          "cocycle_order_m": 3,
+          "quotient_order": 360,
+          "degrees": [
+            3,
+            3,
+            6,
+            9,
+            15
+          ],
+          "r_alpha": 5,
+          "d_min": 3,
+          "d_max": 15,
+          "max_degree_rounding_err": 7.549516567451064e-14,
+          "forcing": {
+            "G_order": 360,
+            "m": 3,
+            "r_alpha": 5,
+            "d_min": 3,
+            "d_max": 15,
+            "H_plancherel_bits": 1.506285,
+            "H_uniform_r_bits": 2.321928,
+            "r_alpha_ceiling_G_over_m2": 40,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 663.126169,
+                "Phi_gamma": 9.37314,
+                "Delta_gamma": 0.881286,
+                "L1_local_floor": 8.888094,
+                "L2_class_floor": 9.263094,
+                "L_best_log2": 9.263094,
+                "U_simplex_log2": 9.481281,
+                "pinch_window_width_bits": 0.218187,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 4374.0,
+                "Phi_gamma": 12.094738,
+                "Delta_gamma": 3.602884,
+                "L1_local_floor": 10.076816,
+                "L2_class_floor": 11.576816,
+                "L_best_log2": 11.576816,
+                "U_simplex_log2": 12.536247,
+                "pinch_window_width_bits": 0.959432,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 58644.0,
+                "Phi_gamma": 15.839696,
+                "Delta_gamma": 7.347843,
+                "L1_local_floor": 11.661778,
+                "L2_class_floor": 14.661778,
+                "L_best_log2": 14.661778,
+                "U_simplex_log2": 16.684146,
+                "pinch_window_width_bits": 2.022368,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        },
+        "sector_2_ord_3": {
+          "cocycle_order_m": 3,
+          "quotient_order": 360,
+          "degrees": [
+            3,
+            3,
+            6,
+            9,
+            15
+          ],
+          "r_alpha": 5,
+          "d_min": 3,
+          "d_max": 15,
+          "max_degree_rounding_err": 7.549516567451064e-14,
+          "forcing": {
+            "G_order": 360,
+            "m": 3,
+            "r_alpha": 5,
+            "d_min": 3,
+            "d_max": 15,
+            "H_plancherel_bits": 1.506285,
+            "H_uniform_r_bits": 2.321928,
+            "r_alpha_ceiling_G_over_m2": 40,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 663.126169,
+                "Phi_gamma": 9.37314,
+                "Delta_gamma": 0.881286,
+                "L1_local_floor": 8.888094,
+                "L2_class_floor": 9.263094,
+                "L_best_log2": 9.263094,
+                "U_simplex_log2": 9.481281,
+                "pinch_window_width_bits": 0.218187,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 4374.0,
+                "Phi_gamma": 12.094738,
+                "Delta_gamma": 3.602884,
+                "L1_local_floor": 10.076816,
+                "L2_class_floor": 11.576816,
+                "L_best_log2": 11.576816,
+                "U_simplex_log2": 12.536247,
+                "pinch_window_width_bits": 0.959432,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 58644.0,
+                "Phi_gamma": 15.839696,
+                "Delta_gamma": 7.347843,
+                "L1_local_floor": 11.661778,
+                "L2_class_floor": 14.661778,
+                "L_best_log2": 14.661778,
+                "U_simplex_log2": 16.684146,
+                "pinch_window_width_bits": 2.022368,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        }
+      },
+      "obstruction_comparisons": [
+        {
+          "sector": "sector_1_ord_3",
+          "m": 3,
+          "class_compression_kappa": 0.285714,
+          "dH_plancherel_untwisted_minus_twisted": 0.935273,
+          "dPhi_2.25_twisted_minus_untwisted": 0.12246,
+          "dPhi_3.0_twisted_minus_untwisted": 0.542069
+        },
+        {
+          "sector": "sector_2_ord_3",
+          "m": 3,
+          "class_compression_kappa": 0.285714,
+          "dH_plancherel_untwisted_minus_twisted": 0.935273,
+          "dPhi_2.25_twisted_minus_untwisted": 0.12246,
+          "dPhi_3.0_twisted_minus_untwisted": 0.542069
+        }
+      ]
+    },
+    "PSL2_11_via_SL2F11": {
+      "description": "Finite simple group PSL(2,11), M=Z_2",
+      "cover_order": 1320,
+      "center_order": 2,
+      "quotient_order": 660,
+      "cover_commutator_order": 1320,
+      "cover_is_perfect": true,
+      "cocycle_audit": {
+        "quotient_order": 660,
+        "center_order": 2,
+        "cocycle_checks_passed": 2000,
+        "commuting_pairs": 5280,
+        "nontrivial_flux_pairs": 330,
+        "flux_gauge_invariant": true,
+        "total_conjugacy_classes_kG": 8,
+        "faithful_alpha_regular_classes": 7
+      },
+      "sectors": {
+        "sector_0_ord_1": {
+          "cocycle_order_m": 1,
+          "quotient_order": 660,
+          "degrees": [
+            1,
+            5,
+            5,
+            10,
+            10,
+            11,
+            12,
+            12
+          ],
+          "r_alpha": 8,
+          "d_min": 1,
+          "d_max": 12,
+          "max_degree_rounding_err": 1.1813661160431366e-11,
+          "forcing": {
+            "G_order": 660,
+            "m": 1,
+            "r_alpha": 8,
+            "d_min": 1,
+            "d_max": 12,
+            "H_plancherel_bits": 2.604072,
+            "H_uniform_r_bits": 3.0,
+            "r_alpha_ceiling_G_over_m2": 660,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 1187.812115,
+                "Phi_gamma": 10.214091,
+                "Delta_gamma": 0.847769,
+                "L1_local_floor": 9.366322,
+                "L2_class_floor": 10.162112,
+                "L_best_log2": 10.162112,
+                "U_simplex_log2": 10.526669,
+                "pinch_window_width_bits": 0.364556,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 7038.0,
+                "Phi_gamma": 12.78095,
+                "Delta_gamma": 3.414628,
+                "L1_local_floor": 9.366322,
+                "L2_class_floor": 12.549483,
+                "L_best_log2": 12.549483,
+                "U_simplex_log2": 14.027014,
+                "pinch_window_width_bits": 1.477531,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 77364.0,
+                "Phi_gamma": 16.239375,
+                "Delta_gamma": 6.873053,
+                "L1_local_floor": 9.366322,
+                "L2_class_floor": 15.732644,
+                "L_best_log2": 15.732644,
+                "U_simplex_log2": 18.701902,
+                "pinch_window_width_bits": 2.969258,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        },
+        "sector_1_ord_2": {
+          "cocycle_order_m": 2,
+          "quotient_order": 660,
+          "degrees": [
+            6,
+            6,
+            10,
+            10,
+            10,
+            12,
+            12
+          ],
+          "r_alpha": 7,
+          "d_min": 6,
+          "d_max": 12,
+          "max_degree_rounding_err": 1.1813661160431366e-11,
+          "forcing": {
+            "G_order": 660,
+            "m": 2,
+            "r_alpha": 7,
+            "d_min": 6,
+            "d_max": 12,
+            "H_plancherel_bits": 2.653701,
+            "H_uniform_r_bits": 2.807355,
+            "r_alpha_ceiling_G_over_m2": 165,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 1182.198312,
+                "Phi_gamma": 10.207256,
+                "Delta_gamma": 0.840934,
+                "L1_local_floor": 9.616322,
+                "L2_class_floor": 10.186193,
+                "L_best_log2": 10.186193,
+                "U_simplex_log2": 10.505598,
+                "pinch_window_width_bits": 0.319405,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 6888.0,
+                "Phi_gamma": 12.749869,
+                "Delta_gamma": 3.383547,
+                "L1_local_floor": 10.366322,
+                "L2_class_floor": 12.645806,
+                "L_best_log2": 12.645806,
+                "U_simplex_log2": 13.973635,
+                "pinch_window_width_bits": 1.32783,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 74064.0,
+                "Phi_gamma": 16.176485,
+                "Delta_gamma": 6.810163,
+                "L1_local_floor": 11.366322,
+                "L2_class_floor": 15.92529,
+                "L_best_log2": 15.92529,
+                "U_simplex_log2": 18.626108,
+                "pinch_window_width_bits": 2.700819,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        }
+      },
+      "obstruction_comparisons": [
+        {
+          "sector": "sector_1_ord_2",
+          "m": 2,
+          "class_compression_kappa": 0.125,
+          "dH_plancherel_untwisted_minus_twisted": -0.049629,
+          "dPhi_2.25_twisted_minus_untwisted": -0.006835,
+          "dPhi_3.0_twisted_minus_untwisted": -0.031081
+        }
+      ]
+    },
+    "A6_universal_6A6": {
+      "description": "Finite simple group A_6 = PSL(2,9), FULL universal Schur cover 6.A_6 (M = Z_6, all 4 orders m=1,2,3,6)",
+      "cover_order": 2160,
+      "center_order": 6,
+      "quotient_order": 360,
+      "cover_commutator_order": 2160,
+      "cover_is_perfect": true,
+      "cocycle_audit": {
+        "quotient_order": 360,
+        "center_order": 6,
+        "cocycle_checks_passed": 2000,
+        "commuting_pairs": 2520,
+        "nontrivial_flux_pairs": 660,
+        "flux_gauge_invariant": true,
+        "total_conjugacy_classes_kG": 7,
+        "faithful_alpha_regular_classes": 4
+      },
+      "sectors": {
+        "sector_0_ord_1": {
+          "cocycle_order_m": 1,
+          "quotient_order": 360,
+          "degrees": [
+            1,
+            5,
+            5,
+            8,
+            8,
+            9,
+            10
+          ],
+          "r_alpha": 7,
+          "d_min": 1,
+          "d_max": 10,
+          "max_degree_rounding_err": 5.613287612504791e-13,
+          "forcing": {
+            "G_order": 360,
+            "m": 1,
+            "r_alpha": 7,
+            "d_min": 1,
+            "d_max": 10,
+            "H_plancherel_bits": 2.441558,
+            "H_uniform_r_bits": 2.807355,
+            "r_alpha_ceiling_G_over_m2": 360,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 609.160978,
+                "Phi_gamma": 9.25068,
+                "Delta_gamma": 0.758827,
+                "L1_local_floor": 8.491853,
+                "L2_class_floor": 9.202415,
+                "L_best_log2": 9.202415,
+                "U_simplex_log2": 9.53775,
+                "pinch_window_width_bits": 0.335334,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 3004.0,
+                "Phi_gamma": 11.552669,
+                "Delta_gamma": 3.060816,
+                "L1_local_floor": 8.491853,
+                "L2_class_floor": 11.334102,
+                "L_best_log2": 11.334102,
+                "U_simplex_log2": 12.702707,
+                "pinch_window_width_bits": 1.368605,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 26004.0,
+                "Phi_gamma": 14.666446,
+                "Delta_gamma": 6.174593,
+                "L1_local_floor": 8.491853,
+                "L2_class_floor": 14.176351,
+                "L_best_log2": 14.176351,
+                "U_simplex_log2": 16.93528,
+                "pinch_window_width_bits": 2.758929,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        },
+        "sector_1_ord_2": {
+          "cocycle_order_m": 2,
+          "quotient_order": 360,
+          "degrees": [
+            4,
+            4,
+            8,
+            8,
+            10,
+            10
+          ],
+          "r_alpha": 6,
+          "d_min": 4,
+          "d_max": 10,
+          "max_degree_rounding_err": 5.613287612504791e-13,
+          "forcing": {
+            "G_order": 360,
+            "m": 2,
+            "r_alpha": 6,
+            "d_min": 4,
+            "d_max": 10,
+            "H_plancherel_bits": 2.311933,
+            "H_uniform_r_bits": 2.584963,
+            "r_alpha_ceiling_G_over_m2": 90,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 616.180198,
+                "Phi_gamma": 9.267209,
+                "Delta_gamma": 0.775355,
+                "L1_local_floor": 8.741853,
+                "L2_class_floor": 9.230214,
+                "L_best_log2": 9.230214,
+                "U_simplex_log2": 9.508463,
+                "pinch_window_width_bits": 0.278249,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 3152.0,
+                "Phi_gamma": 11.622052,
+                "Delta_gamma": 3.130199,
+                "L1_local_floor": 9.491853,
+                "L2_class_floor": 11.445298,
+                "L_best_log2": 11.445298,
+                "U_simplex_log2": 12.623262,
+                "pinch_window_width_bits": 1.177964,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 28704.0,
+                "Phi_gamma": 14.808964,
+                "Delta_gamma": 6.317111,
+                "L1_local_floor": 10.491853,
+                "L2_class_floor": 14.398744,
+                "L_best_log2": 14.398744,
+                "U_simplex_log2": 16.81978,
+                "pinch_window_width_bits": 2.421036,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        },
+        "sector_2_ord_3": {
+          "cocycle_order_m": 3,
+          "quotient_order": 360,
+          "degrees": [
+            3,
+            3,
+            6,
+            9,
+            15
+          ],
+          "r_alpha": 5,
+          "d_min": 3,
+          "d_max": 15,
+          "max_degree_rounding_err": 5.613287612504791e-13,
+          "forcing": {
+            "G_order": 360,
+            "m": 3,
+            "r_alpha": 5,
+            "d_min": 3,
+            "d_max": 15,
+            "H_plancherel_bits": 1.506285,
+            "H_uniform_r_bits": 2.321928,
+            "r_alpha_ceiling_G_over_m2": 40,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 663.126169,
+                "Phi_gamma": 9.37314,
+                "Delta_gamma": 0.881286,
+                "L1_local_floor": 8.888094,
+                "L2_class_floor": 9.263094,
+                "L_best_log2": 9.263094,
+                "U_simplex_log2": 9.481281,
+                "pinch_window_width_bits": 0.218187,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 4374.0,
+                "Phi_gamma": 12.094738,
+                "Delta_gamma": 3.602884,
+                "L1_local_floor": 10.076816,
+                "L2_class_floor": 11.576816,
+                "L_best_log2": 11.576816,
+                "U_simplex_log2": 12.536247,
+                "pinch_window_width_bits": 0.959432,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 58644.0,
+                "Phi_gamma": 15.839696,
+                "Delta_gamma": 7.347843,
+                "L1_local_floor": 11.661778,
+                "L2_class_floor": 14.661778,
+                "L_best_log2": 14.661778,
+                "U_simplex_log2": 16.684146,
+                "pinch_window_width_bits": 2.022368,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        },
+        "sector_3_ord_3": {
+          "cocycle_order_m": 3,
+          "quotient_order": 360,
+          "degrees": [
+            3,
+            3,
+            6,
+            9,
+            15
+          ],
+          "r_alpha": 5,
+          "d_min": 3,
+          "d_max": 15,
+          "max_degree_rounding_err": 5.613287612504791e-13,
+          "forcing": {
+            "G_order": 360,
+            "m": 3,
+            "r_alpha": 5,
+            "d_min": 3,
+            "d_max": 15,
+            "H_plancherel_bits": 1.506285,
+            "H_uniform_r_bits": 2.321928,
+            "r_alpha_ceiling_G_over_m2": 40,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 663.126169,
+                "Phi_gamma": 9.37314,
+                "Delta_gamma": 0.881286,
+                "L1_local_floor": 8.888094,
+                "L2_class_floor": 9.263094,
+                "L_best_log2": 9.263094,
+                "U_simplex_log2": 9.481281,
+                "pinch_window_width_bits": 0.218187,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 4374.0,
+                "Phi_gamma": 12.094738,
+                "Delta_gamma": 3.602884,
+                "L1_local_floor": 10.076816,
+                "L2_class_floor": 11.576816,
+                "L_best_log2": 11.576816,
+                "U_simplex_log2": 12.536247,
+                "pinch_window_width_bits": 0.959432,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 58644.0,
+                "Phi_gamma": 15.839696,
+                "Delta_gamma": 7.347843,
+                "L1_local_floor": 11.661778,
+                "L2_class_floor": 14.661778,
+                "L_best_log2": 14.661778,
+                "U_simplex_log2": 16.684146,
+                "pinch_window_width_bits": 2.022368,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        },
+        "sector_4_ord_6": {
+          "cocycle_order_m": 6,
+          "quotient_order": 360,
+          "degrees": [
+            6,
+            6,
+            12,
+            12
+          ],
+          "r_alpha": 4,
+          "d_min": 6,
+          "d_max": 12,
+          "max_degree_rounding_err": 5.613287612504791e-13,
+          "forcing": {
+            "G_order": 360,
+            "m": 6,
+            "r_alpha": 4,
+            "d_min": 6,
+            "d_max": 12,
+            "H_plancherel_bits": 1.721928,
+            "H_uniform_r_bits": 2.0,
+            "r_alpha_ceiling_G_over_m2": 10,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 648.714489,
+                "Phi_gamma": 9.34144,
+                "Delta_gamma": 0.849587,
+                "L1_local_floor": 9.138094,
+                "L2_class_floor": 9.303335,
+                "L_best_log2": 9.303335,
+                "U_simplex_log2": 9.392399,
+                "pinch_window_width_bits": 0.089064,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 3888.0,
+                "Phi_gamma": 11.924813,
+                "Delta_gamma": 3.432959,
+                "L1_local_floor": 11.076816,
+                "L2_class_floor": 11.73778,
+                "L_best_log2": 11.73778,
+                "U_simplex_log2": 12.182511,
+                "pinch_window_width_bits": 0.444731,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 44064.0,
+                "Phi_gamma": 15.427313,
+                "Delta_gamma": 6.93546,
+                "L1_local_floor": 13.661778,
+                "L2_class_floor": 14.983706,
+                "L_best_log2": 14.983706,
+                "U_simplex_log2": 16.04029,
+                "pinch_window_width_bits": 1.056584,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        },
+        "sector_5_ord_6": {
+          "cocycle_order_m": 6,
+          "quotient_order": 360,
+          "degrees": [
+            6,
+            6,
+            12,
+            12
+          ],
+          "r_alpha": 4,
+          "d_min": 6,
+          "d_max": 12,
+          "max_degree_rounding_err": 5.613287612504791e-13,
+          "forcing": {
+            "G_order": 360,
+            "m": 6,
+            "r_alpha": 4,
+            "d_min": 6,
+            "d_max": 12,
+            "H_plancherel_bits": 1.721928,
+            "H_uniform_r_bits": 2.0,
+            "r_alpha_ceiling_G_over_m2": 10,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 648.714489,
+                "Phi_gamma": 9.34144,
+                "Delta_gamma": 0.849587,
+                "L1_local_floor": 9.138094,
+                "L2_class_floor": 9.303335,
+                "L_best_log2": 9.303335,
+                "U_simplex_log2": 9.392399,
+                "pinch_window_width_bits": 0.089064,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 3888.0,
+                "Phi_gamma": 11.924813,
+                "Delta_gamma": 3.432959,
+                "L1_local_floor": 11.076816,
+                "L2_class_floor": 11.73778,
+                "L_best_log2": 11.73778,
+                "U_simplex_log2": 12.182511,
+                "pinch_window_width_bits": 0.444731,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 44064.0,
+                "Phi_gamma": 15.427313,
+                "Delta_gamma": 6.93546,
+                "L1_local_floor": 13.661778,
+                "L2_class_floor": 14.983706,
+                "L_best_log2": 14.983706,
+                "U_simplex_log2": 16.04029,
+                "pinch_window_width_bits": 1.056584,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "PSL2_13_via_SL2F13": {
+      "description": "Finite simple group PSL(2,13) (order 1092, M = Z_2), cover SL(2,13) (order 2184)",
+      "cover_order": 2184,
+      "center_order": 2,
+      "quotient_order": 1092,
+      "cover_commutator_order": 2184,
+      "cover_is_perfect": true,
+      "cocycle_audit": {
+        "quotient_order": 1092,
+        "center_order": 2,
+        "cocycle_checks_passed": 2000,
+        "commuting_pairs": 9828,
+        "nontrivial_flux_pairs": 546,
+        "flux_gauge_invariant": true,
+        "total_conjugacy_classes_kG": 9,
+        "faithful_alpha_regular_classes": 8
+      },
+      "sectors": {
+        "sector_0_ord_1": {
+          "cocycle_order_m": 1,
+          "quotient_order": 1092,
+          "degrees": [
+            1,
+            7,
+            7,
+            12,
+            12,
+            12,
+            13,
+            14,
+            14
+          ],
+          "r_alpha": 9,
+          "d_min": 1,
+          "d_max": 14,
+          "max_degree_rounding_err": 5.471179065352771e-13,
+          "forcing": {
+            "G_order": 1092,
+            "m": 1,
+            "r_alpha": 9,
+            "d_min": 1,
+            "d_max": 14,
+            "H_plancherel_bits": 2.873559,
+            "H_uniform_r_bits": 3.169925,
+            "r_alpha_ceiling_G_over_m2": 1092,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 2043.609066,
+                "Phi_gamma": 10.996904,
+                "Delta_gamma": 0.904146,
+                "L1_local_floor": 10.092757,
+                "L2_class_floor": 10.958111,
+                "L_best_log2": 10.958111,
+                "U_simplex_log2": 11.346856,
+                "pinch_window_width_bits": 0.388745,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 13556.0,
+                "Phi_gamma": 13.726644,
+                "Delta_gamma": 3.633887,
+                "L1_local_floor": 10.092757,
+                "L2_class_floor": 13.554173,
+                "L_best_log2": 13.554173,
+                "U_simplex_log2": 15.123547,
+                "pinch_window_width_bits": 1.569374,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 172404.0,
+                "Phi_gamma": 17.395434,
+                "Delta_gamma": 7.302677,
+                "L1_local_floor": 10.092757,
+                "L2_class_floor": 17.015589,
+                "L_best_log2": 17.015589,
+                "U_simplex_log2": 20.164308,
+                "pinch_window_width_bits": 3.148719,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        },
+        "sector_1_ord_2": {
+          "cocycle_order_m": 2,
+          "quotient_order": 1092,
+          "degrees": [
+            6,
+            6,
+            12,
+            12,
+            12,
+            14,
+            14,
+            14
+          ],
+          "r_alpha": 8,
+          "d_min": 6,
+          "d_max": 14,
+          "max_degree_rounding_err": 5.471179065352771e-13,
+          "forcing": {
+            "G_order": 1092,
+            "m": 2,
+            "r_alpha": 8,
+            "d_min": 6,
+            "d_max": 14,
+            "H_plancherel_bits": 2.815201,
+            "H_uniform_r_bits": 3.0,
+            "r_alpha_ceiling_G_over_m2": 273,
+            "gamma_metrics": {
+              "gamma_2.25": {
+                "S_gamma": 2054.118503,
+                "Phi_gamma": 11.004304,
+                "Delta_gamma": 0.911547,
+                "L1_local_floor": 10.342757,
+                "L2_class_floor": 10.979352,
+                "L_best_log2": 10.979352,
+                "U_simplex_log2": 11.330962,
+                "pinch_window_width_bits": 0.35161,
+                "pinch_collapsed": false
+              },
+              "gamma_3.0": {
+                "S_gamma": 13848.0,
+                "Phi_gamma": 13.75739,
+                "Delta_gamma": 3.664633,
+                "L1_local_floor": 11.092757,
+                "L2_class_floor": 13.639136,
+                "L_best_log2": 13.639136,
+                "U_simplex_log2": 15.08525,
+                "pinch_window_width_bits": 1.446114,
+                "pinch_collapsed": false
+              },
+              "gamma_4.0": {
+                "S_gamma": 180048.0,
+                "Phi_gamma": 17.458022,
+                "Delta_gamma": 7.365265,
+                "L1_local_floor": 12.092757,
+                "L2_class_floor": 17.185514,
+                "L_best_log2": 17.185514,
+                "U_simplex_log2": 20.110708,
+                "pinch_window_width_bits": 2.925193,
+                "pinch_collapsed": false
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "diversity_and_ingleton": {
+    "goursat_exact_cut_rank_checks_S3_code": [
+      {
+        "cut_S": [
+          0
+        ],
+        "pi_S": 6,
+        "pi_Sc": 36,
+        "goursat_formula_rank": 2,
+        "exact_matrix_rank": 2
+      },
+      {
+        "cut_S": [
+          1
+        ],
+        "pi_S": 6,
+        "pi_Sc": 36,
+        "goursat_formula_rank": 2,
+        "exact_matrix_rank": 2
+      },
+      {
+        "cut_S": [
+          2
+        ],
+        "pi_S": 6,
+        "pi_Sc": 36,
+        "goursat_formula_rank": 2,
+        "exact_matrix_rank": 2
+      },
+      {
+        "cut_S": [
+          0,
+          1
+        ],
+        "pi_S": 36,
+        "pi_Sc": 6,
+        "goursat_formula_rank": 2,
+        "exact_matrix_rank": 2
+      },
+      {
+        "cut_S": [
+          0,
+          2
+        ],
+        "pi_S": 36,
+        "pi_Sc": 6,
+        "goursat_formula_rank": 2,
+        "exact_matrix_rank": 2
+      },
+      {
+        "cut_S": [
+          1,
+          2
+        ],
+        "pi_S": 36,
+        "pi_Sc": 6,
+        "goursat_formula_rank": 2,
+        "exact_matrix_rank": 2
+      }
+    ],
+    "fiber_SL25_3_order": 480,
+    "normal_subgroup_orders": [
+      4,
+      4,
+      4,
+      8,
+      240,
+      240
+    ],
+    "bryant_tupper_strengthened_triples_checked": 250047,
+    "min_strengthened_margin_bits": 0.0,
+    "a5_total_subgroups": 59,
+    "a5_ingleton_violation": null,
+    "a7_simple_group_ingleton_violation": {
+      "ambient_simple_group": "A_7 (order 2520, Schur multiplier Z_6)",
+      "subgroup_orders": [
+        6,
+        20,
+        8,
+        8
+      ],
+      "subgroup_types": [
+        "S_3 (order 6)",
+        "F_20 = AGL(1,5) (order 20)",
+        "D_8 (order 8)",
+        "D_8 (order 8)"
+      ],
+      "generators_in_A7_0_indexed": [
+        [
+          [
+            0,
+            3,
+            4,
+            1,
+            2,
+            5,
+            6
+          ],
+          [
+            2,
+            1,
+            4,
+            3,
+            0,
+            5,
+            6
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            3,
+            4,
+            1,
+            6,
+            5
+          ],
+          [
+            1,
+            0,
+            3,
+            2,
+            4,
+            5,
+            6
+          ]
+        ],
+        [
+          [
+            0,
+            4,
+            2,
+            3,
+            1,
+            6,
+            5
+          ],
+          [
+            1,
+            0,
+            2,
+            4,
+            3,
+            5,
+            6
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            3,
+            2,
+            4,
+            6,
+            5
+          ],
+          [
+            2,
+            3,
+            0,
+            1,
+            4,
+            5,
+            6
+          ]
+        ]
+      ],
+      "pair_intersections": {
+        "12": 2,
+        "13": 2,
+        "14": 2,
+        "23": 4,
+        "24": 4,
+        "34": 1
+      },
+      "triple_intersections": {
+        "123": 1,
+        "124": 1
+      },
+      "exact_ratio_num": 120,
+      "exact_ratio_den": 128,
+      "reduced_ratio": "15/16",
+      "ingleton_bits": -0.093109,
+      "all_elements_verified_even_in_A7": true
+    }
+  },
+  "twisted_algebra_center_audit": {
+    "V4_Q8_untwisted_center_dim": 4,
+    "V4_Q8_twisted_center_dim": 1,
+    "S4_GL2F3_untwisted_center_dim": 5,
+    "S4_GL2F3_twisted_center_dim": 3
+  }
+}

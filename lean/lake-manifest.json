@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "finite_simple_group_obstruction_forcing",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
