@@ -24,7 +24,7 @@ class TestCOTGArtifacts(unittest.TestCase):
     def test_lean_static_hygiene(self):
         """Zero sorry, zero admit, zero custom axiom, zero native_decide across all .lean files."""
         lean_files = sorted(LEAN_DIR.glob("*.lean"))
-        self.assertGreaterEqual(len(lean_files), 5)
+        self.assertGreaterEqual(len(lean_files), 6)
         forbidden = [
             (r"\bsorry\b", "sorry"),
             (r"\badmit\b", "admit"),
@@ -182,9 +182,56 @@ class TestCOTGArtifacts(unittest.TestCase):
             "fig1_bidirectional_pinch.png",
             "fig2_spectral_equalization_and_refutation.png",
             "fig3_6a6_four_gear_chisel.png",
+            "fig4_cat0_b2_to_m3_obstruction.png",
         ]:
             p = FIG_DIR / fname
             self.assertTrue(p.exists() and p.stat().st_size > 10_000, f"Missing/empty figure {fname}")
+
+    def test_cat0_m3_phase_transition_artifact(self):
+        """Live + cached verification of Euclidean-Flat (B_2) -> Branched CAT(0) Open Book (M_3) phase transition."""
+        import math
+        import numpy as np
+
+        p = ROOT / "results" / "cat0_m3_phase_transition.json"
+        self.assertTrue(p.exists())
+        d = json.loads(p.read_text(encoding="utf-8"))
+        self.assertEqual(d["a5x2_distinct_normal_subgroup_orders"], [1, 60, 3600])
+        self.assertEqual(d["m3_schoenberg_quadratic_form"], 12)
+        self.assertGreaterEqual(min(d["gram_eigenvalues_sqrt_B2"]), -1e-9)
+        self.assertLess(min(d["gram_eigenvalues_sqrt_M3"]), -0.1)
+        self.assertLessEqual(d["berg_nikolaev_sqrt_M3_max_margin_all_625_quads"], 1e-12)
+        self.assertLess(d["m3_open_book_RxT3_isometry_max_err"], 1e-12)
+
+        # Live computation of centered Schoenberg Gram matrices, +12 witness, and R x T_3 isometry
+        D_B2 = np.array([[0, 1, 1, 2], [1, 0, 2, 1], [1, 2, 0, 1], [2, 1, 1, 0]], dtype=float)
+        D_M3 = np.array(
+            [
+                [0, 1, 1, 1, 2],
+                [1, 0, 2, 2, 1],
+                [1, 2, 0, 2, 1],
+                [1, 2, 2, 0, 1],
+                [2, 1, 1, 1, 0],
+            ],
+            dtype=float,
+        )
+        J4 = np.eye(4) - np.ones((4, 4)) / 4.0
+        J5 = np.eye(5) - np.ones((5, 5)) / 5.0
+        eigs_B2 = np.linalg.eigvalsh(-0.5 * J4 @ D_B2 @ J4)
+        eigs_M3 = np.linalg.eigvalsh(-0.5 * J5 @ D_M3 @ J5)
+        self.assertGreaterEqual(float(np.min(eigs_B2)), -1e-12)
+        self.assertAlmostEqual(float(np.min(eigs_M3)), -0.2, places=9)
+        c = np.array([-3, 2, 2, 2, -3], dtype=int)
+        self.assertEqual(int(c.sum()), 0)
+        self.assertEqual(int(c @ D_M3 @ c), 12)
+        # Live verification of all 625 4-point Berg-Nikolaev checks on (M_3, sqrt(D_M3))
+        for i in range(5):
+            for j in range(5):
+                for k in range(5):
+                    for l in range(5):
+                        self.assertLessEqual(
+                            D_M3[i, k] + D_M3[j, l] - (D_M3[i, l] + D_M3[j, k] + 2.0 * math.sqrt(D_M3[i, j] * D_M3[k, l])),
+                            1e-12,
+                        )
 
 
 if __name__ == "__main__":

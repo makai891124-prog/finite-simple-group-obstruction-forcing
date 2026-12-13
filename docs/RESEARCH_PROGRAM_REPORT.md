@@ -1,119 +1,121 @@
-# 从算术张量几何到有限单群拓扑障碍双向迫使刻刀：文献全景梳理、新度量体系、Lean 4 无条件形式化与对抗验证研究报告
+# 从算术张量几何到有限单群拓扑障碍双向迫使刻刀（v2.0）：知乎原帖全景深度梳理、新度量与欧氏平坦 $\to$ 分支 $\mathrm{CAT}(0)$ 几何相变、Lean 4 无条件形式化与对抗验证研究报告
 
-> **认知边界与可复现声明 (Epistemic & Access Discipline)**
-> 1. **知乎原文访问状态**：对 `https://www.zhihu.com/question/2115281658421298540` 及其 5 条关联回答的浏览器直接访问触发了知乎 `HTTP 403 -> zhihu.com/account/unhuman` 安全验证与登录墙（`安全验证 - 知乎`）。严格遵循合规与反爬虫原则，本项目**未执行任何绕过操作**；第一部分综述基于用户提供的知乎讨论摘要，并对所有涉及的**一手原始学术文献与本地 `openai/math` (`mathpy`) LaTeX 源码及 Lean 范围文档**进行了直接核验与精读。
-> 2. **2026 年末 AI 数学预印本的学术地位**：OpenAI 于 2026 年 11 月 24 日与 12 月 11–12 日发布在 `openai/math` 的系列手稿（Family 379, 382–384，涉及矩阵乘法指数 $\omega=9/4$、Valiant 分层、Schanuel 猜想、$abc$ 猜想、扩展黎曼假设 ERH）以及 Anthropic 的 `VP ≠ VNP` 手稿均属于**正在接受同行评议的未审稿预印本**。本报告仅将其作为研究对象剖析，**绝不将其中任何未定论猜想作为本项目的 Lean 4 公理或无条件前置条件**；凡引用 $\gamma = 9/4$ 的 Strassen 谱点解释处，均明确标为**条件性解释**。
-> 3. **三层验证边界（回应 Andrew Sutherland 语义保真准则）**：本报告严格区分 **Tier A（Lean 4.36.0 零依赖内核无条件已证）**、**Tier B（Python 第一性原理显式群表计算验证）** 与 **Tier C（经典/CFSG 外部文献定理）**，详见第四节三层边界总表。
-
----
-
-## 一、知乎核心讨论线索梳理与一手原始文献交叉核验
-
-围绕 2026 年 11 月下旬至 12 月中旬 Anthropic 与 OpenAI 相继发布的 AI 自主构造数学理论体系（知乎问题 `2115281658421298540` 及其关联高赞回答），社区讨论可系统梳理为四条主轴；我们进一步核对了 `openai/math` 仓库内一手 LaTeX 源码与 `arXiv` 原始出处，形成如下精确对照：
-
-### 1.1 核心主线一：从欧氏张量几何到算术张量几何的“双向迫使”引擎
-* **Anthropic 的 `VP ≠ VNP` 证明线索（酱紫君第一篇解读）**：借助 Volker Strassen (1988) 的**张量渐近谱 (Asymptotic Spectrum of Tensors)**，利用 Zorn 引理（等价于 Strassen–Fritz Positivstellensatz）保证谱点非显式存在，并利用 $\mathrm{CAT}(0)$ 空间（Alexandrov 非正曲率度量空间）的几何刚性将抽象谱空间逼成可计算结构；在 OpenAI 论文 `Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/references.bib` 中亦明确引用了 Claude (Anthropic) 2026 年 10 月的 crossing decomposition（Hexagon `2610.00577v1` Appendix B）以及 Bridson–Haefliger 的 $\mathrm{CAT}(0)$ 理论。
-* **OpenAI 11 月 24 日九篇论文（Family 379，酱紫君第二篇解读）**：一手核心论文 *Euclidean Geometry in the Asymptotic Spectrum of Tensors* (`lean/docs/379.md` 及 `build/intro.tex`) 在**任意域 $k$（包括特征 $2$）**上将张量指标放置于实希尔伯特空间 $K$（Lean 形式化覆盖任意有限维欧氏空间），构造相容的**张量价格函数 (Tensor Price)** $H(T; x) = W(S)\log_2 F_S(T)$：
-  * 两点间传输 1 比特的“导线” $\Delta_{\{u,v\}}(2)$ 代价严格等于欧氏距离 $\|u - v\|$；
-  * $S$ 上共享 1 比特的对角张量 $\Delta_S(q)$ 代价被**刚性锁死**为凸包归一化平均宽度乘以 $\log_2 q$：
-    $$H(\Delta_S(q)) = W(S)\log_2 q, \qquad W(S) = \sqrt{2\pi}\,\mathbb{E}_{g \sim \mathcal{N}(0,I)}\max_{s \in S}\langle g, s\rangle$$
-    对平面三角形恰为半周长 $P/2$。关键意义在于：**工具核心（凸包平均宽度刚性 + 谱平坦 $\mathrm{CAT}(0)$ 空间）完全不依赖复数域 $\mathbb{C}$ 表示论，天然适用于任意特征域**。
-* **OpenAI 12 月 11–12 日十二篇论文（Families 382–384，酱紫君第三篇解读）**：核心方法论 *Arithmetic Tensor Geometry* (`build/main.tex`) 提出“双误差稳定下界”（Theorem `thm:geometric-cost`，同时容忍欧氏相对范数误差 $L$ 与被 $2^q$ 整除的 $2$-进误差 $G$），配合 Adelic 乘积公式 $\sum_v n_v \log|c|_v = 0$，将 $abc$、ERH、Schanuel 三大猜想的证明骨架统一拆解为两个可独立迁移的模块：
-  1. **局部自由度盈亏 / 逼出隐藏相关性**（如 Witt 坐标中的 $p$-进进位锁存、Stepanov–Bombieri 重数消失、局部 jet 同余）；
-  2. **全局守恒 / 卡死自由度预算**（如 Adelic 乘积公式、Hodge 滤过比较、欧氏凸包半周长/平均宽度价格上限）。
-  这正是酱紫君所言“求导的两大功能可以拆开实现”的本质——**双向迫使机制 (Bidirectional Forcing)**。
-
-### 1.2 核心主线二：量子信息、群代码与稳定子子群投影的真实学术交叉
-* **谢凝的统一视角**：指出 OpenAI 并非凭空捏造孤立理论，而是在张量代数限制（restriction）与欧氏凸几何之间架起可加性同构之桥，并与量子信息纠缠熵可加性以及 Christandl–Vrana–Zuiddam (JAMS 2023, `CVZ`) 的**量子泛函 (Quantum Functionals)** 与纠缠多面体（及 Sakabe–Doğan–Walter `arXiv:2601.21553` 对 Strassen 支撑泛函与量子泛函等价性的证明）同根同源。
-* **Hymnoflight（曼彻斯特大学）线索的一手精准核验**：在精读 `Arithmetic-tensor-geometry-December-11-2026/build/main.tex` 第 7341–7396 行后，我们精确定位到其被 OpenAI 引用的核心文献与公式：
-  * **X. Song & R. Cao** (*Arithmetic of qudit dimensions governs erasure correction on the Fano plane and stabilizer-state entanglement*, **`arXiv:2610.18905v2`**, 2026, Supplement S3, §1.4, Lemma 1.5, p. 23)，以及 Hamma–Ionicioiu–Zanardi (Phys. Rev. A 2005, `HIZ`)、Osthus (2024) 与 Forney–Trott (2004)。
-  * 对任意阿贝尔群码 $C \le (\mathbb{Z}/d)^m$，码张量 $T_C = \sum_{c\in C}\bigotimes_{j\in J} e_{c_j}$ 跨越任意切分 $S \mid S^c$ 的矩阵秩（及等权 Schmidt 纠缠熵）满足精确的**子群投影公式**：
-    $$r_{T_C}(S) = \frac{|\pi_S C|\,|\pi_{S^c} C|}{|C|}$$
-    其对数作为次模函数 $f(S)=\log_2|\pi_S C|$ 的互信息，通过高斯平均 Lovász 延拓给出精确的张量价格：
-    $$H_C(x) = \frac{\sqrt{2\pi}}{2}\,\mathbb{E}_g\int_{\mathbb{R}} \bigl[f(S_t) + f(J \setminus S_t) - f(J)\bigr]\,dt.$$
-  * **关键分界发现（经红队审稿严格界定）**：Goursat 秩公式 $r_{T_C}(S) = |\pi_S C||\pi_{S^c} C|/|C|$ 与次模性可**无损推广至任意非阿贝尔有限群的子直群码** $C \le \prod_j G_j$（甚至任意特征域！），但**一切正规子群子直群码仍然恒满足 Ingleton 不等式**（本文 Lean 4 定理 `modular_lattice_ingleton_ineq` 无条件证明）；真正突破阿贝尔稳定子/线性熵锥的，是**非阿贝尔有限单群中的非正规子群陪集分布**（Chan–Yeung 2002; Matúš 2006; Mao–Hassibi 2009; Linden–Matúš–Ruskai–Winter 2013）以及**非平凡 2-上闭链扭曲群代数** $\mathbb{F}^\alpha[G]$！
-
-### 1.3 核心主线三：学术溯源争议（nomomo 批评）与一手文献核实
-1. **大 Witt 环与 eñe 积**：**Daniel Barsky, Ricardo Pérez-Marco & Jean-Pierre Ramis**, *A natural eñe product construction of the Big Witt ring*, **`arXiv:2606.01395`** [math.RA]（2026 年 6 月）通过多项式零点上的 eñe 积给出大 Witt 环的自然构造。在 OpenAI 12 月 11 日的 `The-abc-conjecture` 与 `ERH` 手稿中，参考文献分别引用了 **Borger (2011)** 与 **Hesselholt** 的 Witt 向量理论，但确未引用 `arXiv:2606.01395`。
-2. **Bryant & Tupper 的多样性理论 (Diversity Theory)**：David Bryant & Paul Tupper 在 *Hyperconvexity and Tight Span Theory for Diversities* (Adv. Math. 2012)、*Diversities and the geometry of hypergraphs* (DMTCS 2014) 与 *Linear and sublinear diversities* (`arXiv:2412.07092v3`, 2026 年 3 月修订) 中系统研究了多点度量（多样性 $\delta(A)$）与凸包平均宽度多样性。一手核查证实：OpenAI 11 月 24 日的 `Euclidean-geometry` 参考文献中**确未引用 Bryant & Tupper**；但在 12 月 11 日的 `Arithmetic-tensor-geometry` 与 `ERH` 论文中，OpenAI **已补入 `\bibitem{BryantTupper}` 与 `\bibitem{BryantTupperLinear}`**（并在第 828–832 行明确致谢 Bryant & Tupper 指出归一化平均宽度即 mean-width diversity）。
-3. **一手文献中的代数 Birkhoff / Rota–Baxter 线索**：在 `The-extended-Riemann-hypothesis` 参考文献中，OpenAI 直接引用了 **K. Ebrahimi-Fard, L. Guo & D. Kreimer (2004, `hep-th/0407082`)**（微扰 QFT 中 Spitzer 恒等式与代数 Birkhoff 分解，其在算术中经由 Rota–Baxter 代数与 Witt 向量/$\lambda$-环相衔接），从侧面印证了用户直觉捕捉到的结构同构性。
-
-### 1.4 核心主线四：Lean 形式化验证状态与“Sutherland 语义鸿沟”
-MIT 数学家 **Andrew Sutherland** 对 OpenAI 12 月 Lean 4 仓库进行了独立沙盒编译与内核检查：ERH 约 23 分钟通过，$abc$ 通过，Schanuel（Family 382，含 **5,993 个模块、1,410,020 行 Lean 4 代码**）在 192 核 AWS 沙盒上首轮导出检验通过，但完整内核重放受限于极高内存消耗。Sutherland 强调的核心准则在于：
-> **Lean 内核仅验证“形式化命题 $\Rightarrow$ 形式化结论”的演绎链无误，不能自动保证形式化命题忠实等价于人类原始数学声明。**
-
-为此，本项目引入了**红队纯数学审稿子代理 (`math-referee`)** 与 **独立 Lean 4 语义忠实度审计子代理 (`lean-auditor`)**，并针对其第一轮 `REVISE` 审稿意见完成了彻底的数学修正与代码升级（详见第六节）。
+> **认知边界与可复现声明 (Epistemic & Provenance Discipline)**
+> 1. **知乎原帖全文直读核验**：本 v2.0 报告已在用户登录知乎账号的浏览器会话中**完整直读**知乎主问题 [`https://www.zhihu.com/question/2115281658421298540`](https://www.zhihu.com/question/2115281658421298540)（*如何评价OpenAI提出“算术张量几何”，解决了包括ABC、ERH、沙努尔猜想等一众难题？*，403 关注、417,216 浏览、56 条回答）及全部 5 条关联高赞回答原文（酱紫君 #1/#2/#3、谢凝、Hymnoflight、nomomo 等），并与本地 `openai/math`（`mathpy`）一手 LaTeX 源码、Lean 范围文档及对应 arXiv / Hexagon 文献完成逐条交叉比对。
+> 2. **2026 年末 AI 数学预印本的学术地位**：OpenAI 于 2026 年 11 月 24 日与 12 月 11–13 日发布在 `openai/math` 的系列手稿（Family 379, 382–384，涵盖 $\omega=9/4$、Valiant 分层、Schanuel、$abc$、ERH、Vojta、Zilber–Pink 等）以及 Anthropic 的 `VP ≠ VNP` 手稿均属于**正在接受同行评议的未审稿预印本**。本报告将其作为研究对象进行结构剖析，**绝不将任何未定论猜想作为本项目的 Lean 4 公理或无条件前置条件**；凡涉及 $\gamma = 9/4$ 的 Strassen 谱点解释处均明确标为**条件性解释**。
+> 3. **三层验证边界（回应 Andrew Sutherland 语义保真准则）**：本仓库严格区分 **Tier A（Lean 4.36.0 零依赖内核无条件已证，共 70 项审查声明，覆盖全部 9 类结构体非空实例）**、**Tier A/C 桥接**、**Tier B（Python 第一性原理显式群表计算验证）** 与 **Tier C（经典/CFSG 外部文献定理）**，详见第四节三层边界总表。
 
 ---
 
-## 二、核心理论框架：有限单群拓扑障碍张量几何与双向迫使刻刀 (COTG)
+## 一、知乎原帖 `2115281658421298540` 及关联五篇回答全景深度梳理
+
+### 1.1 主问题题干与 OpenAI 12 篇手稿（约 1,200 页）形式化覆盖版图
+主问题题干整理了北京时间 2026 年 12 月 13 日凌晨 2:00 `openai/math` 发布的 12 篇手稿（由 11 月 24 日的欧氏张量几何分支演化而来：一条支线导向矩阵乘法指数 $\omega = 9/4$，另一条支线升级为算术张量几何），并明确指出**哥德巴赫猜想与兰道问题仍未证明、未解决新的千禧年难题（题干转述称仅对黎曼猜想给出了更短的全新 ERH 声称证明，相关手稿仍处同行评议阶段）、未直接攻破密码学**。其 12 篇手稿的公开 Lean 形式化覆盖状态如下表（结合题干与 `mathpy/lean/docs/382-384.md` 核对）：
+
+| # | 手稿名称（Dec 11–12, 2026） | 页数 | 公开 Comparator Lean 形式化覆盖状态 |
+| :-: | :--- | ---: | :--- |
+| 1 | 算术张量几何 (*Arithmetic tensor geometry*) | 104 pp. | **未覆盖**（基石一般张量下界未入公开挑战项） |
+| 2 | 阿代尔比较与霍奇滤过 (*Adelic comparison for tensors and Hodge filtrations*) | 218 pp. | **未覆盖** |
+| 3 | 单值化群与周期的代数关系 (*Monodromy and algebraic relations among periods*) | 125 pp. | **未覆盖** |
+| 4 | 沙努尔猜想 (*Schanuel’s conjecture*) | 21 pp. | **已覆盖**（主结论，含 $e,\pi$ 等代数独立性） |
+| 5 | Mumford–Tate 猜想 (*The Mumford–Tate conjecture for abelian varieties*) | 21 pp. | **未覆盖** |
+| 6 | 奇数 $\zeta$ 值的代数独立性 (*Algebraic independence of odd zeta values*) | 18 pp. | **已覆盖**（含 Hoffman 基与 Zagier 维数公式） |
+| 7 | Leopoldt 与 Gross–Kuz’min 猜想 | 83 pp. | **已覆盖** |
+| 8 | $p$-进沙努尔猜想 (*The $p$-adic Schanuel conjecture*) | 163 pp. | **已覆盖** |
+| 9 | $abc$ 猜想 (*The $abc$ conjecture*) | 82 pp. | **已覆盖**（经典与有效可计算上界） |
+| 10 | Vojta 与强 Bombieri–Lang 猜想 | 113 pp. | **已覆盖**（有界次数截断高度不等式） |
+| 11 | 有效 Zilber–Pink 猜想 (*Effective Zilber–Pink for mixed Shimura varieties*) | 156 pp. | **已覆盖** |
+| 12 | 扩展黎曼猜想 (*The extended Riemann hypothesis for Dedekind zeta functions*) | 145 pp. | **已覆盖**（含古典 RH、GRH、Hecke/Artin $L$-函数） |
+
+### 1.2 核心技术深析线：酱紫君三部曲（从 $\mathrm{CAT}(0)$ 非构造谱点到“求导两功能拆开”）
+* **酱紫君 #1（[`answer/2108582574977308354`](https://www.zhihu.com/answer/2108582574977308354)，424 赞，评 Anthropic `VP ≠ VNP`）**：
+  * **绕过代数自然证明障碍 (Algebraic Natural Proofs Barrier)**：传统几何复杂性理论（GCT）与矩阵秩方法因同时要求区分器“有用”且“可构造”而受阻。Claude 构造了多线性张量网络版 **Strassen 渐近谱**，用 **Zorn 引理**保证非构造极大谱点的存在，从而绕开可构造性壁垒。
+  * **Berg–Nikolaev 拟线性化与 $\mathrm{CAT}(0)$ 二分**：谱点对数（价格函数）在变量子集上诱导满足三角不等式的伪度量，经 **Berg–Nikolaev 拟线性化条件**（四点非正曲率不等式）落入 **$\mathrm{CAT}(0)$ 空间**，强制推出几何二分：（a）*平坦情形*逼近欧氏空间，在 $K_k$ 辅助多项式平衡切分上产生容量瓶颈；（b）*收缩情形*利用收缩对偶将任意张量网络拆为树状线性组合，导出 $v^H \to v^{H-16}$ 加速压缩并嵌套触发自指对角线矛盾。最终得到跨任意域的 $m^{c(\log m)^{1/3}} = 2^{\Omega((\log m)^{4/3})}$ 下界（但对布尔电路失效，因布尔多项式在 $\{0,1\}$ 上受 $x^2 - x = 0$ 局部塌缩）。
+* **酱紫君 #2（[`answer/2109010443650057731`](https://www.zhihu.com/answer/2109010443650057731)，427 赞，评 OpenAI 11 月 24 日九篇论文）**：
+  * **任意域（含特征 2）的欧氏标尺与凸包平均宽度刚性**：将张量指标位点（Sites）嵌入实希尔伯特空间 $\mathcal{H}$，单比特导线 $\{u,v\}$ 标价 $\|u-v\|_2$，多点共享 1 比特 $\Delta_S(2)$ 标价刚性锁死为凸包归一化球面平均宽度 $\overline{w}(K)$（二维平面为半周长 $(a+b+c)/2$）。由于仅依赖实希尔伯特几何与 Strassen 半环公理（不依赖 $\mathbb{C}$ 表示论），**在特征 2 下完全成立**（如 $\mathrm{VF}\subsetneq\mathrm{VBP}\subsetneq\mathrm{VP}\subsetneq\mathrm{VNP}$）。
+  * **$\omega = 9/4$ 的三臂星几何比值**：在对称三臂星构型（周长 $6$，共享标签凸包价 $8/3$）中，比值 $6 / (8/3) = 9/4$ 即给出矩阵乘法指数声称值 $\omega = 9/4$（并涉及强多项式线性规划与 FFT/整数乘法下界）。
+* **酱紫君 #3（[`answer/2115589046521156198`](https://www.zhihu.com/answer/2115589046521156198)，889 赞，评算术张量几何）**：
+  * **Strassen 谱熵推广 Shannon 熵**：谱熵 $S_\phi(X) = \log_2 \phi(X)$ 是受约束各向异性张量系统的第一性原理熵度量；当 $\sup_\phi S_\phi = \inf_\phi S_\phi$ 时退化为经典 Shannon 熵，而严格缺口 $\sup_\phi S_\phi - \inf_\phi S_\phi > 0$ 度量不可逆结构转化损耗（这一思想与本文双向迫使夹逼窗口宽度 $U_\gamma - L_\gamma$ 直接对应！）。
+  * **核心洞见——“求导的两功能拆开实现”**：在函数域中，经典求导 $\frac{d}{dt}$ 同时承担（1）探测局部高重数/隐藏相关性与（2）用次数 $\deg$ 控制全局自由度。OpenAI 在 $\mathbb{Z}$ 上不再硬造单一算术导数，而是将两功能彻底拆开：
+    * **全局自由度守恒模块**：由 **Strassen 谱熵 / 凸包张量价格 $H_F$ + Adèle 乘积公式 $\sum_{v\in M_K} n_v \log|x|_v = 0$** 统一卡死预算；
+    * **局部相关性逼出模块（按问题特化）**：
+      - *黎曼猜想 (ERH)*：引入辅助大素数 $q$ 与模 $q^m$ Frobenius 分裂，提升回 $\mathbb{Z}$ 产生线性独立性爆炸，与反例零点下 Strassen 三角谱熵的近零净增益冲突；
+      - *$abc$ 猜想*：用 **Witt 向量**将加法进位锁入坐标并赋予次数/能量权重，挤出高重数素因子，迫使违例三元组压低全局谱熵、击穿 Adèle 守恒；
+      - *Schanuel 猜想*（并结合酱紫君另帖对比其个人 Lean 仓库 `github.com/oovm/FormalDerivative` 中的微分形式 $\omega_i = dx_i - dy_i/y_i$）：利用路径积分、代数群 $\mathbb{G}_m \ltimes \mathbb{G}_a^s$、留数与周期估计克服变系数陷阱，额外多项式关系将触发禁戒张量退化。
+
+### 1.3 量子信息交叉、弦论连接与社区多元视角
+* **谢凝（[`answer/2115329981282783791`](https://www.zhihu.com/answer/2115329981282783791)，356 赞）**：
+  * 指出 $abc$ 手稿中的张量泛函 $\mathcal{P}(T)$（$\otimes$ 可加、局部线性映射单调不增、$\mathcal{P}(I_m)=d(x,y)\log m$）与量子最大纠缠态 $|\Psi\rangle = \frac{1}{\sqrt{m}}\sum_{i=1}^m |i\rangle_A|i\rangle_B$ 的纠缠熵 $S_A = \log m$ 及全息张量网络面积律同构（与 Christandl–Vrana–Zuiddam JAMS 2023 量子泛函同脉）。
+  * 指出 $\pi$ 与全体奇 $\zeta(2n+1)$ 的代数独立性直接牵动闭超弦四点树图散射振幅因子 $\mathcal{F}(s,t,u) = \prod_{x=s,t,u}\frac{\Gamma(1-\alpha' x/4)}{\Gamma(1+\alpha' x/4)}$（$s+t+u=0$），其低能展开 $\log\mathcal{F} = 2\sum_{n=1}^\infty \frac{\zeta(2n+1)}{2n+1}(\frac{\alpha'}{4})^{2n+1}(s^{2n+1}+t^{2n+1}+u^{2n+1})$ 与高阶 Feynman 积分。
+* **Hymnoflight（[`answer/2115465762651509978`](https://www.zhihu.com/answer/2115465762651509978)，194 赞，曼彻斯特大学 CS 博士）**：
+  * 认领其与曹睿峰博士（Dr. Ruifeng Cao）合作的论文 **X. Song & R. Cao** (*Arithmetic of qudit dimensions governs erasure correction on the Fano plane and stabilizer-state entanglement*, **`arXiv:2610.18905v2`**, 2026) 被 OpenAI *Arithmetic Tensor Geometry* 作为 **Reference `[38]`** 精准引用（Supplement S3, §1.4, Lemma 1.5, p. 23，曾遭传统期刊以“创新性不足”桌面拒稿），将 Appendix A 中阿贝尔子群码 $C \le (\mathbb{Z}/d)^m$ 的切分秩公式 $r_{T_C}(S) = |\pi_S C||\pi_{S^c} C|/|C|$ 与量子稳定子态纠缠熵直接桥接。
+* **关键一针见血评注——上杉夏香（`answer/2115599100804714597`，32 赞）**：
+  > **“理论基石的文章中，一次上同调都没有出现过。学数学的人应该知道这究竟意味着什么。”**
+  * 这句精准切中了 OpenAI 基石论文的结构边界：其欧氏/算术张量几何本质工作在**零阶上同调（无扭曲对角张量与阿贝尔子群码）**层面上。而本项目提出的 **COTG 框架（$H^2(G, F^\times)$ Schur 乘子 + Bogomolov 乘子 $B_0(G)$ + $B_2 \to M_3$ 几何相变）** 正是从群上同调与非阿贝尔拓扑障碍维度对其完成的本质升维！
+* **nomomo 溯源批评（[`answer/2115603620469151510`](https://www.zhihu.com/answer/2115603620469151510) & `2115612803121861553`，10 赞）与一手核实**：
+  * 指控算术张量几何实为对 **Barsky, Pérez-Marco & Ramis (`arXiv:2606.01395`, 2026)** 大 Witt 环与 eñe 积（并引用 **Antoine-Auguste Le Blanc**, *The eñe product, the big Witt ring and the asymptotic spectrum of tensors*, **`hexagonmath.org/2612.01557v1`** 对照文章）及 **Bryant & Tupper** 多样性理论的“蒸馏换名”。
+  * 一手源码核验表明：OpenAI 11 月 24 日 `Euclidean-geometry` 确未引 Bryant & Tupper，但 12 月 11 日 `Arithmetic-tensor-geometry` 与 `ERH` **已补引 `\bibitem{BryantTupper}` 与 `BryantTupperLinear`**；而 `abc`/`ERH` 引用了 Borger (2011) 与 Hesselholt 的 Witt 向量以及 Ebrahimi-Fard–Guo–Kreimer (2004, `hep-th/0407082`) 的代数 Birkhoff 分解，但确未引 `arXiv:2606.01395`。
+* **其他高信息量回答（卢健龙、云易水寒、initR 0xardye、Cyborg V、巫觋、枕水、LeventAlpoge）**：
+  * **独立验证细节（卢健龙 / 云易水寒）**：**Andrew Sutherland** 与 **Michael Rubinstein** 在 192 核 AWS 沙盒上运行多内核检验（含 `lean4lean`）：ERH 23 分钟全通过，$abc$ 通过（仅四项辅助任务因自动生成项存在严格比较差异），Schanuel（5,993 模块 / 141 万行）主定理通过多内核检查但部分模块内存溢出；`openai/math` 从 736 篇增至 748 篇，此前 10 月 7 日因符号错误主动撤回 3 篇（+14 处修正），说明仓库具备自纠机制，但 **Sutherland 语义鸿沟（形式化命题 $\neq$ 人类原猜想的自动保证）**仍待同行长期核验。
+  * **外围数学条件推论（initR 0xardye / Cyborg V / 卢健龙）**：若上述预印本成立，则条件性地：Schanuel 结合 Macintyre–Wilkie 定理（Poonen *Sampler* Ch. 9）将推出 $(\mathbb{R},+,-,\times,/,\exp)$ 一阶理论可判定，并推导出 $\{e,\pi,\ln\pi,e^\pi,\pi^e\}$、$\pi^\pi$、$2^e$、$\ln q/\ln\pi$ 的超越性/代数独立性；ERH 结合 Hooley (1967) 将推出 Artin 原根猜想；$abc$ 的显式上界仍属“高层幂塔”，尚不可用于暴力有限搜索。同时，**巫觋**对早期 Family 003（*Quasi-RH*）的繁琐特设条件提出质疑，**枕水**对比了 **Levent Alpöge**（11 月 20 日 / 12 月 7 日与 Claude 合作的声明）与 OpenAI 的问题清单。
+
+---
+
+## 二、核心理论框架：有限单群拓扑障碍张量几何与双向迫使刻刀 (COTG v2.0)
 
 ### 2.1 三项原创思想的严格数学化与边界澄清
 
-| 用户的原创直觉 | OpenAI 算术张量几何原型 | 本研究提出的有限单群障碍对应物 (COTG) | 严格数学边界与防过度类比说明（经红队校准） |
+| 原创直觉 | OpenAI 算术张量几何原型 | 本研究有限单群障碍对应物 (COTG v2.0) | 严格数学边界（经双红队校准） |
 | :--- | :--- | :--- | :--- |
-| **类重整化方法 (Renormalization)** | 次可乘张量秩的 Fekete 渐近极限 $\lim_{n\to\infty}\frac{1}{n}\log_2 R(T^{\otimes n}) = \log_2 \underline{R}(T)$ 与 Rota–Baxter / Birkhoff 分解 | 1. **Fekete 渐近秩流**（谱点 $\varphi$ 本身已具乘性，$\frac{1}{n}\log_2\varphi(T^{\otimes n}) \equiv \log_2\varphi(T)$ 是不变观测算子而非非平凡流）；<br>2. **子直商群粗粒化** $C \le G^m \mapsto \pi_S(C)$ 诱导模格伪多样性单调减缩 | 严格区分：物理 Wilsonian RG 涉及不可逆自由度积分与耦合常数的非平凡 $\beta$ 函数跑动；张量渐近谱给出的是乘性渐近不变量与子直粗粒化单调律。 |
-| **工具性类数域扩张 (Instrumental Extension)** | 大 Witt 环 $W(R) \twoheadrightarrow R$：交换环上的可表自函子，锁存各素数 $p$ 进位 | **泛中心扩张 / Schur 覆盖**：$1 \to M(G) \to \widetilde{G} \xrightarrow{\pi} G \to 1$，锁存射影交换子相位 $[\tilde{g}, \tilde{h}] \in M(G)$，并在特征 $0$ 分裂域上将群代数正交分解为超选择扇区 $\mathbb{C}[\widetilde{G}] \cong \bigoplus_{\chi \in \widehat{M(G)}} \mathbb{C}^{\alpha_\chi}[G]$ | 严格区分：泛中心扩张仅在**完全群** $G=[G,G]$（特别地，**所有非阿贝尔有限单群**）范畴上具有唯一函子性；对非完全群 Schur 覆盖不唯一（如 $D_8 \not\cong Q_8$ 同为 $V_4$ 的覆盖），且正交直和分解不含 Witt 环式的跨位进位耦合。 |
-| **双向迫使作为通用“数学刻刀”** | 下颚：局部 $p$-进/重数障碍逼出相关性；<br>上颚：全局 Adelic 乘积公式与凸包平均宽度封顶预算 | **下颚（局部上同调障碍）**：非平凡 $[\alpha]\in H^2(G, F^\times)$ 迫使 $\mathrm{ord}([\alpha]) \mid d_i$、$d_i \ge m \ge 2$（彻底禁止 1 维经典扇区）；且当 $[\alpha]\notin B_0(G)$（对**所有有限单群**由 Kunyavskii 2010 定理 $B_0(G)=0$ 自动成立！）时迫使严格类压缩 $r_\alpha < k(G)$；<br>**上颚（全局守恒）**：特征不整除 $|G|$ 的分裂域上满足 Plancherel 守恒 $\sum_{i=1}^{r_\alpha} d_i^2 = |G|$，并受普遍谱展宽支配 $\sigma(G,\alpha) \le \sigma(G,1)$ 钳制 | 1. **几何边界**：Bryant–Tupper 多样性的紧跨度 $T(X,\delta)$ 携带 **$L_\infty$-超凸度量**，**并非 $\mathrm{CAT}(0)$**（即便对平面单位正方形的欧氏平均宽度多样性，其紧跨度含 2 维 $\ell_\infty^2$ 矩形，测地线不唯一！）；应区分“$X$ 通过平均宽度嵌入希尔伯特/$\mathrm{CAT}(0)$ 空间”与“$T(X,\delta)$ 的内蕴 $L_\infty$ 几何”。<br>2. **正特征边界**：当 $\mathrm{char}(F) \mid |G|$ 时 Maschke/Wedderburn 与 $\sum d_i^2=|G|$ 失效（若 $F$ 非分裂域还会出现非平凡 Schur 指标 $m_F(\chi)>1$），但行列式整除下颚 $m \mid d_i$（在 $H^2(G,F^\times)$ 中）与 Goursat 切分秩在**任意特征下均无损保留**！ |
+| **类重整化方法** | 次可乘张量秩的 Fekete 渐近极限 $\lim_{n\to\infty}\frac{1}{n}\log_2 R(T^{\otimes n}) = \log_2 \underline{R}(T)$ 与 Rota–Baxter / Birkhoff 分解 | 1. **Fekete 渐近秩流**（谱点 $\varphi$ 具精确乘性，为不变观测算子）；<br>2. **子直商群粗粒化** $C \le G^m \mapsto \pi_S(C)$ 诱导模格伪多样性单调减缩 | 区分物理 Wilsonian RG 的耦合跑动与张量渐近谱的乘性渐近极限。 |
+| **工具性类数域扩张** | 大 Witt 环 $W(R) \twoheadrightarrow R$（含 eñe 积进位锁存） | **泛中心扩张 / Schur 覆盖**：$1 \to M(G) \to \widetilde{G} \xrightarrow{\pi} G \to 1$，锁存射影交换子相位 $[\tilde{g},\tilde{h}]\in M(G)$，并在特征 $0$ 分裂域上正交分解 $\mathbb{C}[\widetilde{G}] \cong \bigoplus_{\chi \in \widehat{M(G)}} \mathbb{C}^{\alpha_\chi}[G]$ | 泛中心扩张仅在**完全群** $G=[G,G]$（含所有非阿贝尔有限单群）上唯一函子化；非完全群覆盖不唯一（如 $D_8 \not\cong Q_8$ 同覆盖 $V_4$）。 |
+| **双向迫使作为通用“数学刻刀”** | 酱紫君 #3“求导两功能拆开”：局部 $p$-进/Witt/重数逼出相关性 + 全局谱熵/Adèle 守恒封顶 | **下颚（上同调障碍）**：非平凡 $[\alpha]\in H^2(G,F^\times)$ 迫使 $\mathrm{ord}([\alpha])\mid d_i, d_i\ge m\ge 2$（零 1 维泄漏），对所有有限单群由 Kunyavskii (2010) $B_0(G)=0$ 强制 $r_\alpha < k(G)$；<br>**上颚（全局守恒）**：$\sum d_i^2 = |G|$（$\mathrm{char}(F)\nmid |G|$ 分裂域）+ 普遍谱展宽支配 $\sigma(G,\alpha) \le \sigma(G,1)$ | 1. **正特征边界**：$\mathrm{char}(F)\mid |G|$ 时 Maschke 失效，但 $m \mid d_i$ 与 Goursat 切分秩在任意特征下保留；<br>2. **紧跨度边界**：Bryant–Tupper 紧跨度 $T(X,\delta)$ 为 $L_\infty$-超凸空间而非 $\mathrm{CAT}(0)$（单位正方形已给出反例）。 |
 
-### 2.2 三套严格类比度量方法 (Analogous Metrics)
+### 2.2 三套严格类比度量方法
 
-#### 度量一：正规子群模格伪多样性 $D_{\mathrm{norm}}(A)$（推广 Birkhoff 1940 与 Bryant–Tupper 多样性）与“正规 vs 非正规”Ingleton 分界定理
-给定**任意有限群** $C$ 及一族正规子群 $\{N_a \trianglelefteq C\}_{a \in J}$（如子直群码 $C \le \prod_{j\in J} G_j$ 的坐标核 $N_j = \ker(\pi_j|_C)$），对非空子集 $A \subseteq J$ 令 $M(A) = \prod_{a\in A} N_a$、$K(A) = \bigcap_{a\in A} N_a$，定义**正规子群模格伪多样性**：
-$$D_{\mathrm{norm}}(A) := \log_2 \frac{|M(A)|}{|K(A)|} = \log_2\bigl[M(A) : K(A)\bigr], \qquad D_{\mathrm{norm}}(\emptyset) := 0$$
-及其无对数自然数版 **Jordan–Hölder 合成长度伪多样性** $D_\ell(A) := \ell(M(A)) - \ell(K(A)) \in \mathbb{N}$。这是 **Birkhoff (1940)** 模格赋值度量 $d(x,y) = v(x \vee y) - v(x \wedge y)$ 向多点子集的自然推广；一般情形下它构成 **Bryant–Tupper 伪多样性 (pseudo-diversity)**（当且仅当站点映射 $a \mapsto N_a$ 单射且赋值严格单调时满足严格公理 D1：$\delta(A)=0 \iff |A|\le 1$）。
+#### 度量一：正规子群模格伪多样性 $D_{\mathrm{norm}}(A)$ 与“正规 vs 非正规”Ingleton 绝对分界
+对任意有限群 $C$ 及一族正规子群 $\{N_a \trianglelefteq C\}_{a \in J}$，令 $M(A) = \prod_{a\in A} N_a$、$K(A) = \bigcap_{a\in A} N_a$，定义 **Birkhoff (1940) 多点模格伪多样性**：
+$$D_{\mathrm{norm}}(A) := \log_2 \frac{|M(A)|}{|K(A)|}, \qquad D_\ell(A) := \ell(M(A)) - \ell(K(A)) \in \mathbb{N}$$
+（严格 Bryant–Tupper 多样性当且仅当站点映射 $a \mapsto N_a$ 单射且赋值严格单调）。
+* **定理 1A（加强三角不等式 — Lean 4 无条件已证 `latDiversity_strengthened_triangle` & `mulDiversity_strengthened_triangle`）**：对任意非空 $B \neq \emptyset$，$D_{\mathrm{norm}}(A \cup C') + D_{\mathrm{norm}}(B) \le D_{\mathrm{norm}}(A \cup B) + D_{\mathrm{norm}}(B \cup C')$，二元时退化为信息变差 $H(a\mid b)+H(b\mid a)$。480 阶非阿贝尔纤维积 $\mathrm{SL}(2,5)^3 \times_{A_5}$ 全部 $250,047$ 组非空三元组穷举零违背。
+* **定理 1B（正规子群恒守 Ingleton 定理 — Lean 4 加性与精确乘法双版无条件已证 `modular_lattice_ingleton_ineq` & `multiplicative_normal_ingleton_ineq`）**：在任意模赋值格 / 正规子群乘法格中，任意四元组均满足
+  $$|a\wedge c|\,|b\wedge c|\,|a\wedge d|\,|b\wedge d|\,|a\wedge b| \;\le\; |a|\,|b|\,|c\wedge d|\,|a\wedge b\wedge c|\,|a\wedge b\wedge d|.$$
+  故**任何正规子群子直群码（哪怕取自非阿贝尔有限单群）都永远无法跳出 Ingleton 熵锥**！
+* **定理 1C（非正规子群突破 Ingleton 锥 — Lean 4 内核端到端已证 42 偶置换 `a7_subgroups_valid_even_and_closed` & `a7_ingleton_end_to_end_violation`）**：在非阿贝尔有限单群 $A_7$ 中，将 Mao–Hassibi (2009) 最小违背群 $S_5$ 的四子群 $(S_3, F_{20}, D_8, D_8)$ 经偶置换奇偶提升嵌入，全部 42 个偶置换已在 Lean 4 内核（零 `native_decide`）验证双射、偶性、无重、乘法与逆元闭合及精确交阶，得 $\mathrm{Ing} = \log_2(120/128) = \log_2(15/16) \approx -0.093109\text{ bits} < 0$（对应 4 体混态或 5 体纯态 $|\Psi\rangle_{12345}$ 的约化冯诺依曼熵违背，严格超越阿贝尔稳定子态，Linden–Matúš–Ruskai–Winter 2013）。
 
-* **定理 1A（加强 Bryant–Tupper 三角不等式 — Tier A: Lean 4 模格无条件已证 `latDiversity_strengthened_triangle` & `mulDiversity_strengthened_triangle`）**：
-  对任意非空 $B \neq \emptyset$ 及任意 $A, C'$，有带重叠盈余项的加强不等式：
-  $$D_{\mathrm{norm}}(A \cup C') + D_{\mathrm{norm}}(B) \;\le\; D_{\mathrm{norm}}(A \cup B) + D_{\mathrm{norm}}(B \cup C')$$
-  且对二元子集精确退化为信息变差度量 $D_{\mathrm{norm}}(\{a,b\}) = H(a \mid b) + H(b \mid a)$。在 480 阶非阿贝尔纤维积群 $C_{\mathrm{fiber}} = \mathrm{SL}(2,5)^3 \times_{A_5}$ 的 6 个正规子群上，Python 对全部 $63^3 = 250,047$ 组非空三元组穷举验证无一例外（最小盈余 $= 0.0$）。
+#### 度量二：Wedderburn 谱矩价格 $\Phi_\gamma(G,\alpha)$（Plancherel Rényi 熵）与双向迫使夹逼窗口
+在 $\mathrm{char}(F)\nmid |G|$ 的分裂域上，无条件定义 $\Phi_\gamma(G,\alpha) := \log_2 S_\gamma(G,\alpha)$（$S_\gamma = \sum_{i=1}^{r_\alpha} d_i^\gamma$），等价于 Plancherel Rényi 熵 $H_{\gamma/2}(p_{\mathrm{Planch}}) = \frac{2}{2-\gamma}(\Phi_\gamma - \frac{\gamma}{2}\log_2|G|)$。明确区分：**$\gamma=3,4$ 绝非 Strassen 谱点**（因 $\phi(\langle d,d,d\rangle) \le d^\omega < d^{2.3714}$），$\gamma=9/4$ 的谱点解释**条件依赖**于 OpenAI 未审稿预印本。
+* **定理 2（双向迫使夹逼定理 — Lean 4 `BidirectionalForcingChisel.lean` 整数幂无条件已证）**：
+  1. $r_\alpha m^2 \le |G|$（`class_count_ceiling`）；
+  2. 双下颚精确层级 $L_1 = |G|m^{\gamma-2} \le L_2 = r_\alpha^{1-\gamma/2}|G|^{\gamma/2} \le S_\gamma$（`forcing_lower_L2_dominates_L1_p4`，其中 $L_1$ 是无需知道 $r_\alpha$ 的普遍地板）；
+  3. 精确 Hölder $(2,3)$ 界 $|G|^3 \le r_\alpha S_3^2$ 与单纯形极点上界 $S_4 \le (|G|-(r_\alpha-1)m^2)^2 + (r_\alpha-1)m^4$；
+  4. 等维刚性充要条件 $|G|^2 = r_\alpha S_4 \iff$ 所有 $d_i$ 相等（$r_\alpha=1$ 中心型精确塌缩，而 Howlett–Isaacs 1982 禁止非阿贝尔单群为中心型）；零 1 维泄漏（`chisel_forbids_one_dim_leakage`）。
 
-* **定理 1B（正规子群子直群码恒遵守 Ingleton 不等式 — Tier A: Lean 4 模格无条件已证 `modular_lattice_ingleton_ineq`）**：
-  在**任意**模赋值格（特别地，**任意有限群——不论阿贝尔还是非阿贝尔有限单群——的正规子群格 $\mathrm{Norm}(C)$**）中，任意四元组 $a, b, c, d$ 恒满足：
-  $$v(a\wedge c) + v(b\wedge c) + v(a\wedge d) + v(b\wedge d) + v(a\wedge b) \;\le\; v(a) + v(b) + v(c\wedge d) + v(a\wedge b\wedge c) + v(a\wedge b\wedge d)$$
-  由此严格证明：**任何非阿贝尔子直群码（虽然其 Goursat 切分秩 $r_{T_C}(S)=|\pi_S C||\pi_{S^c} C|/|C|$ 与次模性在任意特征域均成立）都无法跳出 Ingleton 熵锥！**
+#### 度量三：交换子通量 $\omega_\alpha$、Bogomolov 乘子 $B_0(G)$ 与普遍谱展宽支配定理
+* 规范不变通量 $\omega_\alpha(g,h) = \alpha(g,h)\alpha(h,g)^{-1}$ 在单射系数扩张 $\phi: A\hookrightarrow B$（如 $\mu_2\hookrightarrow \mathbb{C}^\times$）下保持非平凡性（Lean 4 `commFlux_pushforward_noncoboundary`），并在中心扩张下精确等于提升交换子 $[s(g), s(h)]$。
+* 一般有限群的 $[\alpha]\neq 1$ 若落入 **Bogomolov 乘子 $B_0(G)$** 则有 $\omega_\alpha \equiv 1$ 与 $r_\alpha(G)=k(G)$（零压缩）；但对**一切非阿贝尔有限单群**，**Kunyavskii (2010, CFSG)** 证明 $B_0(G)=0$，故每个非平凡 Schur 障碍必强制严格类压缩 $r_\alpha(G) < k(G)$！
+* **普遍谱展宽支配定理**：对任意有限群与任意 2-上闭链，$\sigma(G,\alpha) := d_{\max}(G,\alpha)/d_{\min}(G,\alpha) \le \sigma(G,1) = d_{\max}(G,1)$（5 行证明：$\rho_{\max}\otimes\rho_{\min}^*$ 含普通不可约成分 $\psi$，由张量–Hom 伴随得 $d_{\max}(\alpha) \le \dim(\psi)\,d_{\min}(\alpha)$；Lean 算术核 `spectral_spread_dominance_bound`）。
 
-* **定理 1C（非正规子群陪集分布突破 Ingleton 锥 — Tier A: Lean 4 内核端到端已证 `a7_subgroups_valid_even_and_closed` & `a7_ingleton_end_to_end_violation`）**：
-  要真正超越阿贝尔/稳定子/正规子群的 Ingleton 熵锥，必须使用非阿贝尔群的**非正规子群**（Chan–Yeung 2002; Matúš 2006; Mao–Hassibi 2009）。由 Mao–Hassibi (2009) 与 Boston–Nan (2012) 知一切阶 $< 120$ 的群（含 $A_5$，我们已在全部 59 个子群上穷举确认）均满足 Ingleton；最小违背群 $S_5 \cong \mathrm{PGL}(2,5)$（120 阶）经奇偶提升 $\sigma \mapsto \sigma\cdot(5,6)^{\mathrm{sgn}(\sigma)}$ 嵌入非阿贝尔有限单群 **$A_7$（2520 阶）**后，得到四个显式非正规子群 $(H_1, H_2, H_3, H_4) \cong (S_3, F_{20}, D_8, D_8)$（共 42 个偶置换，已**全部在 Lean 4 内核无 `native_decide` 直接验证**双射性、偶性、无重、含单位元、乘法与逆元闭合及精确交阶）：
-  $$\mathrm{Ing}(H_1, H_2; H_3, H_4) = \log_2 \frac{6 \cdot 20 \cdot 1 \cdot 1 \cdot 1}{2 \cdot 4 \cdot 2 \cdot 4 \cdot 2} = \log_2 \frac{120}{128} = \log_2 \frac{15}{16} \approx -0.093109\text{ bits} < 0.$$
-  *(量子纠缠严谨说明)*：由强次可加性（SSA），任意 **4 体纯态**必满足 Ingleton；要将上述违背实现为量子冯诺依曼熵，须取 4 体混态（经典对角态）或 **5 体纯态** $|\Psi\rangle_{12345} = |A_7|^{-1/2}\sum_{g\in A_7}|gH_1\rangle|gH_2\rangle|gH_3\rangle|gH_4\rangle|g\rangle$ 的 4 体约化态（Linden–Matúš–Ruskai–Winter 2013），这严格超越了一切稳定子态的熵锥。
+### 2.3 【v2.0 新增突破】回应上杉夏香与 Berg–Nikolaev $\mathrm{CAT}(0)$ 几何：Schur 覆盖诱导的“欧氏平坦 ($B_2$) $\longrightarrow$ 分支非欧 $\mathrm{CAT}(0)$ ($M_3$)”几何相变定理
 
-#### 度量二：Wedderburn 谱矩价格 $\Phi_\gamma(G, \alpha)$（Plancherel Rényi 熵等价形式）与双向迫使夹逼窗口
-设 $G$ 为有限群，取特征不整除 $|G|$ 的分裂域 $F$（如 $F = \mathbb{C}$）与 2-上闭链 $\alpha \in Z^2(G, F^\times)$（上同调阶 $m = \mathrm{ord}([\alpha]) \ge 1$），记扭曲群代数 $F^\alpha[G] \cong \bigoplus_{i=1}^{r_\alpha} M_{d_i}(F)$ 的不可约射影维数谱为 $\{d_i\}_{i=1}^{r_\alpha}$。对任意实指数 $\gamma > 2$，无条件定义 **$\gamma$-阶 Wedderburn 谱矩价格**：
-$$\Phi_\gamma(G, \alpha) := \log_2 S_\gamma(G, \alpha), \qquad S_\gamma(G, \alpha) := \sum_{i=1}^{r_\alpha} d_i^\gamma, \qquad \Delta_\gamma(G, \alpha) := \Phi_\gamma(G, \alpha) - \log_2 |G|.$$
-它等价于 Plancherel 分布 $p_i = d_i^2/|G|$ 的 $p = \gamma/2$ 阶 **Rényi 熵**的精确仿射函数：
-$$H_{\gamma/2}(p_{\mathrm{Planch}}) = \frac{2}{2 - \gamma}\Bigl(\Phi_\gamma(G, \alpha) - \frac{\gamma}{2}\log_2 |G|\Bigr), \qquad \lim_{\gamma \to 2^+} H_{\gamma/2} = H_{\mathrm{Planch}}(G, \alpha) = -\sum_{i=1}^{r_\alpha} p_i \log_2 p_i.$$
+直接呼应知乎中酱紫君 #1 对 **Berg–Nikolaev $\mathrm{CAT}(0)$ 拟线性化**与 OpenAI `intro.tex` L118 **Hamming 正方形四点违背**的剖析，以及上杉夏香关于“基石论文零上同调”的锐评，我们在新模块 [`lean/Cat0NegativeTypeObstruction.lean`](../lean/Cat0NegativeTypeObstruction.lean) 中无条件证明了如下完整的几何相变链：
 
-> **关键数学界定（红队 [C1] 修正）**：
-> 1. **$\gamma = 3$ 与 $\gamma = 4$ 绝不是 Strassen 谱点！** 任意 Strassen 谱点 $\phi \in X(\mathcal{T}_F)$ 在 $\langle d, d, d \rangle$ 上必满足 $d^2 \le \phi(\langle d,d,d\rangle) \le d^\omega < d^{2.3714} < d^3 < d^4$（$S_3$ 直接违背 Strassen 限制单调性，因为 $\langle 2,2,2\rangle \le \langle 7\rangle$ 但 $2^3 = 8 > 7$）。在无条件框架中，$S_3$ 是块对角双线性体积矩，$S_4/|G|^2$ 是 Plancherel 碰撞概率/纯度（对应 Rényi-2 熵 $H_2 = -\log_2(S_4/|G|^2)$）。
-> 2. **$\gamma = 9/4$ 的 Strassen 谱点解释是条件性的**：对任意 $\phi \in X(\mathcal{T}_F)$（即使非对称，由 Erdős 1946 乘性单调函数定理），$\phi(\langle d,d,d\rangle) = d^\gamma$ 对某个 $\gamma \in [2, \omega]$ 成立；但目前经同行评议的文献中已知谱点均给出 $\gamma = 2$（塌缩为常数 $\log_2|G|$），因此将 $\Phi_{9/4}$ 解释为张量 $\mathcal{T}_{G,\alpha} \cong \bigoplus \langle d_i,d_i,d_i\rangle$ 的 Strassen 欧氏三脚架谱价格**条件依赖于 OpenAI 2026 年 11 月 24 日 $\omega = 9/4$ 预印本通过同行评议**；而在本文无条件定义下，$\Phi_{9/4}$ 始终是合法的 $p = 9/8$ 阶 Plancherel Rényi 矩。
+1. **原始 Birkhoff 度量在布尔正方形上违背 Berg–Nikolaev（`birkhoff_square_violates_berg_nikolaev`）**：在 $B_2 = \mathrm{Norm}(C_2\times C_2)$ 上，原始度量 $d(x,y) = v(x\vee y)-v(x\wedge y)$ 在四角处满足 $d(00,11)^2 + d(10,01)^2 = 8 > 4 = d(00,01)^2 + d(10,11)^2 + 2 d(00,10)d(11,01)$，精确复现 OpenAI 的 Hamming 方块障碍。
+2. **平方根弦长度量 $\sqrt{d}$ 在 $\mathbb{Z}^n$ 上恒守 Berg–Nikolaev 与 Schoenberg 负型（`int_euclid_obeys_berg_nikolaev_sq`, `schoenberg_negative_type_universal`）**：对任意 $\mathbb{Z}^n$ 与任意零和整数权向量 $\sum c_i = 0$，恒有 $\sum_{i,j} c_i c_j \|p_i - p_j\|^2 = -2\|\sum c_i p_i\|^2 \le 0$，且任意四点严格满足平方版 Berg–Nikolaev $\mathrm{CAT}(0)$ 不等式（实希尔伯特空间 $\mathcal{H}$ 由同形经典实内积恒等式 Schoenberg 1938 保证）。
+3. **非阿贝尔有限单群直积的布尔正规子群刚性（`nonabelian_simple_direct_product_normal_classification`）**：对**任意两个非阿贝尔单群** $S_1, S_2$（即便同构如 $A_5 \times A_5$，因中心平凡故对角子群不正规！），我们无条件（零公理）证明 $S_1 \times S_2$ 的**每一个正规子群**只能是 $\{1\}, S_1\times\{1\}, \{1\}\times S_2, S_1\times S_2$ 之一！故 $\mathrm{Norm}(S_1\times S_2) \cong B_2$ 恒为分配布尔格，其平方根多样性 $\sqrt{D_{\mathrm{norm}}}$ **精确等距嵌入二维欧氏平坦空间 $\mathbb{R}^2$**（在 Jordan–Hölder 长度 $v_\ell \in \{0,1,2\}$ 下中心化 Gram 特征值为 $[0, 0, 1, 1] \ge 0$；采用 $D_{\mathrm{norm}} = \log_2|\cdot|$ 仅整体缩放正常数因子 $\log_2 60$，Gram 特征值为 $[0, 0, \log_2 60, \log_2 60] \ge 0$，仍为欧氏正方形）。
+4. **Schur 覆盖提升触发“欧氏平坦 $\to$ 分支非欧 $\mathrm{CAT}(0)$”几何相变（`diamond_M3_violates_schoenberg_negative_type`, `diamond_M3_no_euclidean_sqrt_embedding`）**：一旦对 $A_5 \times A_5$ 施加 **Schur 覆盖提升** $\mathrm{SL}(2,5) \times \mathrm{SL}(2,5)$，其中心 $C_2 \times C_2$ 中的五个中心正规子群 $\{\bot, Z_{\mathrm{left}}, Z_{\mathrm{right}}, Z_{\mathrm{diag}}, \top\}$ 构成整个正规子群格 $\mathrm{Norm}(\mathrm{SL}(2,5)^2)$ 的**精确子格**（并 $MN$ 与交 $M\cap N$ 均与环境格一致），故 $D_{\mathrm{norm}}$ 从完整格 $\mathrm{Norm}(\mathrm{SL}(2,5)^2)$ **等距限制**到非分配模格钻石 $M_3$ 上！对零和整数权 $c = (-3, 2, 2, 2, -3)$，Schoenberg 二次型给出精确正障碍：
+   $$\sum_{i,j \in M_3} c_i c_j\, d_{M_3}(i, j) = \mathbf{+12 \;>\; 0}$$
+   * **欧氏/Hilbert 平坦空间彻底封死**：Lean 4 内核无条件证毕对**任意正整数尺度因子 `scale > 0`**（从而通过通分 `scale = D^2 > 0` 覆盖全部**有理欧氏空间 $\mathbb{Q}^n$**），$(M_3, \sqrt{d_{M_3}})$ 均不可能等距嵌入 $\mathbb{Z}^n$；结合经典实内积 Schoenberg 负型定理（1938）与 Python 精确中心化 Gram 特征值 $[-0.2, 0, 1, 1, 1]$（**Lorentz 符号 $(3, 1, 1)$，$\lambda_{\min} = -1/5 < 0$**），整个正规子群格 $(\mathrm{Norm}(\mathrm{SL}(2,5)^2), \sqrt{D_{\mathrm{norm}}})$ **严格逃离 OpenAI 的一切欧氏/实希尔伯特平坦空间 $\mathcal{H}$**！
+   * **仍落入分支非欧 $\mathrm{CAT}(0)$ 开书空间 $\mathbb{R} \times T_3$（精确揭示 OpenAI 与 Anthropic 几何工具的根本鸿沟）**：令人惊叹的是，$(M_3, \sqrt{d_{M_3}})$ 的全部 $5^4 = 625$ 个四元组**全部严格满足 4 点 Berg–Nikolaev $\mathrm{CAT}(0)$ 不等式**，并且通过将 $\bot = (-\frac{\sqrt{2}}{2}, O)$、$\top = (+\frac{\sqrt{2}}{2}, O)$、$a_k = (0, v_k)$（其中 $T_3$ 为三叉度量树，$d_{T_3}(O, v_k)=\frac{\sqrt{2}}{2}, d_{T_3}(v_j, v_k)=\sqrt{2}$）放置于 3 页开书空间 $Y = \mathbb{R} \times T_3$（由 Reshetnyak 粘合定理 / Bridson–Haefliger II.11.1 无条件为**分支非欧 $\mathrm{CAT}(0)$ 空间**），可实现**全局精确等距嵌入**（数值最大误差 $<10^{-15}$）！
+   * **深刻结论**：Schur 乘子 $M(A_5)=\mathbb{Z}_2$ 的上同调提升触发了从**欧氏平坦 $\mathbb{R}^2$**（5 点 Schoenberg 负型，OpenAI 欧氏张量几何域）到**分支非欧 $\mathrm{CAT}(0)$ 开书 $\mathbb{R}\times T_3$**（仅满足 4 点 Berg–Nikolaev，落入 Anthropic 分支 $\mathrm{CAT}(0)$ 域）的精确几何相变！
 
-* **定理 2（双向迫使夹逼定理 — 整数幂列表级由 Lean 4 `BidirectionalForcingChisel.lean` 无条件已证；实 $\gamma > 2$ 由经典 Hölder/凸性保证）**：
-  在全局 Plancherel 守恒 $\sum_{i=1}^{r_\alpha} d_i^2 = |G|$ 与局部行列式整除地板 $m \mid d_i \implies d_i \ge m$（注意：对非完全群须在 $H^2(G, F^\times)$ 中取阶，对完全群含所有有限单群有 $H^2(G, \mu_m) \hookrightarrow H^2(G, \mathbb{C}^\times)$ 单射）钳制下：
-  1. **类数上限**：$r_\alpha \cdot m^2 \le |G|$（`class_count_ceiling`）；
-  2. **双下颚精确层级 ($L_1 \le L_2 \le S_\gamma$)**：
-     $$L_1 := |G|\,m^{\gamma - 2} \;\le\; L_2 := r_\alpha^{1 - \gamma/2}|G|^{\gamma/2} \;\le\; S_\gamma(G, \alpha)$$
-     由于 $L_2 / L_1 = (|G|/(r_\alpha m^2))^{(\gamma - 2)/2} \ge 1$（`forcing_lower_L2_dominates_L1_p4`），**当 $r_\alpha$ 已知时 $L_2$ 恒支配 $L_1$**；$L_1$ 的独立价值在于**无需知道 $r_\alpha$ 的全局普遍下界**！
-  3. **单纯形极点上颚**：$S_\gamma(G,\alpha) \le \bigl(|G|-(r_\alpha-1)m^2\bigr)^{\gamma/2} + (r_\alpha-1)m^\gamma$（$\gamma=4$ 已在 Lean 无条件证明 `forcing_upper_simplex_p4`）；
-  4. **等维刚性与中心型塌缩**：$|G|^2 = r_\alpha S_4 \iff$ 所有 $d_i$ 相等（`forcing_cauchy_equality_iff_constant`）。当 $r_\alpha = 1$（中心型群，如 $V_4/D_8, V_4/Q_8, C_3^2/\mathrm{Heis}_3$）时 $L_1 = L_2 = S_\gamma = U_{\mathrm{simplex}}$ 精确塌缩。由 **Howlett–Isaacs 定理 (1982, CFSG)**，一切中心型群必可解，故所有非阿贝尔有限单群必有 $r_\alpha \ge 2$。（注意：仅 $r_\alpha \ge 2$ 不足以排除等维，如可解群 $2.A_4 = \mathrm{SL}(2,3)$ 有 $r_\alpha = 3$ 且等维 `[2, 2, 2]`；但在我们的全部非阿贝尔单群算例中均有非等维严格张口 $|G|^2 < r_\alpha S_4$。）
-  5. **零 1 维经典泄漏与单群射影忠实性**：当 $[\alpha]\neq 1 \in H^2(G, F^\times)$ 时 $1 \notin \{d_i\}$（`chisel_forbids_one_dim_leakage`），且对简单群 $G$ 一切 $\alpha$-射影表示均射影忠实（`simple_group_projective_kernel_trivial`）。
-
-#### 度量三：规范不变交换子通量 $\omega_\alpha$、Bogomolov 乘子与普遍谱展宽支配定理
-1. **规范不变通量与 $\alpha$-正则共轭类**：对任意交换对 $gh = hg$，定义 $\omega_\alpha(g,h) := \alpha(g,h)\alpha(h,g)^{-1}$。Lean 4 已无条件证明其严格规范不变性（`commFlux_gauge_invariant`）、在单射系数扩张 $\phi: A \hookrightarrow B$ 下的非平凡保持性（`commFlux_pushforward_noncoboundary`，彻底覆盖 $\mu_2 \hookrightarrow \mathbb{C}^\times$）以及在中心扩张下与提升交换子 $[s(g), s(h)]$ 的恒等性（`commFlux_eq_lifted_commutator`）。元素 $g\in G$ 为 **$\alpha$-正则**当且仅当对**中心化子 $C_G(g)$ 内所有元素 $h$**（不限于 $g$ 的共轭类）均有 $\omega_\alpha(g, h) = 1$。
-2. **Bogomolov 乘子 $B_0(G)$ 与 Kunyavskii (2010) 严格类压缩定理（红队 [C3] 关键升华）**：
-   对一般有限群，非平凡 $[\alpha]\neq 1$ **并不自动保证**严格类压缩 $r_\alpha < k(G)$——精确障碍恰是 **Bogomolov 乘子**（非分歧 Brauer 群）：
-   $$B_0(G) := \ker\!\left(H^2(G, \mathbb{C}^\times) \xrightarrow{\;\mathrm{res}\;} \prod_{A \le G\text{ 双循环阿贝尔}} H^2(A, \mathbb{C}^\times)\right)$$
-   当且仅当 $[\alpha] \in B_0(G)$ 时全部交换对通量 $\omega_\alpha \equiv 1$ 且 $r_\alpha(G) = k(G)$（如 64 阶群或 $p^5$ 阶群）。而对于**所有非阿贝尔有限单群**，**Boris Kunyavskii (2010, *Progr. Math.* 282, 依赖 CFSG)** 证明了 **$B_0(G) = 0$**！因此，**有限单群的每一个非平凡 Schur 障碍类都必然拥有至少一对非平凡交换子通量 $\omega_\alpha(g,h) \neq 1$，从而必然触发严格类压缩 $r_\alpha(G) < k(G)$（$\kappa(G,\alpha) > 0$）**——这恰是单群障碍相较于一般 $p$-群障碍的根本优势！
-3. **定理 3（普遍谱展宽支配定理 — 红队 [M5] 赠予定理，Lean 算术核 `spectral_spread_dominance_bound`）**：
-   对**任意有限群** $G$ 与**任意** $[\alpha] \in H^2(G, \mathbb{C}^\times)$，扭曲扇区的谱展宽比 $\sigma(G,\alpha) := d_{\max}(G,\alpha)/d_{\min}(G,\alpha)$ **恒不超过**无扭曲扇区的展宽比 $\sigma(G, 1) = d_{\max}(G, 1)$：
-   $$\sigma(G, \alpha) \;\le\; \sigma(G, 1).$$
-   *五步证明*：取实现 $d_{\max}(G,\alpha), d_{\min}(G,\alpha)$ 的不可约 $\alpha$-射影表示 $\rho_{\max}, \rho_{\min}$。张量积 $\rho_{\max} \otimes \rho_{\min}^*$ 为 $G$ 的**普通（无扭曲）**表示，必含某个不可约普通成分 $\psi \in \mathrm{Irr}(G)$。由张量–Hom 伴随，$\rho_{\max}$ 是 $\psi \otimes \rho_{\min}$ 的不可约成分，故 $d_{\max}(G,\alpha) \le \dim(\psi)\,d_{\min}(G,\alpha) \le d_{\max}(G,1)\,d_{\min}(G,\alpha)$。*(注：等号在非阿贝尔可解群如 $D_8 \times V_4$ 上可达 $\sigma=2\to 2$；且不同非平凡阶之间不单调，如 $6.A_6$ 中 $m=2 \to 3 \to 6$ 时 $\sigma = 2.50 \to 5.00 \to 2.00$。)*
+![Euclidean Flat B_2 to Branched Non-Euclidean CAT(0) Open Book M_3 Phase Transition](../figures/fig4_cat0_b2_to_m3_obstruction.png)
 
 ---
 
-## 三、重大反直觉发现：朴素单调性证伪与 $\mathrm{PSL}(2,q)$ 二次互反符号二分定理
+## 三、第一性原理有限单群实验结果与 $\mathrm{PSL}(2,q)$ 二次特征符号二分定理
 
-### 3.1 第一性原理全量计算结果表（全部由显式矩阵/置换群表直接算得，零硬编码）
+### 3.1 第一性原理全量计算表（全部由显式矩阵/置换乘法表直接算得，零硬编码）
 
 | 群与 Schur 覆盖 | $|G|$ | 阶 $m$ | $r_\alpha$ | 精确不可约射影维数谱 $\{d_i\}$ | 展宽比 $d_{\max}/d_{\min}$ | $H_{\mathrm{Planch}}$ (bits) | $\Phi_{9/4}$ 及夹逼窗口 $[L_2, U]$ | $S_3$ | $S_4$ |
 | :--- | ---: | :---: | :---: | :--- | ---: | ---: | :--- | ---: | ---: |
@@ -137,16 +139,13 @@ $$H_{\gamma/2}(p_{\mathrm{Planch}}) = \frac{2}{2 - \gamma}\Bigl(\Phi_\gamma(G, \
 | **$\mathrm{PSL}(2,13)$** | 1092 | 1 | 9 | `[1, 7, 7, 12, 12, 12, 13, 14, 14]` | 14.00 | 2.8736 | `10.9969` `[10.9581, 11.3469]` | 13556 | 172404 |
 | **$2.\mathrm{PSL}(2,13)=\mathrm{SL}(2,13)$** | 1092 | 2 | 8 | `[6, 6, 12, 12, 12, 14, 14, 14]` | **2.33** | 2.8152 | `11.0043` `[10.9794, 11.3310]` (**↑**) | **13848** | **180048** |
 
-### 3.2 定理 4（$\mathrm{PSL}(2,q)$ 无穷族二次特征符号二分与 Karamata 优超定理）
-对**所有奇素数幂 $q \ge 5$**（及 $q = 3, \mathrm{PSL}(2,3) \cong A_4$），取来自典范双覆盖 $\mathrm{SL}(2,q) \twoheadrightarrow \mathrm{PSL}(2,q)$ 的 2 阶上闭链 $\alpha_{\mathrm{can}} \in H^2(\mathrm{PSL}(2,q), \mathbb{C}^\times)$（注：在例外情形 $q = 9$ 时 $M(\mathrm{PSL}(2,9)) = \mathbb{Z}_6$，$\alpha_{\mathrm{can}}$ 指其唯一 2 阶子群生成元）。结合经典 Frobenius–Schur 特征标分裂（Tier C）与本文 Lean 4 精确多项式恒等式（Tier A: `psl2_mod1_*`, `psl2_mod3_*`, `psl2_quadratic_reciprocity_sign_flip`），有：
+### 3.2 定理 4（$\mathrm{PSL}(2,q)$ 无穷族二次特征符号二分与 Karamata 优超）
+对所有奇素数幂 $q \ge 5$（及 $q=3, A_4$）与典范双覆盖上闭链 $\alpha_{\mathrm{can}}$（$q=9$ 时为 $M(A_6)=\mathbb{Z}_6$ 唯一 2 阶元），由经典 Frobenius–Schur 特征标分裂（Tier C）与本文 Lean 4 精确多项式恒等式（Tier A: `psl2_mod1_*`, `psl2_mod3_*`, `psl2_quadratic_reciprocity_sign_flip`）：
 
-$$S_3\bigl(\mathrm{PSL}(2,q), \alpha_{\mathrm{can}}\bigr) - S_3\bigl(\mathrm{PSL}(2,q), 1\bigr) = \begin{cases} +\dfrac{3q^2 + 6q - 1}{2} > 0, & q \equiv 1 \pmod 4 \;\Longleftrightarrow\; \chi_2(-1) = (-1)^{(q-1)/2} = +1, \\[10pt] -\dfrac{3(q - 1)^2}{2} < 0, & q \equiv 3 \pmod 4 \;\Longleftrightarrow\; \chi_2(-1) = (-1)^{(q-1)/2} = -1, \end{cases}$$
-$$S_4\bigl(\mathrm{PSL}(2,q), \alpha_{\mathrm{can}}\bigr) - S_4\bigl(\mathrm{PSL}(2,q), 1\bigr) = \begin{cases} +3q(q + 1)^2 > 0, & q \equiv 1 \pmod 4, \\[6pt] -3q(q - 1)^2 < 0, & q \equiv 3 \pmod 4. \end{cases}$$
+$$S_3(\mathrm{PSL}(2,q), \alpha_{\mathrm{can}}) - S_3(\mathrm{PSL}(2,q), 1) = \begin{cases} +\dfrac{3q^2 + 6q - 1}{2} > 0, & q \equiv 1 \pmod 4 \;\Longleftrightarrow\; \chi_2(-1) = (-1)^{(q-1)/2} = +1, \\[10pt] -\dfrac{3(q - 1)^2}{2} < 0, & q \equiv 3 \pmod 4 \;\Longleftrightarrow\; \chi_2(-1) = (-1)^{(q-1)/2} = -1, \end{cases}$$
+$$S_4(\mathrm{PSL}(2,q), \alpha_{\mathrm{can}}) - S_4(\mathrm{PSL}(2,q), 1) = \begin{cases} +3q(q + 1)^2 > 0, & q \equiv 1 \pmod 4, \\[6pt] -3q(q - 1)^2 < 0, & q \equiv 3 \pmod 4. \end{cases}$$
 
-**解析深化（经红队 [M4] 补强）**：
-1. **环面机制与 $\mathbb{F}_q^\times$ 二次特征**：中心对合 $-I \in \mathrm{SL}(2,q)$ 对所有奇 $q$ 同时属于分裂环面 $T_s$ 与非分裂环面 $T_{ns}$；真正随 $q \bmod 4$（即 $\mathbb{F}_q^\times$ 的二次特征 / Jacobi 符号 $(-1)^{(q-1)/2}$）反转的是 **$-I$ 在哪个环面中是平方元**：当 $q \equiv 1 \pmod 4$ 时 $-I \in T_s^2$，扭曲扇区多出一个 $q+1$ 维主序列；当 $q \equiv 3 \pmod 4$ 时 $-I \in T_{ns}^2$，扭曲扇区改为吸纳 $\frac{q+1}{2}$ 维与 $q-1$ 维尖点表示，触发强烈谱均衡化。
-2. **对 $q \equiv 1 \pmod 4$ 的全实指数 $\gamma > 2$ 与全 Rényi 阶优超定理**：将扭曲余谱平方补零得 $A = \bigl((q+1)^2, (\frac{q-1}{2})^2, (\frac{q-1}{2})^2, 0\bigr)$，无扭曲余谱平方为 $B = \bigl(q^2, (\frac{q+1}{2})^2, (\frac{q+1}{2})^2, 1\bigr)$。逐项部分和差 $s_1(A)-s_1(B) = 2q+1 > 0$、$s_2 = q+1 > 0$、$s_3 = 1 > 0$、$s_4 = 0$，故 **$A$ 严格优超 $B$ ($A \succ B$)**！由 **Karamata 不等式**立得：对一切 $q \equiv 1 \pmod 4$，不仅 $\gamma = 3, 4$，而且对**所有实数 $\gamma > 2$** 均有 $\Phi_\gamma(\alpha_{\mathrm{can}}) > \Phi_\gamma(1)$，且对**所有 Rényi 阶 $\alpha > 0$**（含 Shannon 熵 $H_{\mathrm{Planch}}$）均有 $H_\alpha(\alpha_{\mathrm{can}}) < H_\alpha(1)$！
-3. **对 $q \equiv 3 \pmod 4$ 的 Rényi 交叉反转**：由于 $s_3(B) = s_4(B) - 1 < s_4(A) = s_3(A)$，优超在 $s_3$ 处失效，导致 Rényi 熵差 $H_\alpha(\alpha_{\mathrm{can}}) - H_\alpha(1)$ 在 $\alpha = 0$（Hartley 熵 $\log_2 r_\alpha$ 下降！）与 $\alpha = 1$（Shannon 熵 $H_{\mathrm{Planch}}$ 上升！）之间发生精确符号穿越。
+当 $q \equiv 1 \pmod 4$ 时，$-I \in T_s^2$ 且补零扭曲余谱平方严格优超无扭曲余谱平方（$A \succ B$），由 **Karamata 不等式**对**所有实数 $\gamma > 2$** 均有 $\Phi_\gamma(\alpha_{\mathrm{can}}) > \Phi_\gamma(1)$、对**所有 Rényi 阶 $\alpha > 0$** 均有 $H_\alpha(\alpha_{\mathrm{can}}) < H_\alpha(1)$；当 $q \equiv 3 \pmod 4$ 时，$-I \in T_{ns}^2$，优超在 $s_3$ 处失效，导致 Rényi 熵差在 $\alpha=0$（$\log_2 r_\alpha$ 下降）与 $\alpha=1$（$H_{\mathrm{Planch}}$ 上升）之间发生符号穿越。
 
 ![Bidirectional Forcing Pinch Windows](../figures/fig1_bidirectional_pinch.png)
 ![Spectral Equalization and Refutation of Naive Monotonicity](../figures/fig2_spectral_equalization_and_refutation.png)
@@ -154,59 +153,32 @@ $$S_4\bigl(\mathrm{PSL}(2,q), \alpha_{\mathrm{can}}\bigr) - S_4\bigl(\mathrm{PSL
 
 ---
 
-## 四、Lean 4.36.0 零依赖形式化验证架构与三层认知边界总表
+## 四、Lean 4.36.0 零依赖形式化验证架构与三层认知边界总表（v2.0: 70 项审查声明）
 
-整个形式化工程位于 [`lean/`](../lean/)（`packages: []`，无 Mathlib，56 项审查声明，0 `sorry`，0 `admit`，0 `native_decide`，0 自定义公理，全量通过 `lake build` 与 `lake env leanchecker --fresh AuditAll`）。为严格履行 Andrew Sutherland 语义忠实度准则，下表精确标注每一类结论的验证边界：
+整个形式化工程位于 [`lean/`](../lean/)（`packages: []`，无 Mathlib，6 模块 **70 项 `#print axioms` 审查声明**，覆盖全部 **9 类结构体**的非空实例，0 `sorry`，0 `admit`，0 `native_decide`，0 自定义公理，全量通过 `lake build` 与 `lake env leanchecker --fresh AuditAll`）。
 
 | 认知层 | 结论模块与具体内容 | 验证载体 | 明确未在 Lean 内核推导的外部前提 |
 | :--- | :--- | :--- | :--- |
-| **Tier A（Lean 4 内核端到端无条件已证）** | 1. 2-上闭链上同调、交换子通量规范不变性、单射系数扩张推前 $\mu_2 \hookrightarrow B$ 非上边缘性、中心扩张因子集 2-上闭链律、截面平移等价与提升交换子恒等式；<br>2. 显式 $D_8$ 与 $Q_8$ 中心扩张（`d8CentralExt`, `q8CentralExt`）及全部 5 类结构体的非空实例化；<br>3. 任意模赋值格加强 Bryant–Tupper 伪多样性三角不等式（加性 & 乘法列表版）、**普遍模格 Ingleton 不等式** (`modular_lattice_ingleton_ineq`) 与加权切分多样性；<br>4. 精确 `Nat` 列表级双向迫使夹逼定理（整数 $k\ge 2$ 及 $\gamma\in\{3,4\}$、$L_2 \ge L_1$ 层级、$r=1$ 塌缩、等维充要判据、1 维禁用）；<br>5. **端到端 Lean 内核 $A_7$ Ingleton 违背**（42 个显式偶置换双射性、偶性、子群闭合、精确交阶及 $120 < 128$）。 | [`lean/GroupCohomologyObstruction.lean`](../lean/GroupCohomologyObstruction.lean)<br>[`lean/ModularLatticeDiversity.lean`](../lean/ModularLatticeDiversity.lean)<br>[`lean/BidirectionalForcingChisel.lean`](../lean/BidirectionalForcingChisel.lean)<br>[`lean/FiniteSimpleGroupWitnesses.lean`](../lean/FiniteSimpleGroupWitnesses.lean)<br>[`lean/AuditAll.lean`](../lean/AuditAll.lean) | **无外部猜想前提**（仅依赖 Lean 核心公理子集 `{propext, Quot.sound, Classical.choice}`）。 |
-| **Tier A/C 桥接（Lean 证明代数/抽象核心 + 经典定理提供实例桥梁）** | 1. `ProjectiveDetWitness` $\implies m \mid d$（`cocycle_order_divides_dim`）与单群射影核平凡性（`simple_group_projective_kernel_trivial`）；<br>2. $\mathrm{PSL}(2,q)$ 无穷族 Plancherel 守恒与三次/四次精确差多项式恒等式（`psl2_mod1_*`, `psl2_mod3_*`）；<br>3. 谱展宽支配算术核（`spectral_spread_dominance_bound`）。 | Lean 4 模块 1, 3, 4 + 经典群表示论 | 矩阵行列式乘性与齐次性、$\mathrm{Norm}(C)$ 的第二同构/Jordan–Hölder 性质、Maschke–Wedderburn 分解、$\mathrm{SL}(2,q)$ 的 Frobenius–Schur 特征标表、张量–Hom 伴随均作为经典外部桥梁输入，未在零依赖 Lean 中重证。 |
-| **Tier B（Python 第一性原理计算验证 + 5 组 Lean 算术证书）** | 9 个群/泛 Schur 覆盖（含 2160 阶 $6.A_6$ 与 2184 阶 $\mathrm{SL}(2,13)$）的完整乘法表、Burnside–Dixon 特征标分解（验证特征值间隙与共同特征向量残差 $<10^{-7}$）、扭曲群代数中心维数、$S_3^3$ 精确矩阵秩、250,047 组 $D_{\mathrm{norm}}$ 三元组与 $\gamma=9/4$ 浮点夹逼窗口；Lean 中 5 条 `cert_*` 对其维数列表执行精确算术校核。 | [`python/verify_group_obstruction_metrics.py`](../python/verify_group_obstruction_metrics.py)<br>[`python/verify_6a6_and_ingleton.py`](../python/verify_6a6_and_ingleton.py)<br>[`tests/test_cotg_all.py`](../tests/test_cotg_all.py) | 依赖有限尺寸群表计算与双精度特征分解（通过整数舍入误差 $<10^{-11}$ + Plancherel + 整除性 + 残差多重硬断言保护）。 |
-| **Tier C（外部经典/CFSG 定理与条件性前景）** | Howlett–Isaacs (1982, CFSG) 非中心型单群定理、Kunyavskii (2010, CFSG) $B_0(G)=0$、Karamata 优超不等式、以及 OpenAI 2026 预印本 $\omega=9/4$ 下的条件性 Strassen 谱点解释。 | 文献引用（非 Lean 公理） | OpenAI / Anthropic 2026 预印本正处同行评议阶段，严格不作为无条件前提。 |
+| **Tier A（Lean 4 内核端到端无条件已证）** | 1. 2-上闭链上同调、交换子通量规范不变性、单射系数推前 $\mu_2 \hookrightarrow B$、中心扩张 2-上闭链律、截面平移等价与提升交换子恒等式；显式 $D_8$ & $Q_8$ 中心扩张与全部 **9 类结构体**非空实例（含 `mu2ToV4Hom`）；<br>2. 任意模赋值格加强 Bryant–Tupper 伪多样性三角不等式（加性 & 乘法列表版）、**普遍模格加性 & 精确乘法 Ingleton 定理**（`modular_lattice_ingleton_ineq`, `multiplicative_normal_ingleton_ineq`）与加权切分多样性；<br>3. 精确 `Nat` 列表级双向迫使夹逼定理（整数 $k\ge 2$, $\gamma\in\{3,4\}$, $L_2\ge L_1$, $r=1$ 塌缩，等维充要判据，零 1 维泄漏）；<br>4. **Berg–Nikolaev 与 Schoenberg 负型障碍体系**：$B_2$ 原始 Birkhoff 度量违背 Berg–Nikolaev ($8>4$)、$\mathbb{Z}^n$ 普遍平方版 Berg–Nikolaev 与 Schoenberg 负型定理、$M_3$ 钻石 $+12 > 0$ 见证及对**任意正整数尺度 `scale > 0` 的 $\mathbb{Z}^n$（即全部有理欧氏空间 $\mathbb{Q}^n$）不可等距嵌入定理**，以及**非阿贝尔单群直积正规子群布尔刚性定理**（`nonabelian_simple_direct_product_normal_classification`）；<br>5. **端到端 Lean 内核 $A_7$ Ingleton 违背**（42 个显式偶置换双射、偶性、子群闭合、精确交阶及 $120 < 128$）。 | [`lean/GroupCohomologyObstruction.lean`](../lean/GroupCohomologyObstruction.lean)<br>[`lean/ModularLatticeDiversity.lean`](../lean/ModularLatticeDiversity.lean)<br>[`lean/BidirectionalForcingChisel.lean`](../lean/BidirectionalForcingChisel.lean)<br>[`lean/Cat0NegativeTypeObstruction.lean`](../lean/Cat0NegativeTypeObstruction.lean)<br>[`lean/FiniteSimpleGroupWitnesses.lean`](../lean/FiniteSimpleGroupWitnesses.lean)<br>[`lean/AuditAll.lean`](../lean/AuditAll.lean) | **无外部猜想前提**（仅依赖 Lean 核心公理子集 `{propext, Quot.sound, Classical.choice}`）。 |
+| **Tier A/C 桥接** | `ProjectiveDetWitness` $\implies m \mid d$、单群射影核平凡性、$\mathrm{PSL}(2,q)$ 无穷族 Plancherel/三次/四次多项式恒等式、谱展宽支配算术核；由 Lean 的 $\mathbb{Z}^n/\mathbb{Q}^n$ 不可嵌入向**任意实欧氏/希尔伯特空间 $\mathbb{R}^n, \mathcal{H}$** 推广（借助同形实内积 Schoenberg 负型恒等式，Schoenberg 1938）以及 $(M_3,\sqrt{d}) \hookrightarrow \mathbb{R}\times T_3$ 分支 $\mathrm{CAT}(0)$ 开书嵌入（Reshetnyak 粘合定理，Bridson–Haefliger II.11.1）。 | Lean 模块 1, 3, 4, 5 + 经典群表示论 / 度量几何 | 矩阵行列式乘性/齐次性、$\mathrm{Norm}(C)$ 第二同构与 Jordan–Hölder 定理、Maschke–Wedderburn 分解、$\mathrm{SL}(2,q)$ Frobenius–Schur 表、张量–Hom 伴随、实 Schoenberg 定理 (1938) 与 Reshetnyak 粘合定理为经典外部桥梁。 |
+| **Tier B（Python 第一性原理计算 + 5 条 Lean 算术证书）** | 9 个群/泛 Schur 覆盖（含 2160 阶 $6.A_6$ 与 2184 阶 $\mathrm{SL}(2,13)$）乘法表与 Burnside–Dixon 分解（特征值间隙与共同特征向量残差 $<10^{-7}$）、$A_5^2 \leftarrow \mathrm{SL}(2,5)^2$ 的 $B_2 \to M_3$ 实 Gram 谱相变（$\lambda_{\min} = -0.2$）、$(M_3,\sqrt{d})$ 全部 625 个四元组 Berg–Nikolaev 零违背与 $\mathbb{R}\times T_3$ 开书全局等距核验（误差 $<10^{-15}$）、250,047 组 $D_{\mathrm{norm}}$ 三元组与 $S_3^3$ 精确矩阵秩；Lean `cert_*` 对维数列表执行精确算术校核。 | [`python/verify_group_obstruction_metrics.py`](../python/verify_group_obstruction_metrics.py)<br>[`python/verify_6a6_and_ingleton.py`](../python/verify_6a6_and_ingleton.py)<br>[`python/verify_cat0_m3_transition.py`](../python/verify_cat0_m3_transition.py)<br>[`tests/test_cotg_all.py`](../tests/test_cotg_all.py) | 有限群表显式计算 + 双精度特征分解（受多重整数/Plancherel/整除/残差硬断言保护）。 |
+| **Tier C（外部经典/CFSG 与条件性前景）** | Howlett–Isaacs (1982, CFSG)、Kunyavskii (2010, CFSG) $B_0(G)=0$、Karamata 优超不等式、以及 OpenAI 2026 预印本 $\omega=9/4$ 下的条件性 Strassen 谱点解释。 | 文献引用（非 Lean 公理） | OpenAI / Anthropic 2026 预印本正处同行评议，不作为无条件前提。 |
 
 ---
 
-## 五、面向高维空间与代数结构制造的后续研究纲领 (Research Program Roadmap)
+## 五、面向高维空间与代数结构制造的后续研究纲领
 
-### 阶段 I：有限单群 $H^2$ 障碍刻刀库、高秩 Lie 型剩余律与例外 Schur 乘子
-1. **推广 $\mathrm{PSL}(2,q)$ 二次特征二分至高秩 Lie 型单群与交错群**：研究 $\mathrm{PSL}(n,q)$（一般 Schur 乘子阶为 $\gcd(n, q-1)$，并单列例外乘子情形 $\mathrm{PSL}(2,4), \mathrm{PSL}(2,9), \mathrm{PSL}(3,2), \mathrm{PSL}(3,4), \mathrm{PSL}(4,2)$）及双覆盖交错群 $2.A_n$（及例外 $6.A_6, 6.A_7$）的 $n$ 次剩余特征与扭曲谱矩符号/展宽塌缩规律；结合 Landazuri–Seitz–Zalesskii 极小射影维数界收紧单纯形上界 $U_{\mathrm{simplex}}$。
-2. **多档 Schur 覆盖协变码与量子 $t$-设计制造**：严格区分 Song–Cao (`arXiv:2610.18905v2`) 中 $\mathrm{PSL}(2,7)$ 作为阿贝尔 Fano 平面码**位点置换对称群**的角色与本文基于非平凡 Schur 扇区构造**非阿贝尔射影协变码 / 球面 $t$-设计**的路线，利用 $6.A_6$ ($M=\mathbb{Z}_6$) 与 $12.M_{22}$ ($M=\mathbb{Z}_{12}$) 天然零 1 维泄漏的特性雕刻高维抗退相干 Hilbert 子空间。
-
-### 阶段 II：高阶拓扑障碍升级（$H^3(G, U(1))$ Dijkgraaf–Witten 反常与非整融合范畴）
-*（经红队 [C5] 修正）* 将 2-上闭链扭曲群代数 $\mathbb{C}^\alpha[G]$ 升级为带 3-上闭链 $\omega \in H^3(G, U(1))$ 的 **Drinfeld 量子双 $\mathcal{D}^\omega(G)$**（对应 $2+1$D 有限群拓扑序）。须严格注意：对任意有限群 $G$ 与任意 $\omega \in H^3(G, U(1))$，$\mathrm{Rep}(\mathcal{D}^\omega(G)) \simeq \mathcal{Z}(\mathrm{Vec}_G^\omega)$ 始终是**整模张量范畴 (integral MTC)**，每个单对象 $([g], \rho)$ 具有**整数**量子维数 $d_{([g],\rho)} = |[g]|\cdot \dim(\rho) \in \mathbb{Z}_{\ge 1}$（其中 $\rho$ 是中心化子 $C_G(g)$ 在斜积 2-上闭链 $\theta_g(\omega) \in H^2(C_G(g), U(1))$ 下的不可约射影表示），且在 $g=1$ 的电电荷扇区上 $\theta_1(\omega)=1$ 恒平凡。因此：
-1. 在 $\mathcal{D}^\omega(G)$ 中，3-上闭链障碍通过**磁通扇区 $[g] \neq 1$ 上的斜积 2-上闭链 $\theta_g(\omega)$** 迫使磁通任意子的**整数量子维数**下界跃升（同时受总量子维数守恒 $\sum_{a} d_a^2 = |G|^2$ 封顶）；
-2. 若需进一步构造**非整量子维数**（如 Fibonacci / Ising 任意子用于通用拓扑量子计算），则需将双向迫使刻刀从群范畴 $\mathcal{D}^\omega(G)$ 推广至**非整融合张量范畴**与量子群 $U_q(\mathfrak{g})$ 在单位根处的商范畴。
-
-### 阶段 III：非阿贝尔紧跨度、欧氏嵌入边界与非稳定子魔法态下界
-1. 严格区分正规子群伪多样性 $D_{\mathrm{norm}}$ 的 $L_\infty$-超凸紧跨度 $T(J, D_{\mathrm{norm}})$ 与欧氏平均宽度嵌入（$\mathrm{CAT}(0)$ 空间），刻画何时有限群模格伪多样性可等距实现为欧氏凸包平均宽度（即成为可输入 OpenAI 欧氏张量谱框架的合法几何放置）。
-2. 利用本文已在 Lean 4 内核端到端验证的 $A_7$ Ingleton 违背 5 体纯态 $|\Psi\rangle_{12345}$，检验非阿贝尔有限单群诱导的多体张量在量子泛函（Christandl–Vrana–Zuiddam）与稳定子秩框架下是否产生严格超越阿贝尔稳定子态的新下界。
-
-### 阶段 IV：球面 Tits 建筑的欧氏锥、仿射 Bruhat–Tits 建筑与高维非正曲率空间制造
-*（经红队 [C5] 修正）* 有限 Lie 型单群的 **Tits 建筑 (Spherical Tits Buildings)** 其公寓为常正曲率 $+1$ 的球面 $S^{r-1}$，属于 **$\mathrm{CAT}(1)$ 空间**而非 $\mathrm{CAT}(0)$ 空间！要真正对接 Strassen / OpenAI 欧氏谱平坦空间与 $\mathrm{CAT}(0)$ 几何，存在两条严格路径：
-1. 对有限单群的球面 Tits 建筑 $\Delta(G)$ 取**欧氏锥 (Euclidean Cone)** $C_0(\Delta(G))$——由 Berestovskii 定理，任意 $\mathrm{CAT}(1)$ 空间的欧氏锥严格是 **$\mathrm{CAT}(0)$ 空间**，其公寓即为欧氏空间 $\mathbb{R}^r$；
-2. 转向局部域上代数群的**仿射 Bruhat–Tits 建筑**（天然是 $\mathrm{CAT}(0)$ 多面体复形，公寓为欧氏平坦空间）以及有限单群的 **Brown–Quillen $p$-子群复形** $\mathcal{S}_p(G)$，以 Weyl 群/局部上同调障碍构建高维非正曲率代数几何结构的自动化雕刻与 Lean 4 认证流程。
+1. **阶段 I（高秩 Lie 型剩余律、例外 Schur 乘子与协变码制造）**：将 $\mathrm{PSL}(2,q)$ 二次特征二分推广至 $\mathrm{PSL}(n,q)$（含例外乘子 $\mathrm{PSL}(2,4), \mathrm{PSL}(2,9), \mathrm{PSL}(3,2), \mathrm{PSL}(3,4), \mathrm{PSL}(4,2)$）与双覆盖 $2.A_n$（及 $6.A_6, 6.A_7$）；结合 Landazuri–Seitz–Zalesskii 界收紧单纯形上界；利用 $6.A_6$ ($M=\mathbb{Z}_6$) 与 $12.M_{22}$ ($M=\mathbb{Z}_{12}$) 的零 1 维泄漏特性构造高维射影协变码与球面 $t$-设计（严格区别于 Song–Cao `arXiv:2610.18905v2` 中 $\mathrm{PSL}(2,7)$ 作为阿贝尔 Fano 码位点置换对称群的角色）。
+2. **阶段 II（$H^3(G, U(1))$ Dijkgraaf–Witten 反常与非整融合范畴）**：在整模张量范畴 $\mathrm{Rep}(\mathcal{D}^\omega(G))$ 中，利用磁通扇区 $[g]\neq 1$ 上的斜积 2-上闭链 $\theta_g(\omega)\in H^2(C_G(g), U(1))$ 迫使磁通任意子的**整数**量子维数 $|[g]|\cdot \dim(\rho)$ 下界跃升（受总量子维数守恒 $\sum d_a^2 = |G|^2$ 封顶，电扇区 $\theta_1(\omega)=1$ 恒平凡）；并进一步向非整融合张量范畴（$U_q(\mathfrak{g})$ 商范畴）拓展以雕刻非整量子维数任意子。
+3. **阶段 III（非阿贝尔 $M_3$ 障碍与非稳定子魔法态下界）**：系统分类有限群正规子群格的 Schoenberg 负型障碍指数（由 $B_2 \to M_3$ 推广至高维 Schur 覆盖乘积 $\widetilde{S_1}\times\cdots\times\widetilde{S_n}$ 的 Lorentz 符号计数），并基于本文 Lean 内核认证的 $A_7$ 5 体纯态 $|\Psi\rangle_{12345}$ 探索超越阿贝尔稳定子态的新非稳定子秩下界。
+4. **阶段 IV（$\mathrm{CAT}(1)$ 球面 Tits 建筑的 $\mathrm{CAT}(0)$ 欧氏锥与仿射 Bruhat–Tits 建筑）**：通过 Berestovskii 定理对有限单群的球面 Tits 建筑（$\mathrm{CAT}(1)$）取**$\mathrm{CAT}(0)$ 欧氏锥** $C_0(\Delta(G))$，以及转向局部域上的**$\mathrm{CAT}(0)$ 仿射 Bruhat–Tits 建筑**与 Brown–Quillen $p$-子群复形 $\mathcal{S}_p(G)$，实现高维非正曲率代数几何空间的对称性驱动雕刻与 Lean 4 认证。
 
 ---
 
-## 六、双子代理对抗性验证与修订闭环记录 (Adversarial Verification Log)
+## 六、多轮双子代理对抗性验证与修订闭环记录
 
-本项目在初版完成后并行派发了两位完全独立的对抗性子代理——**红队纯数学审稿专家 (`math-referee`, Annals/JAMS 标准)** 与 **独立 Lean 4 语义忠实度审计员 (`lean-auditor`, Sutherland 准则)**——并据其首轮 `REVISE` 报告完成了逐项彻底修订：
+本项目经历了**第一轮 `REVISE` $\to$ 彻底重构 $\to$ 第二轮双 `PASS` $\to$ v2.0 知乎全文直读与 $\mathrm{CAT}(0)$ $B_2\to M_3$ 升级 $\to$ 第三轮终审**的完整红队攻防闭环：
+- **Round 1 $\to$ Round 2**：两位独立子代理（`math-referee` 与 `lean-auditor`）精准捕获了 5 项 CRITICAL（C1–C5：$\gamma=3,4$ 非谱点、正规子群恒守 Ingleton、Bogomolov 乘子 $B_0(G)$、$D_8/Q_8$ 与 $\mu_2\hookrightarrow\mathbb{C}^\times$ 及 $A_7$ 端到端证明、$\mathcal{D}^\omega(G)$ 整性与球面 Tits 建筑 $\mathrm{CAT}(1)$）与 6 项 MAJOR（M1–M6），全部逐条实质性修复并在 Round 2 获得双全票 **`PASS`**。
+- **v2.0 升级（知乎全文直读驱动 + Round 3 精修）**：新增 [`lean/Cat0NegativeTypeObstruction.lean`](../lean/Cat0NegativeTypeObstruction.lean)（12 条 Berg–Nikolaev / Schoenberg 负型与非阿贝尔单群直积布尔刚性定理，含任意正整数尺度 `scale > 0` 覆盖全部 $\mathbb{Q}^n$ 的不可嵌入定理）、`multiplicative_normal_ingleton_ineq`、`mu2ToV4Hom`（9/9 结构体全非空实例化）、[`python/verify_cat0_m3_transition.py`](../python/verify_cat0_m3_transition.py)（含 $(M_3,\sqrt{d})$ 全部 625 四元组 Berg–Nikolaev 零违背与 3 页分支 $\mathrm{CAT}(0)$ 开书 $\mathbb{R}\times T_3$ 全局等距验证）及 [fig4](../figures/fig4_cat0_b2_to_m3_obstruction.png)，全量升级至 6 模块 **70 项** Lean 4 审查声明与 **9/9** 活体+静态测试。
 
-| 来源编号 | 对抗审查指出的核心缺陷 | 本次修订的具体工程与数学落地 |
-| :--- | :--- | :--- |
-| `math-referee` **[C1]** | $\gamma=3,4$ 不能是 Strassen 谱点（$d^2 \le \phi(\langle d,d,d\rangle) \le d^\omega < d^{2.3714}$），且 $\gamma=9/4$ 条件依赖未审稿 2026 预印本 | 将 $\Phi_\gamma$ 无条件重定义为 **Wedderburn $\gamma$-阶谱矩 / Plancherel Rényi 熵仿射函数**，明确排除 $\gamma=3,4$ 的谱点说法，并将 $\gamma=9/4$ 谱点联系标为条件性解释 |
-| `math-referee` **[C2]** | 混淆正规子群子直群码（恒满足 Ingleton）与 $A_7$ 非正规子群陪集分布；且 4 体纯态恒满足 Ingleton | 在 [`lean/ModularLatticeDiversity.lean`](../lean/ModularLatticeDiversity.lean) 中**新增 Lean 4 无条件定理 `modular_lattice_ingleton_ineq`** 严格证明一切正规子群子直码遵守 Ingleton；严格解耦 $A_7$ 非正规陪集见证并补全 Chan–Yeung / Matúš / Mao–Hassibi / LMRW (2013) 5 体纯态说明 |
-| `math-referee` **[C3]** | 漏掉 Bogomolov 乘子 $B_0(G)$ 对一般有限群 $r_\alpha < k(G)$ 的反例，且 $\alpha$-正则定义不精准 | 明确引入 $B_0(G)$ 与 **Kunyavskii (2010, CFSG) $B_0(G)=0$ 定理**，证明有限单群为何必然严格压缩类数；修正 $\alpha$-正则定义至全中心化子 $C_G(g)$ |
-| `math-referee` **[C4]** & `lean-auditor` **Tier 1–2** | 1. $V_4$ 辛上闭链在 $\mu_2$ 上实为 $D_8$ 而非 $Q_8$；<br>2. $\mu_2$ vs $\mathbb{C}^\times$ 系数群陷阱；<br>3. `witness_A7` 仅验证 `120 < 128`；<br>4. 5 个 Lean 结构体缺非空实例；<br>5. 2 处 Lean 文件头文档与代码不符 | 1. 在 [`lean/FiniteSimpleGroupWitnesses.lean`](../lean/FiniteSimpleGroupWitnesses.lean) 中**同时显式构造 `d8Group`/`d8CentralExt` 与 `q8Group`/`q8CentralExt`**；<br>2. 新增 `commFlux_pushforward_noncoboundary` 与 `v4_symp_forbids_dim_one_over_any_extension` 覆盖任意 $\mu_2 \hookrightarrow B$（含 $\mathbb{C}^\times$）；<br>3. **将全部 42 个 $A_7$ 偶置换写入 Lean 4 内核完成端到端闭合与 Ingleton 违背证明**（`a7_subgroups_valid_even_and_closed`, `a7_ingleton_end_to_end_violation`）；<br>4. 实例化全部 5 个结构体 + 补证 `extensionCocycle_section_shift` + 补齐 `PSL(2,11)`/`PSL(2,13)` 证书；<br>5. 建立第四节三层认知边界总表 |
-| `math-referee` **[C5]** | 阶段 II 误称 $\mathcal{D}^\omega(G)$ 含非整量子维数；阶段 IV 误称球面 Tits 建筑是 $\mathrm{CAT}(0)$ | 修正阶段 II 为整模张量范畴磁通斜积 $\theta_g(\omega)$ 迫使整数维数跃升（非整需超越 $\mathcal{D}^\omega(G)$）；修正阶段 IV 为 $\mathrm{CAT}(1)$ 球面建筑的 **$\mathrm{CAT}(0)$ 欧氏锥**及仿射 Bruhat–Tits 建筑 |
-| `math-referee` **[M1–M6]** & `lean-auditor` **Tier 3** | $L_2 \ge L_1$ 冗余性、伪多样性与 Birkhoff 引用、紧跨度非 $\mathrm{CAT}(0)$、$\mathrm{PSL}(2,q)$ Karamata 优超与正特征边界、普遍谱展宽支配定理、Python 相对路径与活体单测 | 全部吸收落地：Lean 新增 `forcing_lower_L2_dominates_L1_p4`、`spectral_spread_dominance_bound`、`mulDiversity_strengthened_triangle`；报告补齐 Karamata 优超、正特征与谱展宽 5 行证明；Python 消除硬编码路径、修复 `-0.0`、加入特征向量残差检查，单测新增活体 $Q_8, \mathrm{SL}(2,5), A_7$ 闭合验证 |
-
-### 第二轮独立对抗回归复审最终裁决
-
-| 独立对抗子代理 | 审查标准 | 第一轮裁决 | 第二轮最终裁决 | 核心核验摘要 |
-| :--- | :--- | :---: | :---: | :--- |
-| **`math-referee`** (红队纯数学审稿专家) | Annals / JAMS 级反例与严谨度审稿 | `REVISE` (5 CRITICAL, 6 MAJOR) | **`PASS`** (0 CRITICAL, 0 MAJOR) | 全部 C1–C5 与 M1–M6 已逐条实质性修复并通过独立推导验证；特别确认 `modular_lattice_ingleton_ineq`、$D_8/Q_8$ 中心扩张、$\mu_2 \hookrightarrow B$ 推前、42 偶置换 $A_7$ 端到端内核证明、$\mathrm{PSL}(2,q)$ Karamata 优超与普遍谱展宽支配定理无懈可击。 |
-| **`lean-auditor`** (独立 Lean 4 语义忠实度审计员) | Andrew Sutherland 语义保真准则 + 独立内核重放 | `REVISE` (语义边界过强、5 结构体未实例化、$A_7$ 仅算术检查) | **`PASS`** (56/56 声明全量通过) | 零 `sorry`/`admit`/`axiom`/`native_decide`/外部依赖；`lake build`、`lake env lean AuditAll.lean`、`lake env leanchecker --fresh AuditAll` 全量 `exit 0`；全部 8 个 Lean 结构体均有非空具体实例；`unittest` 8/8 活体+静态测试通过；三层认知验证边界与 Lean 签名完全一致。 |
-
-完整第一轮与第二轮对抗审查档案保存于 [`results/adversarial_audit_summary.md`](../results/adversarial_audit_summary.md)。
+- **Round 3 终审裁决（双全票 `PASS`）**：针对 v2.0 新增的 $\mathrm{CAT}(0)$ / Schoenberg 模块，两位子代理在 Round 3 初审中独立同时捕获了两项极具深度的核心精化点：（1）显式构造 $(M_3, \sqrt{d_{M_3}}) \hookrightarrow \mathbb{R} \times T_3$（3 页分支 $\mathrm{CAT}(0)$ 开书空间）全局等距嵌入，将几何相变精准升维为 **“欧氏平坦 ($B_2\hookrightarrow\mathbb{R}^2$) $\to$ 分支非欧 $\mathrm{CAT}(0)$ 开书 ($M_3\hookrightarrow\mathbb{R}\times T_3$, $\not\hookrightarrow\mathcal{H}$)”**，直接刻画 OpenAI 与 Anthropic 几何工具的本质鸿沟；（2）将 Lean 不可嵌入定理推广至任意正整数尺度 `scale > 0`（无条件排除所有有理欧氏空间 $\mathbb{Q}^n$）并明确 $\mathbb{Z}^n/\mathbb{Q}^n \to \mathbb{R}^n/\mathcal{H}$ 的 Tier A/C 桥接边界，同时补齐第 9 类结构体非空实例 `mu2ToV4Hom`（全量 70 项审查声明）。全部修正后，两位子代理在 Round 3 终审中均签发无条件 **`PASS`**（0 CRITICAL / 0 MAJOR / 0 MINOR，70/70 声明逐字节匹配 `leanchecker --fresh AuditAll`，9/9 活体+静态测试通过）。

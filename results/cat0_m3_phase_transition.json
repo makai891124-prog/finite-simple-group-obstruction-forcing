@@ -1,0 +1,44 @@
+{
+  "a5x2_distinct_normal_subgroup_orders": [
+    1,
+    60,
+    3600
+  ],
+  "a5x2_normal_lattice_isomorphic_to": "B_2 (4 normal subgroups: {1}, A_5x1, 1xA_5, A_5xA_5)",
+  "sl25x2_central_normal_subgroups": "M_3 diamond sublattice (5 central subgroups: {1}, Z_left, Z_right, Z_diag, Z_2xZ_2; exact isometric sublattice of Norm(SL(2,5)^2))",
+  "phase_transition_classification": "Euclidean Flat (B_2 -> R^2) -> Branched Non-Euclidean CAT(0) Open Book (M_3 -> R x T_3, non-embeddable in any Hilbert flat H)",
+  "berg_nikolaev_raw_B2_lhs": 8.0,
+  "berg_nikolaev_raw_B2_rhs": 4.0,
+  "berg_nikolaev_sqrt_B2_lhs": 4.0,
+  "berg_nikolaev_sqrt_B2_rhs": 4.0,
+  "berg_nikolaev_sqrt_M3_max_margin_all_625_quads": 0.0,
+  "m3_open_book_RxT3_isometry_max_err": 4.441e-16,
+  "gram_eigenvalues_sqrt_B2": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+  ],
+  "gram_eigenvalues_sqrt_B2_Dnorm_log2_60": [
+    0.0,
+    0.0,
+    5.906891,
+    5.906891
+  ],
+  "gram_eigenvalues_sqrt_M3": [
+    -0.2,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "m3_schoenberg_integer_weights": [
+    -3,
+    2,
+    2,
+    2,
+    -3
+  ],
+  "m3_schoenberg_quadratic_form": 12,
+  "b2_max_schoenberg_over_10000_random_zerosum": -0.000527002668
+}

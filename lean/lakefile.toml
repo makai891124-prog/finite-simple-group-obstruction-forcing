@@ -1,5 +1,5 @@
 name = "finite_simple_group_obstruction_forcing"
-version = "0.1.0"
+version = "0.2.0"
 defaultTargets = ["AuditAll"]
 
 [[lean_lib]]
@@ -10,6 +10,9 @@ name = "ModularLatticeDiversity"
 
 [[lean_lib]]
 name = "BidirectionalForcingChisel"
+
+[[lean_lib]]
+name = "Cat0NegativeTypeObstruction"
 
 [[lean_lib]]
 name = "FiniteSimpleGroupWitnesses"

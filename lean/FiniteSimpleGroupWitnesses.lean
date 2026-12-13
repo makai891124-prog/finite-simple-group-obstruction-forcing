@@ -3,7 +3,7 @@ import ModularLatticeDiversity
 import BidirectionalForcingChisel
 
 /-!
-# Module 4: Concrete Central Extensions (D_8 & Q_8), Infinite-Family PSL(2, q)
+# Module 5: Concrete Central Extensions (D_8 & Q_8), Infinite-Family PSL(2, q)
 # Quadratic-Reciprocity Polynomial Identities, End-to-End Lean-Kernel A_7 Ingleton
 # Violation, and Finite Simple Group Spectral Certificates
 
@@ -198,6 +198,20 @@ def v4TrivialNormal : NormalSubgroup v4Group where
   mem_mul := fun a b ha hb => by rw [ha, hb]; rfl
   mem_inv := fun a ha => by rw [ha]; rfl
   mem_conj := fun x a ha => by rw [ha]; rcases x with ⟨x1, x2⟩; cases x1 <;> cases x2 <;> rfl
+
+/-- Klein four-group V_4 as an `AbelianGroup`, used to witness `InjectiveAbelianHom`. -/
+def v4Abelian : AbelianGroup (Bool × Bool) where
+  toGroupStruct := v4Group
+  mul_comm := by
+    intro a b; rcases a with ⟨a1, a2⟩; rcases b with ⟨b1, b2⟩
+    cases a1 <;> cases a2 <;> cases b1 <;> cases b2 <;> rfl
+
+/-- Concrete non-vacuity instance of `InjectiveAbelianHom`: proper embedding mu_2 -> V_4, z |-> (z, false). -/
+def mu2ToV4Hom : InjectiveAbelianHom mu2Abelian v4Abelian where
+  fn := fun z => (z, false)
+  map_mul := fun x y => by cases x <;> cases y <;> rfl
+  map_one := rfl
+  inj := fun x y h => by cases x <;> cases y <;> simp_all
 
 /-- Both D_8 and Q_8 cocycles have non-trivial commuting flux on ((1,0), (0,1)),
     hence neither is a coboundary over mu_2 OR over ANY over-group B (including C^*)! -/

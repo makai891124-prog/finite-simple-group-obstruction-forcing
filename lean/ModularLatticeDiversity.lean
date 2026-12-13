@@ -569,6 +569,102 @@ theorem mulDiversity_strengthened_triangle {L : Type} (ml : MultiplicativeNormal
         · exact ml.le_trans (ml.meet_le_left _ _) (mulMeetNE_le_mem ml p ps u (by rw [← hAB]; exact List.mem_append_left B huA))
         · exact ml.le_trans (ml.meet_le_right _ _) (mulMeetNE_le_mem ml b (bs ++ C) u (List.mem_append_right B huC))
 
+/-- Multiplicative Normal-Subgroup Ingleton Theorem in exact Nat (zero logs, zero floats):
+    In ANY `MultiplicativeNormalLattice` (modeling Norm(C) with exact subgroup orders
+    and Second Isomorphism Theorem |MN|*|M cap N| = |M|*|N|), EVERY quadruple (a, b, c, d)
+    satisfies the exact multiplicative Ingleton inequality:
+        |a^c| * |b^c| * |a^d| * |b^d| * |a^b|
+          <= |a| * |b| * |c^d| * |a^b^c| * |a^b^d|.
+    (Directly matching the exact integer ratio 120 < 128 violated by non-normal A_7 subgroups!) -/
+theorem multiplicative_normal_ingleton_ineq {L : Type} (ml : MultiplicativeNormalLattice L)
+    (a b c d : L) :
+    ml.card (ml.meet a c) * ml.card (ml.meet b c) *
+    ml.card (ml.meet a d) * ml.card (ml.meet b d) *
+    ml.card (ml.meet a b) ≤
+    ml.card a * ml.card b * ml.card (ml.meet c d) *
+    ml.card (ml.meet (ml.meet a b) c) * ml.card (ml.meet (ml.meet a b) d) := by
+  let U := ml.join (ml.meet a c) (ml.meet b c)
+  let V := ml.join (ml.meet a d) (ml.meet b d)
+  have hU_iso : ml.card U * ml.card (ml.meet (ml.meet a c) (ml.meet b c)) =
+      ml.card (ml.meet a c) * ml.card (ml.meet b c) := ml.second_iso_card _ _
+  have hV_iso : ml.card V * ml.card (ml.meet (ml.meet a d) (ml.meet b d)) =
+      ml.card (ml.meet a d) * ml.card (ml.meet b d) := ml.second_iso_card _ _
+  have hUV_iso : ml.card (ml.join U V) * ml.card (ml.meet U V) = ml.card U * ml.card V :=
+    ml.second_iso_card U V
+  have hab_iso : ml.card (ml.join a b) * ml.card (ml.meet a b) = ml.card a * ml.card b :=
+    ml.second_iso_card a b
+  -- Lattice inclusions
+  have hU_meet : ml.le (ml.meet (ml.meet a c) (ml.meet b c)) (ml.meet (ml.meet a b) c) :=
+    ml.le_meet
+      (ml.le_meet (ml.le_trans (ml.meet_le_left _ _) (ml.meet_le_left _ _))
+                  (ml.le_trans (ml.meet_le_right _ _) (ml.meet_le_left _ _)))
+      (ml.le_trans (ml.meet_le_left _ _) (ml.meet_le_right _ _))
+  have hV_meet : ml.le (ml.meet (ml.meet a d) (ml.meet b d)) (ml.meet (ml.meet a b) d) :=
+    ml.le_meet
+      (ml.le_meet (ml.le_trans (ml.meet_le_left _ _) (ml.meet_le_left _ _))
+                  (ml.le_trans (ml.meet_le_right _ _) (ml.meet_le_left _ _)))
+      (ml.le_trans (ml.meet_le_left _ _) (ml.meet_le_right _ _))
+  have hUV_meet : ml.le (ml.meet U V) (ml.meet c d) :=
+    ml.le_meet
+      (ml.le_trans (ml.meet_le_left U V) (ml.join_le (ml.meet_le_right a c) (ml.meet_le_right b c)))
+      (ml.le_trans (ml.meet_le_right U V) (ml.join_le (ml.meet_le_right a d) (ml.meet_le_right b d)))
+  have hUV_join : ml.le (ml.join U V) (ml.join a b) :=
+    ml.join_le
+      (ml.join_le (ml.le_trans (ml.meet_le_left a c) (ml.le_join_left a b))
+                  (ml.le_trans (ml.meet_le_left b c) (ml.le_join_right a b)))
+      (ml.join_le (ml.le_trans (ml.meet_le_left a d) (ml.le_join_left a b))
+                  (ml.le_trans (ml.meet_le_left b d) (ml.le_join_right a b)))
+  -- Convert divisibilities to Nat <=
+  have c1 : ml.card (ml.meet (ml.meet a c) (ml.meet b c)) ≤ ml.card (ml.meet (ml.meet a b) c) :=
+    Nat.le_of_dvd (ml.card_pos _) (ml.card_dvd hU_meet)
+  have c2 : ml.card (ml.meet (ml.meet a d) (ml.meet b d)) ≤ ml.card (ml.meet (ml.meet a b) d) :=
+    Nat.le_of_dvd (ml.card_pos _) (ml.card_dvd hV_meet)
+  have c3 : ml.card (ml.meet U V) ≤ ml.card (ml.meet c d) :=
+    Nat.le_of_dvd (ml.card_pos _) (ml.card_dvd hUV_meet)
+  have c4 : ml.card (ml.join U V) ≤ ml.card (ml.join a b) :=
+    Nat.le_of_dvd (ml.card_pos _) (ml.card_dvd hUV_join)
+  -- Chain exact Nat products:
+  -- LHS = (|a^c|*|b^c|) * (|a^d|*|b^d|) * |a^b|
+  --     = (|U|*|V|) * |a^b| * |(a^c)^(b^c)| * |(a^d)^(b^d)|
+  --     = |U v V| * |a^b| * |U ^ V| * |(a^c)^(b^c)| * |(a^d)^(b^d)|
+  --    <= |a v b| * |a^b| * |c ^ d| * |a^b^c| * |a^b^d|
+  --     = |a| * |b| * |c ^ d| * |a^b^c| * |a^b^d|
+  have hLHS :
+      ml.card (ml.meet a c) * ml.card (ml.meet b c) *
+      ml.card (ml.meet a d) * ml.card (ml.meet b d) *
+      ml.card (ml.meet a b) =
+      (ml.card (ml.join U V) * ml.card (ml.meet a b)) *
+      ml.card (ml.meet U V) *
+      ml.card (ml.meet (ml.meet a c) (ml.meet b c)) *
+      ml.card (ml.meet (ml.meet a d) (ml.meet b d)) := by
+    calc
+      ml.card (ml.meet a c) * ml.card (ml.meet b c) *
+      ml.card (ml.meet a d) * ml.card (ml.meet b d) *
+      ml.card (ml.meet a b)
+          = (ml.card (ml.meet a c) * ml.card (ml.meet b c)) *
+            (ml.card (ml.meet a d) * ml.card (ml.meet b d)) *
+            ml.card (ml.meet a b) := by ac_rfl
+      _ = (ml.card U * ml.card (ml.meet (ml.meet a c) (ml.meet b c))) *
+          (ml.card V * ml.card (ml.meet (ml.meet a d) (ml.meet b d))) *
+          ml.card (ml.meet a b) := by rw [← hU_iso, ← hV_iso]
+      _ = (ml.card U * ml.card V) * ml.card (ml.meet a b) *
+          ml.card (ml.meet (ml.meet a c) (ml.meet b c)) *
+          ml.card (ml.meet (ml.meet a d) (ml.meet b d)) := by ac_rfl
+      _ = (ml.card (ml.join U V) * ml.card (ml.meet U V)) * ml.card (ml.meet a b) *
+          ml.card (ml.meet (ml.meet a c) (ml.meet b c)) *
+          ml.card (ml.meet (ml.meet a d) (ml.meet b d)) := by rw [← hUV_iso]
+      _ = (ml.card (ml.join U V) * ml.card (ml.meet a b)) *
+          ml.card (ml.meet U V) *
+          ml.card (ml.meet (ml.meet a c) (ml.meet b c)) *
+          ml.card (ml.meet (ml.meet a d) (ml.meet b d)) := by ac_rfl
+  rw [hLHS, ← hab_iso]
+  have s1 : ml.card (ml.join U V) * ml.card (ml.meet a b) ≤
+            ml.card (ml.join a b) * ml.card (ml.meet a b) := Nat.mul_le_mul_right _ c4
+  have s2 := Nat.mul_le_mul s1 c3
+  have s3 := Nat.mul_le_mul s2 c1
+  have s4 := Nat.mul_le_mul s3 c2
+  exact s4
+
 -- =========================================================================
 -- 2b. Concrete Non-Vacuity Instances (Bool x Bool = Norm(C_2 x C_2) sublattice)
 -- =========================================================================
