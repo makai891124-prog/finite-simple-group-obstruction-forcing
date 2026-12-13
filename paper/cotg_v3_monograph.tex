@@ -1,0 +1,206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Cohomological Obstruction Tensor Geometry (COTG v3.0)}:\\[4pt]
+\large Higher-Rank Ennola Sign Dichotomy, Dijkgraaf--Witten Slant Anomalies,\\
+Universal Snowflake $\mathrm{CAT}(0)$ Blindness, Lorentz Inertia Inversion, Stabilizer Magic Separation,\\
+and Tits--Brown--Quillen Geometry in Zero-Import Lean 4.36.0}
+\author{Finite Simple Group Obstruction Forcing Research Program\\
+\texttt{https://github.com/makai891124-prog/finite-simple-group-obstruction-forcing}}
+\date{December 2026 \quad|\quad Lean 4.36.0 (\texttt{packages: []}, 115 Audited Declarations) \quad|\quad 3/3 Adversarial Audit PASS}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We complete all four stages of the \emph{Cohomological Obstruction Tensor Geometry} (COTG) research program, upgrading the baseline v2.0 framework (70 Lean declarations) to \textbf{COTG v3.0} across \textbf{10 zero-import Lean 4.36.0 modules (115 kernel-audited declarations, \texttt{leanchecker --fresh AuditAll} exit 0, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms)}, an end-to-end first-principles Python verification suite (\texttt{receipt\_sha256}: \texttt{f8df43bc757d46e2...}, 12/12 live + static unit tests), 8 publication figures, and a unanimous \textbf{3/3 multi-agent Red--Blue adversarial audit \texttt{PASS}}.
+\begin{enumerate}
+  \item \textbf{Stage I (Higher-Rank $A_2$/${}^2A_2$ Ennola Dichotomy, LSZ Chisel, and Projective $t$-Designs):} We prove the exact palindromic polynomial identity $9\Delta S_4(\mathrm{PSL}(3,q)) = P_{A_2}(q) > 0$ ($q\equiv 1\pmod 3$) vs.\ $9\Delta S_4(\mathrm{PSU}(3,q)) = P_{A_2}(-q) < 0$ ($q\equiv 2\pmod 3$) in Lean 4, verify literal 216-element $\mathrm{SU}(3,2)$ ($\Delta S_4=-2496$), prove Landazuri--Seitz--Zalesskii monotone upper-jaw tightening (explicitly separating classical $d_{\mathrm{LSZ}}$ from sector-specific $d_{\min}$ and disclosing $\mathrm{PSL}(3,4)$'s exceptional order-48 Schur multiplier), and certify the exact Welch bound saturation of $2.A_5$ (12 rays in $\mathbb{C}^2$, 5-design) and Valentiner $3.A_6$ (45 and 36 rays in $\mathbb{C}^3$, 3-designs).
+  \item \textbf{Stage II ($H^3$ Dijkgraaf--Witten Slant Anomalies and Fusion Obstructions):} We formalize 3-cocycles, 3-coboundaries, and the exact 4-shuffle pentagon proof of the slant homomorphism $\theta_g: H^3(G,A)\to H^2(C_G(g),A)$ in Lean 4, prove that Type-III $\omega_{\mathrm{III}}(a,b,c)=(-1)^{a_0 b_1 c_2}\in H^3(\mathbb{Z}_2^3,\mu_2)$ forces non-abelian $d=2$ anyons across all 7 magnetic sectors (compressing $64\to 22$ anyons with $\sum d_a^2=64$, $\sum d_a^4: 64\to 232$) over any injective extension $\mu_2\hookrightarrow B$, and give unconditional parity-descent proofs that Fibonacci ($d^2=d+1$) and Ising ($d^2=2$) quantum dimensions admit no rational realizations.
+  \item \textbf{Stage III (Universal Snowflake Blindness, Infinite $M_k$ Lorentz Inversion, and Stabilizer Magic):} Red--Blue analysis uncovered a universal theorem (\texttt{snowflake\_sqrt\_always\_obeys\_berg\_nikolaev}): \emph{every} metric snowflake $(X,\sqrt{d})$ unconditionally obeys 4-point Berg--Nikolaev $\mathrm{CAT}(0)$, explaining zero violations across all $67^4=20{,}151{,}121$ quadruples of $\mathcal{L}(\mathbb{F}_2^4)$ even as 5-point Schoenberg reveals Lorentz negative-inertia inversion $(n_+,n_-,n_0)=(30,36,1)$ and an infinite family $Q(M_k)=4k(k-2)>0$, $\lambda_{\min}(M_k)=-\frac{k-2}{k+2}$ forbidding all $\mathbb{Q}^n$ embeddings. We prove the exact multiplicative Join-Ingleton theorem (\texttt{stabilizer\_composite\_multiplicative\_ingleton}) for all pure and code stabilizer states (all prime, composite, and heterogeneous dimensions), strictly distinguishing $\mathrm{Stab}_{\mathrm{pure}}$ from convex mixtures $\mathrm{STAB}$, and lift $|\Psi_{A_7}\rangle$'s violation to certified trace-distance lower bounds $T(|\Psi_{A_7}\rangle,\mathrm{Stab}_{\mathrm{pure},5})\ge 0.000461326$ and $T(|\Psi_{A_7}\rangle,\mathrm{STAB}_5)\ge 2.128e-07>0$ while $\rho_{1234}\in\mathrm{STAB}_4$ ($T=0$).
+  \item \textbf{Stage IV (Tits Buildings, Affine Bruhat--Tits Trees, and Brown--Quillen Homology):} We formalize the Heawood spherical Tits building $\Delta(\mathrm{SL}(3,2))$ in Lean 4 ($V=14, E=21, \chi=-7$, exact girth $6 \implies \mathrm{CAT}(1)$ critical $2\pi$, Ramanujan $\sqrt{2}<2\sqrt{2}$), prove universal un-snowflaked $\mathrm{CAT}(0)$ for all affine Bruhat--Tits trees, construct the 100\% end-to-end literal-permutation Lean proof of Brown--Quillen $S_2(A_5)$ ($20$ actual $2$-subgroups, $f=(20,15,0), \chi=5\equiv 1\pmod 4$), and verify literal 168-element $\mathrm{SL}(3,2)$ $S_2(\mathrm{PSL}(2,7))$ with exact torsion-free $\mathbb{F}_p$ Betti numbers $[1,8,0]$ across $p\in\{2,3,5,7,1000003\}$, matching $\Delta(\mathrm{SL}(3,2))$ identically.
+\end{enumerate}
+\end{abstract}
+
+\section{Epistemic Architecture and Four-Tier Verification Discipline}
+To eliminate semantic gaps (Andrew Sutherland's semantic-fidelity criterion) and prevent conflation of formal proofs with unrefereed preprints, every claim in COTG v3.0 is classified into four explicit tiers:
+\begin{itemize}
+  \item \textbf{Tier A (Unconditional Lean 4.36.0 Kernel):} 10 zero-import modules (\texttt{packages: []}, no Mathlib), \textbf{115 audited declarations} verified by \texttt{lake env leanchecker --fresh AuditAll} (exit 0), relying strictly on Lean core axioms $\subseteq\{\texttt{propext},\texttt{Quot.sound},\texttt{Classical.choice}\}$.
+  \item \textbf{Tier A--C Bridge:} Algebraic/combinatorial Lean cores combined with classical published theorems (Maschke--Wedderburn, Frobenius--Schur, Schoenberg 1938 real inner products, Reshetnyak gluing Bridson--Haefliger II.11.1, Winter 2016 AFW continuity, Buneman 4-point tree characterization).
+  \item \textbf{Tier B (First-Principles Python Computation):} Explicit finite-field/unitary/permutation group tables and exact $\mathbb{F}_p$ linear algebra, guarded by deterministic \texttt{receipt\_sha256 = f8df43bc757d46e2c16900db099af04802bae65732f9360c07be76f554b135bc} and 12/12 live + static unit tests.
+  \item \textbf{Tier C (Classical/CFSG Literature \& Conditional Context):} Kunyavskii (2010, $B_0(G)=0$), Howlett--Isaacs (1982), Simpson--Frame (1973), Landazuri--Seitz--Zalesskii (1974), Quillen (1978), Brown (1975); late-2026 AI math preprints are strictly external research objects, never Lean axioms.
+\end{itemize}
+
+\section{Foundation Recap (COTG v1.0--v2.0: Modules 1--5, 70 Declarations)}
+Modules 1--5 establish the bidirectional forcing chisel for $H^2(G,F^\times)$ Schur multipliers:
+(i) gauge-invariant commuting-pair flux $\omega_\alpha(g,h)=\alpha(g,h)\alpha(h,g)^{-1}$ and injective coefficient pushforward $\mu_2\hookrightarrow B$;
+(ii) strengthened Birkhoff--Bryant--Tupper triangle inequality and exact additive/multiplicative Universal Normal-Subgroup Ingleton Theorems;
+(iii) Wedderburn spectral-moment pinch $L_1 = |G|m^{\gamma-2} \le L_2 = r_\alpha^{1-\gamma/2}|G|^{\gamma/2} \le S_\gamma \le U_\gamma$ and Universal Spectral Spread Dominance $\sigma(G,\alpha)\le \sigma(G,1)$;
+(iv) the infinite-family $\mathrm{PSL}(2,q)$ quadratic-reciprocity sign flip $\Delta S_4 = \pm 3q(q\pm 1)^2$ ($q\equiv 1$ vs.\ $3\pmod 4$);
+(v) end-to-end 42-permutation Lean kernel proof of $A_7$ Ingleton violation ($120<128$, $\log_2(15/16)\approx -0.093109$ bits); and
+(vi) non-abelian simple direct-product rigidity $\mathrm{Norm}(S_1\times S_2)\cong B_2$ and the Schur-cover Euclidean-flat ($B_2\hookrightarrow\mathbb{R}^2$) $\to$ branched $\mathrm{CAT}(0)$ open-book ($M_3\hookrightarrow\mathbb{R}\times T_3$, $Q=+12>0$, $\not\hookrightarrow\mathcal{H}$) phase transition.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{../figures/fig4_cat0_b2_to_m3_obstruction.png}
+  \caption{v2.0 Baseline: Schur-cover geometric phase transition from Euclidean flat $B_2=\mathrm{Norm}(A_5^2)$ to branched non-Euclidean $\mathrm{CAT}(0)$ open book $M_3\subset\mathrm{Norm}(\mathrm{SL}(2,5)^2)$ ($\lambda_{\min}=-1/5$, Schoenberg $+12>0$).}
+\end{figure}
+
+\section{Stage I: Higher-Rank $A_2$/${}^2A_2$ Ennola Sign Dichotomy, LSZ Chisel, and Projective $t$-Designs (Module 6)}
+\subsection{Exact Rank-2 Ennola Sign Dichotomy}
+Let $G=\mathrm{PSL}(3,q)$ ($q\equiv 1\pmod 3$) or $\mathrm{PSU}(3,q)$ ($q\equiv 2\pmod 3$) with generic order-3 Schur cover $\mathrm{SL}(3,q)$ or $\mathrm{SU}(3,q)$ (noting explicitly that $\mathrm{PSL}(3,4)$ has exceptional Schur multiplier $M(\mathrm{PSL}(3,4))\cong C_4\times C_{12}$ of order $48$, so $\mathrm{SL}(3,4)$ is its generic order-3 quotient cover, while $\mathrm{PSU}(3,2)$ of order $72$ is solvable and $\mathrm{PSU}(3,q)$ is simple for all $q\ge 5$). From Simpson--Frame (1973) degree multiplicities, Module 6 (\texttt{lean/HigherRankAndDesigns.lean}) proves unconditionally over $\mathbb{Z}$:
+\begin{theorem}[Rank-2 Ennola Quartic Sign Dichotomy — \texttt{rank2\_ennola\_quartic\_sign\_flip}]
+Define the scaled quartic spectral shift $P_{A_2}(q) := 9\bigl(S_4(\mathrm{PSL}(3,q),\alpha_3)-S_4(\mathrm{PSL}(3,q),1)\bigr)$. Then
+\begin{align*}
+  P_{A_2}(q) &= 4q^{10} + 10q^9 + 15q^8 + 4q^7 - 16q^6 - 12q^5 + 31q^4 + 28q^3 - 33q^2 - 18q - 13, \\
+  9\Delta S_4(\mathrm{PSU}(3,q)) &= P_{A_2}(-q),
+\end{align*}
+with $P_{A_2}(q_1) > 0$ for all $q_1\ge 1$ and $P_{A_2}(-q_2) < 0$ for all $q_2\ge 2$ (certified by exact positive Taylor shifts at $q=u+1$ and $q=u+2$). Plancherel conservation ($\Delta S_2=0$) and exact cubic sign flip ($3\Delta S_3>0$ vs.\ $<0$) hold identically.
+\end{theorem}
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Stage I Rank-2 Ennola Sign Dichotomy ($\mathrm{PSL}(3,q)$ vs.\ $\mathrm{PSU}(3,q)$). Literal 216-element $\mathrm{SU}(3,2)$ Burnside--Dixon independently recovers $\Delta S_3=-200, \Delta S_4=-2496$ (residual $5.45\times 10^{-13}$).}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Group & $|G|$ & $\Delta S_3$ & $\Delta S_4$ & Sign \\
+    \midrule
+    $\mathrm{PSL}(3,4)$ & $20,160$ & $+213,320$ & $+28,694,400$ & $+1$ \\
+    $\mathrm{PSL}(3,7)$ & $1,876,896$ & $+15,295,952$ & $+10,157,812,224$ & $+1$ \\
+    $\mathrm{PSL}(3,13)$ & $270,178,272$ & $+1,901,772,236$ & $+7,749,554,283,744$ & $+1$ \\
+    $\mathrm{PSL}(3,19)$ & $5,644,682,640$ & $+37,730,825,480$ & $+473,206,434,230,400$ & $+1$ \\
+    $\mathrm{PSL}(3,25)$ & $50,778,000,000$ & $+330,566,471,300$ & $+9,377,621,819,311,200$ & $+1$ \\
+    \midrule
+    $\mathrm{PSU}(3,2)$ (solv.) & $72$ & $-200$ & $-2,496$ & $-1$ \\
+    $\mathrm{PSU}(3,5)$ & $126,000$ & $-528,320$ & $-108,474,240$ & $-1$ \\
+    $\mathrm{PSU}(3,8)$ & $5,515,776$ & $-26,193,440$ & $-22,592,107,776$ & $-1$ \\
+    $\mathrm{PSU}(3,11)$ & $70,915,680$ & $-357,777,200$ & $-812,788,442,400$ & $-1$ \\
+    $\mathrm{PSU}(3,17)$ & $2,317,678,272$ & $-12,406,246,400$ & $-105,432,846,145,536$ & $-1$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{LSZ Monotone Bidirectional Chisel and Welch Projective $t$-Designs}
+Module 6 proves \texttt{lsz\_tightens\_simplex\_upper\_jaw}: raising the minimum projective degree floor from $m$ to any $d_0\ge m$ (such as the classical Landazuri--Seitz--Zalesskii floor $d_{\mathrm{LSZ}}$ or sector-specific $d_{\min}$) monotonically tightens the quartic simplex ceiling $U_4(G,r,d_0)\le U_4(G,r,m)$, strictly whenever $r\ge 2, m<d_0$. Table 2 strictly separates classical $d_{\mathrm{LSZ}}$ from actual sector $d_{\min}$. Module 6 also proves the universal Welch frame-potential bound $N^2 \le D_t \sum_a \mu_a^2$ (\texttt{welch\_frame\_potential\_lower\_bound}), saturated to $<10^{-15}$ by our first-principles unitary group orbits: $2.A_5$ ($120\in\mathrm{SU}(2)$, 12 rays, exact 5-design) and Valentiner $3.A_6$ ($1080\in\mathrm{SU}(3)$, 45 rays and 36 rays, both exact 3-designs), with exhaustive multiplication/generator closure certified.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Stage I LSZ Monotone Chisel Upper-Jaw Tightening (Classical $d_{\mathrm{LSZ}}$ vs.\ Actual Sector $d_{\min}$).}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Cover Sector & $|G|$ & $m$ & $d_{\mathrm{LSZ}}$ & $d_{\min}$ (sector) & $U_4$ Red.\ ($d_{\mathrm{LSZ}}$) & $U_4$ Red.\ ($d_{\min}$) \\
+    \midrule
+    $2.PSL(2,7)$ & $168$ & $2$ & $3$ & $4$ & $23.39\%$ & $48.90\%$ \\
+    $2.PSL(2,11)$ & $660$ & $2$ & $5$ & $6$ & $34.79\%$ & $49.35\%$ \\
+    $2.PSL(2,13)$ & $1,092$ & $2$ & $6$ & $6$ & $36.88\%$ & $36.88\%$ \\
+    $3.PSL(3,4)$ & $20,160$ & $3$ & $6$ & $15$ & $2.14\%$ & $16.36\%$ \\
+    $3.PSL(3,7)$ & $1,876,896$ & $3$ & $48$ & $57$ & $4.83\%$ & $6.78\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/fig5_stage1_rank2_ennola_and_designs.png}
+  \caption{Stage I: (a) Rank-2 Ennola sign dichotomy ($A_2$ vs.\ ${}^2A_2$); (b) LSZ monotone upper-jaw sharpening; (c) Welch bound saturation for $2.A_5$ (5-design) and Valentiner $3.A_6$ (3-designs).}
+\end{figure}
+
+\section{Stage II: $H^3(G,A)$ Dijkgraaf--Witten Slant Anomalies and Fusion Obstructions (Module 7)}
+Module 7 (\texttt{lean/DijkgraafWittenAnomaly.lean}) builds normalized 3-cocycles, 3-coboundaries, centralizer subgroups $C_G(g)$ (including a concrete non-abelian $D_8$ centralizer witness), and the exact 4-shuffle pentagon derivation of the slant-product homomorphism:
+\begin{theorem}[Slant-Product Cohomology Homomorphism — \texttt{slantProductTwoCocycle}, \texttt{slantProduct\_threeCoboundary\_is\_twoCoboundary}]
+For any finite group $G$, abelian $A$, 3-cocycle $\omega\in Z^3(G,A)$, and flux $g\in G$, the map
+$$\theta_g(\omega)(x,y) := \omega(g,x,y)\,\omega(x,g,y)^{-1}\,\omega(x,y,g), \qquad x,y\in C_G(g)$$
+is a normalized Module-1 2-cocycle $\theta_g(\omega)\in Z^2(C_G(g),A)$ inducing a group homomorphism $H^3(G,A)\to H^2(C_G(g),A)$ with trivial electric sector $\theta_1(\omega)\equiv 1$.
+\end{theorem}
+\begin{theorem}[Type-III $\mathbb{Z}_2^3$ Magnetic Anomaly and Fusion Irrationality — \texttt{typeIII\_forbids\_1d\_over\_any\_extension}, \texttt{fibonacci\_fusion\_no\_rational\_dim}, \texttt{ising\_fusion\_no\_rational\_dim}]
+For the Type-III cocycle $\omega_{\mathrm{III}}(a,b,c)=(-1)^{a_0 b_1 c_2}\in Z^3(\mathbb{Z}_2^3,\mu_2)$, ALL 7 nonzero magnetic flux sectors $g\neq 0$ carry non-trivial commutator flux $\omega_{\theta_g}\not\equiv 1$, unconditionally forbidding 1-dimensional magnetic anyons over ANY injective extension $\mu_2\hookrightarrow B$ (including $\mathbb{C}^\times$) and proving $[\omega_{\mathrm{III}}]\neq 1\in H^3(\mathbb{Z}_2^3,B)$. The twisted quantum double $\mathcal{D}^{\omega_{\mathrm{III}}}(\mathbb{Z}_2^3)$ compresses $64\to 22$ anyons ($8\times 1\mathrm{D} + 14\times 2\mathrm{D}$, $\sum d_a^2=64$, $\sum d_a^4: 64\to 232$). Conversely, unconditional integer parity descent proves $d^2\neq d+1$ (Fibonacci) and $d^2\neq 2$ (Ising) admit no rational solutions, cleanly separating integral group-theoretical MTCs from non-integral $U_q(\mathfrak{g})$ fusion categories.
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{../figures/fig6_stage2_dw_typeIII_and_fusion.png}
+  \caption{Stage II: (a) Type-III $H^3(\mathbb{Z}_2^3,\mu_2)$ magnetic-sector splitting ($64\to 22$ anyons, conserved $\sum d_a^2=64$); (b) integral group-theoretical quantum dimensions vs.\ irrational Fibonacci/Ising/$\mathrm{SU}(2)_k$ fusion obstructions.}
+\end{figure}
+
+\section{Stage III: Universal Snowflake Blindness, Infinite $M_k$ Lorentz Inversion, and Stabilizer Magic (Module 8)}
+\subsection{Universal Snowflake $\mathrm{CAT}(0)$ Blindness and Infinite-Family $M_k$ Obstruction}
+During Red--Blue verification of $\mathcal{L}(\mathbb{F}_2^4)$ ($67^4 = 20{,}151{,}121$ quadruples with zero Berg--Nikolaev violations despite 36 negative Gram eigenvalues!), we uncovered and formally proved a universal geometric phenomenon in Module 8 (\texttt{lean/HighDimCat0AndMagic.lean}):
+\begin{theorem}[Universal Snowflake Berg--Nikolaev Blindness — \texttt{snowflake\_sqrt\_always\_obeys\_berg\_nikolaev}]
+For EVERY symmetric pseudo-metric $(X,d)$ obeying the triangle inequality, its square-root snowflake $(X,\sqrt{d})$ unconditionally satisfies the 4-point Berg--Nikolaev $\mathrm{CAT}(0)$ inequality:
+$$d(x,z)+d(y,w) - d(x,w) - d(y,z) \le 2\min\bigl(d(x,y),\,d(z,w)\bigr) \le 2\sqrt{d(x,y)\,d(z,w)}.$$
+\end{theorem}
+Thus 4-point Berg--Nikolaev is universally blind to snowflake curvature, whereas 5-point Schoenberg negative type detects negative Lorentz inertia immediately:
+\begin{theorem}[Infinite $M_k$ Obstruction — \texttt{mk\_diamond\_schoenberg\_exact\_formula}, \texttt{mk\_diamond\_no\_euclidean\_sqrt\_embedding}]
+For every diamond lattice $M_k$ ($k\ge 3$ atoms, realized as $\mathcal{L}(\mathbb{F}_p^2)$ with $k=p+1$), the zero-sum weight $c=(-k,2,\dots,2,-k)$ yields exact Schoenberg form $Q(M_k)=4k(k-2)>0$ and minimum Gram eigenvalue $\lambda_{\min}(M_k)=-\frac{k-2}{k+2}$, unconditionally forbidding isometric embedding of $(M_k,\sqrt{d})$ into ANY positively-scaled $\mathbb{Z}^n$ (hence all $\mathbb{Q}^n$, and via Schoenberg 1938 all $\mathcal{H}$), while embedding isometrically into the $k$-page $\mathrm{CAT}(0)$ open book $\mathbb{R}\times T_k$. Across $\mathcal{L}(\mathbb{F}_2^n)$, negative inertia overtakes positive inertia at $n=4$: $(n_+,n_-,n_0)=(30,36,1)$.
+\end{theorem}
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Stage III: $\mathcal{L}(\mathbb{F}_2^n)$ Lorentz Inertia Inversion and Infinite $M_k \cong \mathcal{L}(\mathbb{F}_p^2)$ Obstruction Law.}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Subspace Lattice & $|X|$ & Lorentz $(n_+,n_-,n_0)$ & $\lambda_{\min}(G)$ & Exhaustive BN Quads \\
+    \midrule
+    $\mathcal{L}(\mathbb{F}_2^1)$ & $2$ & $(1, 0, 1)$ & $0.000000$ & $16$ (0 viol.) \\
+    $\mathcal{L}(\mathbb{F}_2^2)$ & $5$ & $(3, 1, 1)$ & $-0.200000$ & $625$ (0 viol.) \\
+    $\mathcal{L}(\mathbb{F}_2^3)$ & $16$ & $(8, 7, 1)$ & $-0.414214$ & $65,536$ (0 viol.) \\
+    $\mathcal{L}(\mathbb{F}_2^4)$ & $67$ & $(30, 36, 1)$ & $-1.403552$ & $20,151,121$ (0 viol.) \\
+    \midrule
+    Diamond Lattice & $k$ & Schoenberg $4k(k-2)$ & Exact $-\frac{k-2}{k+2}$ & $\mathrm{CAT}(0)$ Open Book \\
+    \midrule
+    $\mathcal{L}(\mathbb{F}_2^2) \cong M_3$ & $3$ & $12$ & $-0.200000$ & $\mathbb{R}\times T_3$ (err $0$) \\
+    $\mathcal{L}(\mathbb{F}_3^2) \cong M_4$ & $4$ & $32$ & $-0.333333$ & $\mathbb{R}\times T_4$ (err $0$) \\
+    $\mathcal{L}(\mathbb{F}_5^2) \cong M_6$ & $6$ & $96$ & $-0.500000$ & $\mathbb{R}\times T_6$ (err $0$) \\
+    $\mathcal{L}(\mathbb{F}_7^2) \cong M_8$ & $8$ & $192$ & $-0.600000$ & $\mathbb{R}\times T_8$ (err $0$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Exact Multiplicative Stabilizer Ingleton Law and Pure vs.\ Convex $\mathrm{STAB}$ Magic Separation}
+Addressing Red--Blue Critical Finding \#1 and Moderate Finding \#2, Module 8 proves the unbounded exact \texttt{Nat} theorem \texttt{dual\_multiplicative\_normal\_join\_ingleton} and its stabilizer specialization \texttt{stabilizer\_composite\_multiplicative\_ingleton} (cancelling exact denominator $D_1^3 D_2^3 D_3^2 D_4^2 > 0$ using only \texttt{[propext]}), proving $\mathrm{Ing}\ge 0$ for ALL pure stabilizer states $\mathrm{Stab}_{\mathrm{pure}}$ and single-subgroup stabilizer code states $\rho_S$ across \emph{all prime, composite, and heterogeneous local dimensions}. Crucially, we maintain the exact convex boundary:
+\begin{itemize}
+  \item Convex mixtures $\mathrm{STAB}=\mathrm{conv}(\mathrm{Stab}_{\mathrm{pure}})$ do \emph{not} obey Ingleton: $\rho_{1234}=\mathrm{Tr}_5|\Psi_{A_7}\rangle\langle\Psi_{A_7}|$ is diagonal in the computational basis, hence $\rho_{1234}\in\mathrm{STAB}_4$ with exact trace distance $T(\rho_{1234},\mathrm{STAB}_4)=0$.
+  \item For the 5-party pure state $|\Psi_{A_7}\rangle$ (dimensions $(420,126,315,315,2520)$), sharpened AFW (Winter 2016) + Audenaert (2007) continuity exploiting $1\leftrightarrow 2$ symmetry ($d_2=126<420=d_1$) certifies $T(|\Psi_{A_7}\rangle,\mathrm{Stab}_{\mathrm{pure},5}) \ge 0.000461326$ (hence stabilizer rank $\ge 2$).
+  \item By purity of $|\Psi_{A_7}\rangle$, $T(|\Psi\rangle\langle\Psi|,\sum_k p_k|\phi_k\rangle\langle\phi_k|)\ge 1-\sum_k p_k|\langle\Psi|\phi_k\rangle|^2 = \sum_k p_k T(|\Psi\rangle,|\phi_k\rangle)^2 \ge (\varepsilon^*)^2$, lifting the separation unconditionally to the \emph{entire 5-party convex stabilizer polytope}:
+  $$T\bigl(|\Psi_{A_7}\rangle\langle\Psi_{A_7}|,\,\mathrm{STAB}_5\bigr) \;\ge\; 2.128e-07 \;>\; 0.$$
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/fig7_stage3_lorentz_inversion_and_magic.png}
+  \caption{Stage III: (a) $\mathcal{L}(\mathbb{F}_2^n)$ Lorentz inertia inversion ($36>30$ at $n=4$) with universal BN blindness; (b) exact $M_k$ curve $\lambda_{\min}=-\frac{k-2}{k+2}$; (c) sharp separation of $|\Psi_{A_7}\rangle$ from $\mathrm{Stab}_{\mathrm{pure},5}$ and $\mathrm{STAB}_5$ vs.\ $\rho_{1234}\in\mathrm{STAB}_4$.}
+\end{figure}
+
+\section{Stage IV: Spherical Tits Buildings, Bruhat--Tits Trees, and Brown--Quillen Homology (Module 9)}
+Module 9 (\texttt{lean/TitsBuildingAndBrownQuillen.lean}) formalizes three foundational Stage IV pillars:
+\begin{enumerate}
+  \item \textbf{Heawood Spherical Tits Building $\Delta(\mathrm{SL}(3,2))$ (\texttt{heawood\_tits\_building\_regular\_and\_euler}, \texttt{heawood\_tits\_building\_exact\_girth\_six}):} Proves in the Lean kernel that the 14-vertex Fano point-line incidence graph is 3-regular, bipartite, has $V=14, E=21, \chi=-7$, contains no 3-, 4-, or 5-cycles, and exhibits an explicit duplicate-free 6-cycle, achieving the exact $\mathrm{CAT}(1)$ critical girth threshold $6\cdot(\pi/3)=2\pi$ (so its Euclidean cone $C_0(\Delta)$ is $\mathrm{CAT}(0)$ by Berestovskii's theorem). Its non-trivial adjacency eigenvalues $\pm\sqrt{2}$ strictly satisfy the Ramanujan bound $2\sqrt{2}\approx 2.8284$.
+  \item \textbf{Affine Bruhat--Tits Trees (\texttt{tree\_h\_config\_obeys\_berg\_nikolaev\_cat0}):} Proves the exact un-snowflaked squared Berg--Nikolaev $\mathrm{CAT}(0)$ inequality across all three H-tree pairings of any tree metric (covering every affine Bruhat--Tits tree $T_{p+1}$ via Buneman's 4-point characterization), cross-checked exhaustively on all $234,256$ quads of $T_3$ and $83,521$ quads of $T_4$ (0 violations).
+  \item \textbf{100\% End-to-End Literal-Permutation Brown--Quillen $S_2(A_5)$ and Exact $\mathbb{F}_p$ Homology of $S_2(\mathrm{PSL}(2,7))$ (\texttt{s2\_a5\_brown\_quillen\_congruence}):} Encodes all 20 actual 2-subgroups of $A_5$ ($5\times V_4 + 15\times C_2$) as literal \texttt{List Nat} permutations of $\{0,\dots,4\}$ inside Lean 4 (using only \texttt{[propext]}), proving bijectivity, even parity, closure, pairwise distinctness, literal subset inclusion $f=(20,15,0)$, and Brown's congruence $\chi=5\equiv 1\pmod 4$. In Python, constructing the literal 168-element matrix group $\mathrm{SL}(3,2)=\mathrm{PSL}(2,7)$ yields $S_2(\mathrm{PSL}(2,7))$ with $f=(77, 231, 147)$, exact boundary nilpotency $\partial_1\partial_2=0$, and exact $\mathbb{F}_p$ Gaussian-elimination boundary ranks $[76,147]$ invariant across ALL five primes $p\in\{2,3,5,7,1000003\}$, certifying torsion-free Betti numbers $[1,8,0]$ and $\chi=-7\equiv 1\pmod 8$ matching $\Delta(\mathrm{SL}(3,2))$ identically (Quillen 1978 homotopy equivalence $S_2(\mathrm{SL}(3,2))\simeq \Delta(\mathrm{SL}(3,2))$).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/fig8_stage4_tits_building_and_brown_quillen.png}
+  \caption{Stage IV: (a) Heawood Tits building $\Delta(\mathrm{SL}(3,2))$ with girth-6 $\mathrm{CAT}(1)$ cycle; (b) Ramanujan spectrum and torsion-free Quillen homotopy match $S_2(\mathrm{PSL}(2,7))\simeq \Delta(\mathrm{SL}(3,2))$; (c) Brown congruences on $S_p(A_5)$ and exhaustive $\mathrm{CAT}(0)$ verification on affine Bruhat--Tits trees $T_3, T_4$.}
+\end{figure}
+
+\section{Red--Blue Adversarial Evolution and Audit Certification}
+COTG v3.0 underwent three independent subagent audits (Mathematical Referee, Lean 4 Semantic Auditor, Code \& Numerical Reproducibility Auditor) across multiple adversarial rounds:
+\begin{itemize}
+  \item \textbf{Mathematical Referee:} Caught the $\mathrm{Stab}_{\mathrm{pure}}$ vs.\ convex $\mathrm{STAB}$ boundary (triggering the purity-lift proof $T(|\Psi_{A_7}\rangle,\mathrm{STAB}_5)\ge 2.12821\times 10^{-7}$), the composite/heterogeneous multiplicative stabilizer Ingleton gap (remediated by exact \texttt{Nat} theorem \texttt{stabilizer\_composite\_multiplicative\_ingleton}), and $\mathrm{PSL}(3,4)$'s exceptional order-48 Schur multiplier vs.\ classical $d_{\mathrm{LSZ}}$; signed off \textbf{Round 2 PASS} (0 Critical, 0 Moderate).
+  \item \textbf{Lean 4 Semantic Auditor:} Caught the abstract $S_2(A_5)$ encoding (upgraded to literal 20-subgroup even permutations of \texttt{Fin 5} in Lean kernel) and verified byte-for-byte \textbf{115/115} declarations via \texttt{lake env leanchecker --fresh AuditAll} (exit 0); signed off \textbf{Round 2 PASS} (0 Critical, 0 Moderate).
+  \item \textbf{Code \& Numerical Reproducibility Auditor:} Drove live v3.0 unit tests with BLAS-invariant \texttt{receipt\_sha256}, independent complement-kernel stabilizer cross-checks, exact $\mathbb{F}_p$ homology ranks, exhaustive multiplication/generator closure on $2.A_5$/$3.A_6$, downward-floored lower bounds, and machine-agnostic path hygiene across all 27 tracked text files; signed off \textbf{Round 3 PASS} (0 Critical, 0 Moderate, 0 Minor blockers).
+\end{itemize}
+
+\end{document}

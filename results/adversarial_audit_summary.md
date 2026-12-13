@@ -47,6 +47,32 @@ Both `math-referee` and `lean-auditor` independently flagged the exact same two 
    - Added concrete non-vacuity instance `mu2ToV4Hom : InjectiveAbelianHom mu2Abelian v4Abelian` (`AuditAll.lean` L79, `[propext]`) so **all 9/9 Lean structures** are concretely instantiated across **70 audited declarations**;
    - Synchronized module header numbers (`Module 4` / `Module 5` / `Module 6`), docstring typo (`diamondM3Lattice`), preprint conditional hedging (Report L13, L60), sublattice isometric restriction & $\log_2(60)$ scaling notes, and bumped `tests/test_cotg_all.py` (`>= 6` Lean files + live $B_2$/$M_3$ Gram, `+12`, and 625-quad Berg–Nikolaev checks).
 
-### 5. Round 3 Final Unanimous Sign-Off
+### 5. Round 3 Final Unanimous Sign-Off (v2.0 Baseline)
 - **`math-referee` Final Verdict:** **`PASS`** (0 CRITICAL, 0 MAJOR, 0 MINOR remaining).
 - **`lean-auditor` Final Verdict:** **`PASS`** (0 CRITICAL, 0 MAJOR, 0 MINOR remaining; byte-for-byte **70/70** `#print axioms` match across live `lake build`, `lake env lean AuditAll.lean`, and archived `results/lean4_build_and_axioms.txt`; `lake env leanchecker --fresh AuditAll` exit 0; 0 hygiene hits across all 6 comment-stripped `.lean` files; `packages: []`; **9/9** live + static unit tests PASS in `0.052s`).
+
+---
+
+## Phase III (v3.0 — Full Completion of Roadmap Stages I–IV): 3-Agent Red–Blue Adversarial Evolution -> Unanimous 3/3 `PASS` (115 Declarations)
+
+To audit the 45 new Lean 4.36.0 declarations across Modules 6–9 (`HigherRankAndDesigns.lean`, `DijkgraafWittenAnomaly.lean`, `HighDimCat0AndMagic.lean`, `TitsBuildingAndBrownQuillen.lean`), the first-principles Stage I–IV verification suite (`python/verify_cotg_v3_stages.py`), and repository security/reproducibility hygiene, we deployed **three independent specialized red-team auditors**.
+
+### 6. Independent Round 1 Findings & Complete Remediation
+1. **Auditor 1 (`COTG v3.0 Mathematical Referee`) — Round 1 `FAIL` (1 CRITICAL, 2 MODERATE) -> Round 2 `PASS` (0 CRITICAL, 0 MODERATE):**
+   - `[CRITICAL-1]` Conflation of pure/code stabilizer states (`Stab_pure` / $\rho_S$, which obey Ingleton $\ge 0$) with the convex stabilizer polytope $\mathrm{STAB} = \mathrm{conv}(\mathrm{Stab}_{\mathrm{pure}})$ ($\rho_{1234}=\mathrm{Tr}_5|\Psi_{A_7}\rangle\langle\Psi_{A_7}|$ is computational-basis diagonal, hence $\rho_{1234}\in\mathrm{STAB}_4$ with distance `0.0`).
+     - **Remediation:** Strictly separated `Stab_pure` from convex `STAB` across Lean docstrings, Python JSON, tests, figures, and monograph; sharpened AFW (Winter 2016) + Audenaert (2007) via $1\leftrightarrow 2$ symmetry ($d_2=126 < d_1=420$) to $T(|\Psi_{A_7}\rangle, \mathrm{Stab}_{\mathrm{pure},5}) \ge 4.61326\times 10^{-4}$, and proved the purity variational lift $T(|\Psi_{A_7}\rangle\langle\Psi_{A_7}|, \mathrm{STAB}_5) \ge (\varepsilon^*)^2 \ge 2.12821\times 10^{-7} > 0$ (both downward-floored conservatively via `math.floor`).
+   - `[MODERATE-2]` Prime/Sylow additive stabilizer Ingleton proof did not cover composite or heterogeneous local dimensions.
+     - **Remediation:** Added unbounded exact `Nat` theorems `dual_multiplicative_normal_join_ingleton` and `stabilizer_composite_multiplicative_ingleton` (`[propext]` only!) in `HighDimCat0AndMagic.lean`, cancelling $D_1^3 D_2^3 D_3^2 D_4^2 > 0$ across ALL prime, composite, and heterogeneous local dimensions.
+   - `[MODERATE-3]` Conflation of classical Landazuri–Seitz–Zalesskii bound $d_{\mathrm{LSZ}}$ with sector-specific $d_{\min}$ and undisclosed exceptional order-48 Schur multiplier $M(\mathrm{PSL}(3,4))\cong C_4\times C_{12}$.
+     - **Remediation:** Explicitly separated `d_LSZ_classical`, `d_LSZ_m_divisible`, and `d_min_sector_actual` in JSON/tables/figures, explicitly disclosed `|M(PSL(3,4))| = 48` (with `SL(3,4)` as its generic order-3 cover) and `PSU(3,2)` solvability, and added generic `3.PSL(3,7)` ($M=C_3$, $d_{\mathrm{LSZ}}=48$, sector $d_{\min}=57$).
+2. **Auditor 2 (`COTG v3.0 Lean4 Semantic Auditor`) — Round 1 `FAIL` (0 CRITICAL, 3 MODERATE) -> Round 2 `PASS` (0 CRITICAL, 0 MODERATE):**
+   - `[MODERATE-1/2/3]` Flagged abstract index-based encoding of $S_2(A_5)$, incomplete non-abelian centralizer instance in Module 7, and stale `AuditAll.lean` receipt.
+     - **Remediation:** Upgraded `s2_a5_brown_quillen_congruence` (`[propext]` only!) to encode ALL 20 actual 2-subgroups of $A_5$ ($5\times V_4 + 15\times C_2$) as literal `List Nat` even permutations of `{0..4}` inside the Lean kernel (proving bijectivity, even parity, closure, distinctness, literal subset inclusion `f=(20,15,0)`, $\chi=5\equiv 1\pmod 4$); added concrete non-abelian `d8NonAbelianCentralizer`; refreshed `results/lean4_build_and_axioms.txt` and confirmed **115/115** byte-for-byte match via `lake build` + `lake env leanchecker --fresh AuditAll` (exit 0).
+3. **Auditor 3 (`COTG v3.0 Code Numerical Auditor`) — Round 1 `FAIL` (0 CRITICAL, 4 MODERATE) -> Round 2 `FAIL` (1 hygiene blocker `[MODERATE-R2-1]`) -> Round 3 `PASS` (0 CRITICAL, 0 MODERATE, 0 MINOR blockers):**
+   - Round 1 remediation: Added live v3.0 recomputation & bit-for-bit `receipt_sha256` verification inside `tests/test_cotg_all.py`; added independent complement-projection nullity cross-check on 100 random 5-qubit stabilizer states (`max_err = 0`); replaced floating-point SVD homology with exact $\mathbb{F}_p$ Gaussian elimination across $p\in\{2,3,5,7,1000003\}$ (ranks `[76, 147]`, torsion-free Betti `[1, 8, 0]`); isolated raw ULP float64 diagnostics from cross-platform BLAS-invariant `canonical_results`.
+   - Round 2 -> Round 3 remediation: Removed local workspace folder name from `test_secret_and_user_path_hygiene` (replaced with strictly machine-agnostic drive/home path regex), added exhaustive `120 × 120` multiplication closure for `2.A_5` and `1080 × 4 × 2` left/right generator closure for `3.A_6`, unpacked `base_ing["subgroup_orders"]` directly, and floored lower bounds conservatively.
+
+### 7. Final COTG v3.0 Unanimous 3/3 Sign-Off
+- **Auditor 1 (`COTG v3.0 Mathematical Referee`):** **`VERDICT: PASS`** (0 Critical, 0 Moderate).
+- **Auditor 2 (`COTG v3.0 Lean4 Semantic Auditor`):** **`VERDICT: PASS`** (0 Critical, 0 Moderate; **115/115** declarations verified by `leanchecker --fresh AuditAll`, exit 0, `packages: []`).
+- **Auditor 3 (`COTG v3.0 Code Numerical Auditor`):** **`VERDICT: PASS`** (0 Critical, 0 Moderate, 0 Minor blockers; deterministic `receipt_sha256 = f8df43bc757d46e2c16900db099af04802bae65732f9360c07be76f554b135bc` verified bit-identical across `PYTHONHASHSEED=1` and `999`; **12/12** live + static unit tests PASS; zero leaked secrets or local paths across all tracked text files).

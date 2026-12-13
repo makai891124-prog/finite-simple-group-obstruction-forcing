@@ -22,9 +22,9 @@ from verify_group_obstruction_metrics import FiniteGroupTable, build_q8, build_s
 
 class TestCOTGArtifacts(unittest.TestCase):
     def test_lean_static_hygiene(self):
-        """Zero sorry, zero admit, zero custom axiom, zero native_decide across all .lean files."""
+        """Zero sorry, zero admit, zero custom axiom, zero native_decide across all 10 .lean files."""
         lean_files = sorted(LEAN_DIR.glob("*.lean"))
-        self.assertGreaterEqual(len(lean_files), 6)
+        self.assertGreaterEqual(len(lean_files), 10)
         forbidden = [
             (r"\bsorry\b", "sorry"),
             (r"\badmit\b", "admit"),
@@ -183,9 +183,16 @@ class TestCOTGArtifacts(unittest.TestCase):
             "fig2_spectral_equalization_and_refutation.png",
             "fig3_6a6_four_gear_chisel.png",
             "fig4_cat0_b2_to_m3_obstruction.png",
+            "fig5_stage1_rank2_ennola_and_designs.png",
+            "fig6_stage2_dw_typeIII_and_fusion.png",
+            "fig7_stage3_lorentz_inversion_and_magic.png",
+            "fig8_stage4_tits_building_and_brown_quillen.png",
         ]:
             p = FIG_DIR / fname
             self.assertTrue(p.exists() and p.stat().st_size > 10_000, f"Missing/empty figure {fname}")
+        for mname, min_sz in [("cotg_v3_monograph.tex", 10_000), ("cotg_v3_monograph.pdf", 100_000)]:
+            mp = ROOT / "paper" / mname
+            self.assertTrue(mp.exists() and mp.stat().st_size > min_sz, f"Missing/empty monograph {mname}")
 
     def test_cat0_m3_phase_transition_artifact(self):
         """Live + cached verification of Euclidean-Flat (B_2) -> Branched CAT(0) Open Book (M_3) phase transition."""
@@ -232,6 +239,130 @@ class TestCOTGArtifacts(unittest.TestCase):
                             D_M3[i, k] + D_M3[j, l] - (D_M3[i, l] + D_M3[j, k] + 2.0 * math.sqrt(D_M3[i, j] * D_M3[k, l])),
                             1e-12,
                         )
+
+    def test_lean4_115_declarations_and_receipt(self):
+        """Verify archived Lean 4.36.0 receipt covers all 115 audited declarations with only core axioms."""
+        receipt = (ROOT / "results" / "lean4_build_and_axioms.txt").read_text(encoding="utf-8")
+        self.assertIn("exit_code: 0", receipt)
+        allowed = {"propext", "Classical.choice", "Quot.sound"}
+        decl_lines = [ln for ln in receipt.splitlines() if ln.startswith("'COTG.")]
+        self.assertEqual(len(decl_lines), 115)
+        for ln in decl_lines:
+            if "depends on axioms:" in ln:
+                m = re.search(r"\[([^\]]+)\]", ln)
+                self.assertIsNotNone(m, ln)
+                axioms = {a.strip() for a in m.group(1).split(",")}
+                self.assertTrue(axioms.issubset(allowed), f"Disallowed axiom in: {ln}")
+
+    def test_v3_live_recomputation_and_receipt_sha256(self):
+        """Live execution of ALL 4 v3.0 stages and exact bit-for-bit verification of receipt_sha256."""
+        import hashlib
+        from verify_cotg_v3_stages import compute_all_stages
+
+        live = compute_all_stages()
+        v3_path = ROOT / "results" / "cotg_v3_stages_summary.json"
+        self.assertTrue(v3_path.exists())
+        cached = json.loads(v3_path.read_text(encoding="utf-8"))
+
+        # Recompute canonical digest of cached JSON independently (must match both cached and live!)
+        canon_keys = (
+            "version",
+            "stage1_higher_rank_and_designs",
+            "stage2_dijkgraaf_witten_and_fusion",
+            "stage3_highdim_cat0_and_magic",
+            "stage4_tits_buildings_and_brown_quillen",
+        )
+        canon_cached = {k: cached[k] for k in canon_keys}
+        recomputed_sha = hashlib.sha256(
+            json.dumps(canon_cached, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
+        self.assertEqual(cached["receipt_sha256"], recomputed_sha)
+        self.assertEqual(live["receipt_sha256"], cached["receipt_sha256"])
+
+        # Stage I assertions (live result!)
+        s1 = live["stage1_higher_rank_and_designs"]
+        self.assertEqual(s1["su3_2_first_principles"]["PSU3_2_untwisted"]["degrees"], [1, 1, 1, 1, 2, 8])
+        self.assertEqual(s1["su3_2_first_principles"]["PSU3_2_twisted_m3"], [3, 3, 3, 3, 6])
+        self.assertEqual((s1["su3_2_first_principles"]["dS3"], s1["su3_2_first_principles"]["dS4"]), (-200, -2496))
+        for row in s1["psl3_ennola_sweep"]:
+            self.assertGreater(row["dS3"], 0)
+            self.assertGreater(row["dS4"], 0)
+        for row in s1["psu3_ennola_sweep"]:
+            self.assertLess(row["dS3"], 0)
+            self.assertLess(row["dS4"], 0)
+        for row in s1["lsz_chisel_tightening"]:
+            self.assertLessEqual(row["U4_sector_min"], row["U4_LSZ_m"])
+            self.assertLessEqual(row["U4_LSZ_m"], row["U4_LSZ_classical"])
+            self.assertLess(row["U4_LSZ_classical"], row["U4_m"])
+            self.assertGreaterEqual(row["S4_actual"], row["L2"])
+            self.assertLessEqual(row["S4_actual"], row["U4_sector_min"])
+        self.assertEqual(s1["projective_t_designs"]["2A5_icosahedral_12rays_C2"]["certified_exact_t"], 5)
+        self.assertEqual(s1["projective_t_designs"]["3A6_valentiner_45rays_C3"]["certified_exact_t"], 3)
+        self.assertEqual(s1["projective_t_designs"]["3A6_valentiner_36rays_C3"]["certified_exact_t"], 3)
+
+        # Stage II assertions (live DW + non-integral fusion comparison!)
+        s2 = live["stage2_dijkgraaf_witten_and_fusion"]
+        dw = s2["dw_typeIII_Z2_3"]
+        self.assertEqual(dw["pentagon_quads_verified"], 4096)
+        self.assertEqual((dw["total_anyons"], dw["abelian_1d_count"], dw["nonabelian_2d_count"]), (22, 8, 14))
+        self.assertEqual((dw["sum_d_sq"], dw["sum_d_4"]), (64, 232))
+        fus = s2["non_integral_fusion_comparison"]
+        self.assertFalse(fus["Fibonacci_tau"]["integral"])
+        self.assertFalse(fus["Ising_sigma"]["integral"])
+        self.assertAlmostEqual(fus["Fibonacci_tau"]["dim"] ** 2, fus["Fibonacci_tau"]["dim"] + 1.0, places=9)
+        self.assertAlmostEqual(fus["Ising_sigma"]["dim"] ** 2, 2.0, places=9)
+
+        # Stage III assertions (live exhaustive 20.15M BN, Lorentz inversion, non-tautological quotient & STAB_5!)
+        s3 = live["stage3_highdim_cat0_and_magic"]
+        sigs = {r["n"]: r["lorentz_signature_pos_neg_zero"] for r in s3["L_F2_n_lorentz_inversion_series"]}
+        self.assertEqual(sigs, {1: [1, 0, 1], 2: [3, 1, 1], 3: [8, 7, 1], 4: [30, 36, 1]})
+        f2_4 = [r for r in s3["L_F2_n_lorentz_inversion_series"] if r["n"] == 4][0]
+        self.assertEqual(f2_4["bn_quads_exhaustively_verified"], 67 ** 4)
+        for r in s3["Mk_L_Fp2_series"]:
+            k = r["Mk_atoms"]
+            self.assertAlmostEqual(r["lambda_min"], -(k - 2) / (k + 2), places=7)
+            self.assertTrue(r["open_book_RxTk_isometry_certified"])
+        sm = s3["stabilizer_vs_a7_magic"]
+        self.assertEqual(sm["random_5qubit_stabilizer_trials"], 100)
+        self.assertGreaterEqual(sm["min_stabilizer_ingleton"], 0)
+        self.assertEqual(sm["max_independent_quotient_identity_err"], 0)
+        self.assertGreater(sm["trace_distance_to_pure_and_code_stabilizers_ge"], 4.6e-4)
+        self.assertGreater(sm["trace_distance_to_5party_convex_STAB5_ge"], 2.1e-7)
+        self.assertEqual(sm["rho1234_marginal_distance_to_4party_STAB4"], 0.0)
+
+        # Stage IV assertions (live exact F_p homology, Heawood computed Betti, S_2(A_5), Bruhat-Tits!)
+        s4 = live["stage4_tits_buildings_and_brown_quillen"]
+        psl = s4["S2_PSL2_7_first_principles"]
+        self.assertEqual(psl["f_vector"], [77, 231, 147])
+        self.assertEqual(psl["betti_numbers"], [1, 8, 0])
+        self.assertEqual(psl["chi"], -7)
+        self.assertEqual(psl["brown_congruence_mod_8"], 1)
+        for p_key, ranks in psl["exact_fp_ranks"].items():
+            self.assertEqual(ranks, [76, 147], f"Torsion/rank mismatch at p={p_key}")
+        hw = s4["heawood_tits_building_Delta_SL3_2"]
+        self.assertEqual(hw["girth"], 6)
+        self.assertEqual(hw["betti_numbers_computed"], [1, 8, 0])
+        self.assertTrue(hw["quillen_homotopy_betti_match"])
+        self.assertTrue(hw["is_strictly_ramanujan"])
+        self.assertEqual(s4["brown_quillen_A5"]["S_2(A_5)"]["chi"], 5)
+        for tr in s4["affine_bruhat_tits_trees"]:
+            self.assertEqual(tr["max_unsnowflaked_berg_nikolaev_viol"], 0)
+            self.assertEqual(tr["quads_exhaustively_verified"], tr["vertices"] ** 4)
+
+    def test_secret_and_user_path_hygiene(self):
+        """Confirm zero leaked tokens/keys or local user-home/drive paths across all tracked text files."""
+        secret_pats = [r"ghp_[A-Za-z0-9]{20,}", r"github_pat_[A-Za-z0-9_]{20,}", r"sk-[A-Za-z0-9]{20,}"]
+        user_pat = re.compile(
+            r"(?<![A-Za-z0-9_])[A-Za-z]:[/\\][A-Za-z0-9._-]+|/Users/[A-Za-z0-9._-]+|/home/[A-Za-z0-9._-]+"
+        )
+        for ext in ("*.py", "*.lean", "*.md", "*.json", "*.toml", "*.tex", "*.txt"):
+            for fp in ROOT.rglob(ext):
+                if ".lake" in fp.parts or ".git" in fp.parts:
+                    continue
+                txt = fp.read_text(encoding="utf-8", errors="ignore")
+                for sp in secret_pats:
+                    self.assertIsNone(re.search(sp, txt), f"Secret match in {fp}")
+                self.assertIsNone(user_pat.search(txt), f"User/local path leak in {fp}")
 
 
 if __name__ == "__main__":

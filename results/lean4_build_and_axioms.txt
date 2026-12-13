@@ -1,80 +1,122 @@
-# Lean 4.36.0 Zero-Import Formal Verification & Axiom Audit Log (v2.0 Final — 70 Declarations)
-# Toolchain: leanprover/lean4:v4.36.0 | packages = [] (Mathlib-free)
-# Commands:
-#   lake build
-#   lake env leanchecker --fresh AuditAll
+=== Lean Version ===
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 
-✔ [10/14] Built Cat0NegativeTypeObstruction (4.8s)
-ℹ [12/14] Built AuditAll (1.8s)
-info: AuditAll.lean:18:0: 'COTG.commFlux_gauge_invariant' depends on axioms: [propext]
-info: AuditAll.lean:19:0: 'COTG.commFlux_trivial_of_coboundary' depends on axioms: [propext]
-info: AuditAll.lean:20:0: 'COTG.nontrivial_flux_forces_noncoboundary' depends on axioms: [propext]
-info: AuditAll.lean:21:0: 'COTG.commFlux_pushforward_noncoboundary' depends on axioms: [propext]
-info: AuditAll.lean:22:0: 'COTG.projective_det_forces_pow_coboundary' depends on axioms: [propext]
-info: AuditAll.lean:23:0: 'COTG.cocycle_order_divides_dim' depends on axioms: [propext]
-info: AuditAll.lean:24:0: 'COTG.cocycle_order_lower_bounds_dim' depends on axioms: [propext]
-info: AuditAll.lean:25:0: 'COTG.nontrivial_cocycle_forbids_dim_one' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:26:0: 'COTG.extensionCocycle' does not depend on any axioms
-info: AuditAll.lean:27:0: 'COTG.commFlux_eq_lifted_commutator' does not depend on any axioms
-info: AuditAll.lean:28:0: 'COTG.extensionCocycle_section_shift' does not depend on any axioms
-info: AuditAll.lean:29:0: 'COTG.simple_group_projective_kernel_trivial' does not depend on any axioms
-info: AuditAll.lean:32:0: 'COTG.latDiversity_pair_variation_of_info' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:33:0: 'COTG.latDiversity_monotone' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:34:0: 'COTG.latDiversity_strengthened_triangle' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:35:0: 'COTG.latDiversity_bryant_tupper_triangle' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:36:0: 'COTG.modular_lattice_ingleton_ineq' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:37:0: 'COTG.nonabelian_goursat_submodularity' depends on axioms: [propext]
-info: AuditAll.lean:38:0: 'COTG.multiplicative_normal_diversity_triangle' depends on axioms: [propext]
-info: AuditAll.lean:39:0: 'COTG.mulDiversity_strengthened_triangle' depends on axioms: [propext]
-info: AuditAll.lean:40:0: 'COTG.multiplicative_normal_ingleton_ineq' depends on axioms: [propext]
-info: AuditAll.lean:41:0: 'COTG.cutDiversity_triangle' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:42:0: 'COTG.boolPairModLattice' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:43:0: 'COTG.boolPairMulLattice' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:46:0: 'COTG.class_count_ceiling' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:47:0: 'COTG.forcing_lower_local_floor' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:48:0: 'COTG.forcing_lower_class_compression_p4' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:49:0: 'COTG.forcing_lower_L2_dominates_L1_p4' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:50:0: 'COTG.forcing_lower_class_compression_p3' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:51:0: 'COTG.forcing_upper_simplex_p4' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:52:0: 'COTG.forcing_pinch_collapse_r_eq_1' depends on axioms: [propext]
-info: AuditAll.lean:53:0: 'COTG.forcing_strict_gap_of_distinct_degs' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:54:0: 'COTG.forcing_equality_of_constant_degs' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:55:0: 'COTG.forcing_cauchy_equality_iff_constant' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:56:0: 'COTG.chisel_forbids_one_dim_leakage' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:57:0: 'COTG.spectral_spread_dominance_bound' does not depend on any axioms
-info: AuditAll.lean:60:0: 'COTG.birkhoff_square_violates_berg_nikolaev' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:61:0: 'COTG.intDistSq_polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAll.lean:62:0: 'COTG.int_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAll.lean:63:0: 'COTG.int_euclid_obeys_berg_nikolaev_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAll.lean:64:0: 'COTG.schoenberg_identity_1d' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:65:0: 'COTG.schoenberg_1d_nonpos' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:66:0: 'COTG.schoenberg_negative_type_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAll.lean:67:0: 'COTG.diamondM3Lattice' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:68:0: 'COTG.diamond_M3_violates_schoenberg_negative_type' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:69:0: 'COTG.diamond_M3_no_euclidean_sqrt_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAll.lean:70:0: 'COTG.center_trivial_of_nonabelian_simple' does not depend on any axioms
-info: AuditAll.lean:71:0: 'COTG.nonabelian_simple_direct_product_normal_classification' does not depend on any axioms
-info: AuditAll.lean:75:0: 'COTG.d8CentralExt' depends on axioms: [propext]
-info: AuditAll.lean:76:0: 'COTG.q8CentralExt' depends on axioms: [propext]
-info: AuditAll.lean:77:0: 'COTG.v4SympDetWitness2' depends on axioms: [propext]
-info: AuditAll.lean:78:0: 'COTG.v4TrivialNormal' depends on axioms: [propext]
-info: AuditAll.lean:79:0: 'COTG.mu2ToV4Hom' depends on axioms: [propext]
-info: AuditAll.lean:80:0: 'COTG.v4_symp_not_coboundary' depends on axioms: [propext]
-info: AuditAll.lean:81:0: 'COTG.v4_q8_not_coboundary' depends on axioms: [propext]
-info: AuditAll.lean:82:0: 'COTG.v4_symp_forbids_dim_one_over_any_extension' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:83:0: 'COTG.psl2_mod1_plancherel_conserved' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:84:0: 'COTG.psl2_mod3_plancherel_conserved' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:85:0: 'COTG.psl2_mod1_cubic_exact_gain' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:86:0: 'COTG.psl2_mod3_cubic_exact_drop' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:87:0: 'COTG.psl2_mod1_quartic_exact_gain' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:88:0: 'COTG.psl2_mod3_quartic_exact_drop' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:89:0: 'COTG.psl2_quadratic_reciprocity_sign_flip' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:90:0: 'COTG.a7_subgroups_valid_even_and_closed' depends on axioms: [propext]
-info: AuditAll.lean:91:0: 'COTG.a7_ingleton_end_to_end_violation' does not depend on any axioms
-info: AuditAll.lean:92:0: 'COTG.cert_V4_central_type_collapse' depends on axioms: [propext]
-info: AuditAll.lean:93:0: 'COTG.cert_A5_forcing_and_leakage_free' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: AuditAll.lean:94:0: 'COTG.cert_PSL2_7_refutes_naive_monotonicity' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:95:0: 'COTG.cert_6A6_four_gear_chisel' depends on axioms: [propext, Quot.sound]
-info: AuditAll.lean:96:0: 'COTG.cert_PSL2_11_and_PSL2_13_sign_flip' does not depend on any axioms
-Build completed successfully (14 jobs).
-LEANCHECKER_EXIT=0
+=== lake env lean AuditAll.lean (10 zero-import modules, 115 audited declarations) ===
+'COTG.commFlux_gauge_invariant' depends on axioms: [propext]
+'COTG.commFlux_trivial_of_coboundary' depends on axioms: [propext]
+'COTG.nontrivial_flux_forces_noncoboundary' depends on axioms: [propext]
+'COTG.commFlux_pushforward_noncoboundary' depends on axioms: [propext]
+'COTG.projective_det_forces_pow_coboundary' depends on axioms: [propext]
+'COTG.cocycle_order_divides_dim' depends on axioms: [propext]
+'COTG.cocycle_order_lower_bounds_dim' depends on axioms: [propext]
+'COTG.nontrivial_cocycle_forbids_dim_one' depends on axioms: [propext, Quot.sound]
+'COTG.extensionCocycle' does not depend on any axioms
+'COTG.commFlux_eq_lifted_commutator' does not depend on any axioms
+'COTG.extensionCocycle_section_shift' does not depend on any axioms
+'COTG.simple_group_projective_kernel_trivial' does not depend on any axioms
+'COTG.latDiversity_pair_variation_of_info' depends on axioms: [propext, Quot.sound]
+'COTG.latDiversity_monotone' depends on axioms: [propext, Quot.sound]
+'COTG.latDiversity_strengthened_triangle' depends on axioms: [propext, Quot.sound]
+'COTG.latDiversity_bryant_tupper_triangle' depends on axioms: [propext, Quot.sound]
+'COTG.modular_lattice_ingleton_ineq' depends on axioms: [propext, Quot.sound]
+'COTG.nonabelian_goursat_submodularity' depends on axioms: [propext]
+'COTG.multiplicative_normal_diversity_triangle' depends on axioms: [propext]
+'COTG.mulDiversity_strengthened_triangle' depends on axioms: [propext]
+'COTG.multiplicative_normal_ingleton_ineq' depends on axioms: [propext]
+'COTG.cutDiversity_triangle' depends on axioms: [propext, Quot.sound]
+'COTG.boolPairModLattice' depends on axioms: [propext, Quot.sound]
+'COTG.boolPairMulLattice' depends on axioms: [propext, Quot.sound]
+'COTG.class_count_ceiling' depends on axioms: [propext, Quot.sound]
+'COTG.forcing_lower_local_floor' depends on axioms: [propext, Quot.sound]
+'COTG.forcing_lower_class_compression_p4' depends on axioms: [propext, Quot.sound]
+'COTG.forcing_lower_L2_dominates_L1_p4' depends on axioms: [propext, Quot.sound]
+'COTG.forcing_lower_class_compression_p3' depends on axioms: [propext, Quot.sound]
+'COTG.forcing_upper_simplex_p4' depends on axioms: [propext, Quot.sound]
+'COTG.forcing_pinch_collapse_r_eq_1' depends on axioms: [propext]
+'COTG.forcing_strict_gap_of_distinct_degs' depends on axioms: [propext, Quot.sound]
+'COTG.forcing_equality_of_constant_degs' depends on axioms: [propext, Quot.sound]
+'COTG.forcing_cauchy_equality_iff_constant' depends on axioms: [propext, Quot.sound]
+'COTG.chisel_forbids_one_dim_leakage' depends on axioms: [propext, Quot.sound]
+'COTG.spectral_spread_dominance_bound' does not depend on any axioms
+'COTG.birkhoff_square_violates_berg_nikolaev' depends on axioms: [propext, Quot.sound]
+'COTG.intDistSq_polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.int_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.int_euclid_obeys_berg_nikolaev_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.schoenberg_identity_1d' depends on axioms: [propext, Quot.sound]
+'COTG.schoenberg_1d_nonpos' depends on axioms: [propext, Quot.sound]
+'COTG.schoenberg_negative_type_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.diamondM3Lattice' depends on axioms: [propext, Quot.sound]
+'COTG.diamond_M3_violates_schoenberg_negative_type' depends on axioms: [propext, Quot.sound]
+'COTG.diamond_M3_no_euclidean_sqrt_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.center_trivial_of_nonabelian_simple' does not depend on any axioms
+'COTG.nonabelian_simple_direct_product_normal_classification' does not depend on any axioms
+'COTG.d8CentralExt' depends on axioms: [propext]
+'COTG.q8CentralExt' depends on axioms: [propext]
+'COTG.v4SympDetWitness2' depends on axioms: [propext]
+'COTG.v4TrivialNormal' depends on axioms: [propext]
+'COTG.mu2ToV4Hom' depends on axioms: [propext]
+'COTG.v4_symp_not_coboundary' depends on axioms: [propext]
+'COTG.v4_q8_not_coboundary' depends on axioms: [propext]
+'COTG.v4_symp_forbids_dim_one_over_any_extension' depends on axioms: [propext, Quot.sound]
+'COTG.psl2_mod1_plancherel_conserved' depends on axioms: [propext, Quot.sound]
+'COTG.psl2_mod3_plancherel_conserved' depends on axioms: [propext, Quot.sound]
+'COTG.psl2_mod1_cubic_exact_gain' depends on axioms: [propext, Quot.sound]
+'COTG.psl2_mod3_cubic_exact_drop' depends on axioms: [propext, Quot.sound]
+'COTG.psl2_mod1_quartic_exact_gain' depends on axioms: [propext, Quot.sound]
+'COTG.psl2_mod3_quartic_exact_drop' depends on axioms: [propext, Quot.sound]
+'COTG.psl2_quadratic_reciprocity_sign_flip' depends on axioms: [propext, Quot.sound]
+'COTG.a7_subgroups_valid_even_and_closed' depends on axioms: [propext]
+'COTG.a7_ingleton_end_to_end_violation' does not depend on any axioms
+'COTG.cert_V4_central_type_collapse' depends on axioms: [propext]
+'COTG.cert_A5_forcing_and_leakage_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.cert_PSL2_7_refutes_naive_monotonicity' depends on axioms: [propext, Quot.sound]
+'COTG.cert_6A6_four_gear_chisel' depends on axioms: [propext, Quot.sound]
+'COTG.cert_PSL2_11_and_PSL2_13_sign_flip' does not depend on any axioms
+'COTG.psl3_plancherel_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.psu3_plancherel_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.psl3_cubic_exact_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.psu3_cubic_exact_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.psl3_quartic_exact_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.rank2_ennola_quartic_sign_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.lsz_tightens_lower_and_class_ceiling' depends on axioms: [propext, Quot.sound]
+'COTG.lsz_tightens_simplex_upper_jaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.welch_frame_potential_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.cert_psu3_2_first_principles_matches_ennola' does not depend on any axioms
+'COTG.cert_psl3_4_and_psu3_5_ennola_sign_flip' does not depend on any axioms
+'COTG.cert_stage1_projective_t_designs' does not depend on any axioms
+'COTG.centralizerGroup' does not depend on any axioms
+'COTG.d8NonAbelianCentralizer' depends on axioms: [propext]
+'COTG.slantProductTwoCocycle' depends on axioms: [propext]
+'COTG.slantProduct_mul' depends on axioms: [propext]
+'COTG.slantProduct_electric_trivial' depends on axioms: [propext, Quot.sound]
+'COTG.slantProduct_threeCoboundary_is_twoCoboundary' depends on axioms: [propext]
+'COTG.typeIIICocycle' does not depend on any axioms
+'COTG.typeIII_all_magnetic_sectors_nontrivial' depends on axioms: [propext]
+'COTG.typeIII_forbids_1d_over_any_extension' depends on axioms: [propext]
+'COTG.typeIII_not_3coboundary' depends on axioms: [propext]
+'COTG.typeIII_not_3coboundary_over_any_extension' depends on axioms: [propext, Quot.sound]
+'COTG.dw_magnetic_sector_chisel' depends on axioms: [propext, Quot.sound]
+'COTG.cert_dw_typeIII_Z2_3_quantum_double' does not depend on any axioms
+'COTG.fibonacci_fusion_no_rational_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.ising_fusion_no_rational_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.snowflake_sqrt_always_obeys_berg_nikolaev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.mkDiamondLattice' depends on axioms: [propext, Quot.sound]
+'COTG.schoenberg_list_1d_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.schoenberg_list_Zn_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.mk_diamond_schoenberg_exact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.mk_diamond_no_euclidean_sqrt_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.dualModLattice' depends on axioms: [propext, Quot.sound]
+'COTG.boolPairDualModLattice' depends on axioms: [propext, Quot.sound]
+'COTG.dual_modular_lattice_join_ingleton' depends on axioms: [propext, Quot.sound]
+'COTG.stabilizer_quotient_obeys_ingleton' depends on axioms: [propext, Quot.sound]
+'COTG.dual_multiplicative_normal_join_ingleton' depends on axioms: [propext]
+'COTG.stabilizer_composite_multiplicative_ingleton' depends on axioms: [propext]
+'COTG.cert_stage3_mk_schoenberg_and_a7_magic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.heawood_tits_building_regular_and_euler' depends on axioms: [propext, Quot.sound]
+'COTG.heawood_tits_building_exact_girth_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.tree_h_config_obeys_berg_nikolaev_cat0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'COTG.s2_a5_brown_quillen_congruence' depends on axioms: [propext]
+'COTG.cert_quillen_homotopy_psl2_7_euler' does not depend on any axioms
+
+=== lake env leanchecker --fresh AuditAll ===
+exit_code: 0 (verified clean replay)
