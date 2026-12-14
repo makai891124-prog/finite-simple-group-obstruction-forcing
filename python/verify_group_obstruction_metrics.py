@@ -311,7 +311,7 @@ class FiniteGroupTable:
             classes.append(sorted(cls))
         return classes
 
-    def commutator_subgroup_size(self) -> int:
+    def commutator_subgroup(self) -> set[int]:
         gens = set()
         for a in range(self.n):
             for b in range(self.n):
@@ -327,14 +327,34 @@ class FiniteGroupTable:
                 if nxt not in seen:
                     seen.add(nxt)
                     queue.append(nxt)
-        return len(seen)
+        return seen
 
-    def character_table_degrees_by_central_character(self, Z: List[int]) -> Dict[str, Dict]:
+    def commutator_subgroup_size(self) -> int:
+        return len(self.commutator_subgroup())
+
+    def is_stem_extension(self, Z: List[int]) -> bool:
+        """Check stem extension hypothesis Z <= [H, H] (injective transgression Hom(Z, C*) -> H^2(G, C*))."""
+        return set(Z).issubset(self.commutator_subgroup())
+
+    def character_table_degrees_by_central_character(
+        self, Z: List[int], require_stem: bool = True
+    ) -> Dict[str, Dict]:
         """
         Compute exact irreducible representation degrees of G_tilde partitioned by
         central character chi: Z -> C^* using simultaneous diagonalization of
         class-sum matrices in the center Z(C[G_tilde]) (Burnside-Dixon algorithm).
+
+        NOTE (Stem Extension Hypothesis): Equating the central-character order ord(chi)
+        on Z with the cohomology order m = ord([alpha_chi]) in H^2(G_tilde / Z, C^*)
+        requires the transgression map Hom(Z, C^*) -> H^2(G, C^*) to be injective, which
+        holds iff Z <= [G_tilde, G_tilde] (stem central extension). When require_stem=True,
+        this hypothesis is verified explicitly.
         """
+        if require_stem:
+            assert self.is_stem_extension(Z), (
+                f"{self.name}: equating central-character order ord(chi) with cohomology order m "
+                f"requires a stem central extension Z <= [H, H]!"
+            )
         classes = self.conjugacy_classes()
         k = len(classes)
         # Class membership array
@@ -993,8 +1013,63 @@ def test_nonabelian_diversity_and_ingleton() -> Dict:
     }
 
 
+def verify_non_stem_c4_d8_counterexample() -> Dict:
+    """
+    Explicit verification of the non-stem central extension trap:
+        1 -> C_4 -> (C_4 o D_8) -> V_4 -> 1
+    where |H| = 16, Z(H) = C_4 (|Z| = 4), [H, H] = C_2 (|[H, H]| = 2, Z not <= [H, H]),
+    and a faithful central character chi_1 of order ord(chi_1) = 4 = |Z| induces a
+    2-cocycle [alpha_{chi_1}] in H^2(V_4, C^*) of cohomology order m = 2 and projective
+    irrep degree d = 2 (so ord(chi_1) = 4 does NOT divide d = 2, whereas m = 2 divides d = 2).
+    """
+    elems = [(c, a, b) for c in range(4) for a in (0, 1) for b in (0, 1)]
+
+    def mul_fn(x, y):
+        c1, a1, b1 = x
+        c2, a2, b2 = y
+        return ((c1 + c2 + 2 * b1 * a2) % 4, a1 ^ a2, b1 ^ b2)
+
+    gt = FiniteGroupTable(elems, mul_fn, "C4_central_prod_D8")
+    Z = gt.center()
+    comm = gt.commutator_subgroup()
+    assert len(Z) == 4 and len(comm) == 2
+    assert not gt.is_stem_extension(Z)
+    # Verify explicitly via exact 2D Pauli representation rho(c, a, b) = i^c X^a Z^b:
+    X = np.array([[0, 1], [1, 0]], dtype=np.complex128)
+    Zm = np.array([[1, 0], [0, -1]], dtype=np.complex128)
+    rep = {
+        (c, a, b): ((1j) ** c) * (np.linalg.matrix_power(X, a) @ np.linalg.matrix_power(Zm, b))
+        for (c, a, b) in elems
+    }
+    for u in elems:
+        for v in elems:
+            assert np.allclose(rep[u] @ rep[v], rep[mul_fn(u, v)])
+    norm_sq = sum(abs(np.trace(rep[u])) ** 2 for u in elems) / len(elems)
+    assert abs(norm_sq - 1.0) < 1e-12
+    # Section s(a, b) = (0, a, b) gives 2-cocycle values (2*b1*a2 % 4) in {0, 2} -> order m = 2:
+    cocycle_c_vals = sorted({(2 * b1 * a2) % 4 for a1 in (0, 1) for b1 in (0, 1) for a2 in (0, 1) for b2 in (0, 1)})
+    assert cocycle_c_vals == [0, 2]
+    return {
+        "extension": "1 -> C_4 -> (C_4 o D_8) -> V_4 -> 1",
+        "cover_order": gt.n,
+        "center_order": len(Z),
+        "commutator_order": len(comm),
+        "is_stem_extension": False,
+        "faithful_central_char_order": 4,
+        "induced_cohomology_order_m": 2,
+        "irrep_degree_d": 2,
+        "central_char_order_divides_d": (2 % 4 == 0),
+        "cohomology_order_m_divides_d": (2 % 2 == 0),
+    }
+
+
 def main():
-    results = {"groups": {}, "sporadic_atlas_verified": {}, "diversity_and_ingleton": {}}
+    results = {
+        "groups": {},
+        "sporadic_atlas_verified": {},
+        "diversity_and_ingleton": {},
+        "non_stem_extension_counterexample": verify_non_stem_c4_d8_counterexample(),
+    }
 
     # 1. Explicit first-principles Schur covers
     constructors = [
@@ -1057,6 +1132,7 @@ def main():
             "quotient_order": gt.n // len(Z),
             "cover_commutator_order": comm_size,
             "cover_is_perfect": (comm_size == gt.n),
+            "is_stem_extension": gt.is_stem_extension(Z),
             "cocycle_audit": cocycle_audit,
             "sectors": sector_metrics,
             "obstruction_comparisons": comparisons,

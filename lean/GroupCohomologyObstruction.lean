@@ -1,3 +1,5 @@
+import ZeroAxiomCore
+
 /-!
 # Module 1: Group Cohomology Obstructions, Gauge-Invariant Commutator Flux,
 # Schur-Cover Central Extensions, and Projective Degree Divisibility
@@ -17,7 +19,10 @@ finite simple groups:
   6. Determinant coboundary theorem: given an abstract `ProjectiveDetWitness` (modeling
      det : GL_d(F) -> F^* with A = F^*, or A = mu_m when G is perfect so
      H^2(G, mu_m) -> H^2(G, C^*) is injective), alpha^d is a coboundary, forcing
-     ord([alpha]) | d and forbidding d = 1 whenever [alpha] != 1.
+     ord([alpha]) | d and forbidding d = 1 whenever [alpha] != 1. (Note: equating a
+     central character's order ord(chi) on a cover H -> G with cohomology order
+     m = ord([alpha_chi]) additionally requires a stem extension Z <= [H, H]; see
+     the non-stem C_4 o D_8 counterexample `cert_non_stem_c4_d8_counterexample` in Module 10.)
   7. Simple-group faithfulness forcing: over a non-trivial simple group G, any non-trivial
      2-cocycle forces any normal subgroup on which alpha restricts to a coboundary to be {1}.
 -/
@@ -89,20 +94,22 @@ theorem gpow_one (a : G) : gpow gG a 1 = a := gG.mul_one a
 theorem gpow_add (a : G) (m n : Nat) :
     gpow gG a (m + n) = gG.mul (gpow gG a m) (gpow gG a n) := by
   induction m with
-  | zero => simp [gpow, gG.one_mul]
+  | zero => rw [Nat.zero_add]; dsimp only [gpow]; exact (gG.one_mul _).symm
   | succ k ih =>
-    rw [Nat.succ_add, gpow, gpow, ih, gG.mul_assoc]
+    rw [Nat.succ_add]
+    dsimp only [gpow]
+    rw [ih, gG.mul_assoc]
 
 theorem gpow_mul (a : G) (m n : Nat) :
     gpow gG a (m * n) = gpow gG (gpow gG a m) n := by
   induction n with
-  | zero => simp [gpow]
+  | zero => rfl
   | succ k ih =>
-    rw [Nat.mul_succ, gpow_add, gpow, ← ih]
-    have hcomm : ∀ r s : Nat, gG.mul (gpow gG a r) (gpow gG a s) = gG.mul (gpow gG a s) (gpow gG a r) := by
-      intro r s
-      rw [← gpow_add, ← gpow_add, Nat.add_comm]
-    exact hcomm (m * k) m
+    have hmul : m * (k + 1) = m * k + m := rfl
+    rw [hmul, gpow_add]
+    dsimp only [gpow]
+    rw [← ih]
+    rw [← gpow_add, ← gpow_add, Nat.add_comm]
 
 end BasicGroupLemmas
 
@@ -118,25 +125,25 @@ theorem ab_gpow_mul (a b : A) (n : Nat) :
     gpow gA.toGroupStruct (gA.mul a b) n =
       gA.mul (gpow gA.toGroupStruct a n) (gpow gA.toGroupStruct b n) := by
   induction n with
-  | zero => simp [gpow, gA.one_mul]
+  | zero => dsimp only [gpow]; exact (gA.one_mul _).symm
   | succ k ih =>
-    simp only [gpow, ih]
-    rw [gA.mul_assoc, ← gA.mul_assoc b, gA.mul_comm b (gpow gA.toGroupStruct a k),
+    dsimp only [gpow]
+    rw [ih, gA.mul_assoc, ← gA.mul_assoc b, gA.mul_comm b (gpow gA.toGroupStruct a k),
         gA.mul_assoc, ← gA.mul_assoc]
 
 theorem ab_gpow_inv (a : A) (n : Nat) :
     gpow gA.toGroupStruct (gA.inv a) n = gA.inv (gpow gA.toGroupStruct a n) := by
   induction n with
-  | zero => simp [gpow, inv_one gA.toGroupStruct]
+  | zero => dsimp only [gpow]; exact (inv_one gA.toGroupStruct).symm
   | succ k ih =>
-    simp only [gpow, ih]
-    rw [ab_inv_mul gA]
+    dsimp only [gpow]
+    rw [ih, ab_inv_mul gA]
 
 theorem ab_gpow_one_base (n : Nat) :
     gpow gA.toGroupStruct gA.one n = gA.one := by
   induction n with
   | zero => rfl
-  | succ k ih => simp [gpow, ih, gA.one_mul]
+  | succ k ih => dsimp only [gpow]; rw [ih, gA.one_mul]
 
 /-- Cancellation helper in an abelian group: (x * y) * (x * z)⁻¹ = y * z⁻¹. -/
 theorem ab_cancel_common_left (x y z : A) :
@@ -181,9 +188,7 @@ def coboundaryCocycle (lam : G → A) (h1 : lam gG.one = gA.one) : TwoCocycle gG
   val := coboundaryFn gG gA lam
   cocycle_law := by
     intro g h k
-    simp only [coboundaryFn]
-    -- LHS: (lam g * lam h * (lam(gh))⁻¹) * (lam(gh) * lam k * (lam((gh)k))⁻¹)
-    -- Simplify LHS to lam g * lam h * lam k * (lam((gh)k))⁻¹
+    dsimp only [coboundaryFn]
     have hL : gA.mul
         (gA.mul (gA.mul (lam g) (lam h)) (gA.inv (lam (gG.mul g h))))
         (gA.mul (gA.mul (lam (gG.mul g h)) (lam k)) (gA.inv (lam (gG.mul (gG.mul g h) k)))) =
@@ -196,7 +201,6 @@ def coboundaryCocycle (lam : G → A) (h1 : lam gG.one = gA.one) : TwoCocycle gG
         (gA.mul (gA.mul (lam g) (lam (gG.mul h k))) (gA.inv (lam (gG.mul g (gG.mul h k)))))
         (gA.mul (gA.mul (lam h) (lam k)) (gA.inv (lam (gG.mul h k)))) =
         gA.mul (gA.mul (gA.mul (lam g) (lam h)) (lam k)) (gA.inv (lam (gG.mul g (gG.mul h k)))) := by
-      -- Rearrange to cancel lam(hk) with (lam(hk))⁻¹
       rw [gA.mul_comm (gA.mul (lam h) (lam k)) (gA.inv (lam (gG.mul h k)))]
       rw [gA.mul_assoc (gA.mul (lam g) (lam (gG.mul h k))) (gA.inv (lam (gG.mul g (gG.mul h k))))]
       rw [gA.mul_comm (gA.inv (lam (gG.mul g (gG.mul h k)))) (gA.mul (gA.inv (lam (gG.mul h k))) (gA.mul (lam h) (lam k)))]
@@ -207,10 +211,12 @@ def coboundaryCocycle (lam : G → A) (h1 : lam gG.one = gA.one) : TwoCocycle gG
     rw [hL, hR, gG.mul_assoc]
   norm_left := by
     intro g
-    simp only [coboundaryFn, h1, gA.one_mul, gG.one_mul, gA.mul_right_inv]
+    dsimp only [coboundaryFn]
+    rw [h1, gA.one_mul, gG.one_mul, gA.mul_right_inv]
   norm_right := by
     intro g
-    simp only [coboundaryFn, h1, gA.mul_one, gG.mul_one, gA.mul_right_inv]
+    dsimp only [coboundaryFn]
+    rw [h1, gA.mul_one, gG.mul_one, gA.mul_right_inv]
 
 /-- Pointwise product of two 2-cocycles. -/
 def cocycleMul (alpha beta : TwoCocycle gG gA) : TwoCocycle gG gA where
@@ -258,14 +264,15 @@ def IsCoboundary (alpha : TwoCocycle gG gA) : Prop :=
 
 theorem cohomologous_refl (alpha : TwoCocycle gG gA) : Cohomologous alpha alpha := by
   refine ⟨fun _ => gA.one, rfl, fun g h => ?_⟩
-  simp only [coboundaryFn, gA.one_mul, inv_one gA.toGroupStruct, gA.mul_one]
+  dsimp only [coboundaryFn]
+  rw [gA.one_mul, inv_one gA.toGroupStruct, gA.mul_one, gA.mul_one]
 
 theorem cohomologous_symm {alpha beta : TwoCocycle gG gA}
     (h : Cohomologous alpha beta) : Cohomologous beta alpha := by
   rcases h with ⟨lam, h1, hval⟩
   refine ⟨fun x => gA.inv (lam x), by dsimp only; rw [h1, inv_one gA.toGroupStruct], fun g h' => ?_⟩
   rw [hval g h']
-  simp only [coboundaryFn]
+  dsimp only [coboundaryFn]
   rw [inv_inv gA.toGroupStruct]
   have hcancel :
       gA.mul
@@ -285,11 +292,9 @@ theorem cohomologous_trans {alpha beta gamma : TwoCocycle gG gA}
   rcases h2 with ⟨l2, hl2, hv2⟩
   refine ⟨fun x => gA.mul (l1 x) (l2 x), by dsimp only; rw [hl1, hl2, gA.one_mul], fun g h => ?_⟩
   rw [hv2 g h, hv1 g h, gA.mul_assoc]
-  congr 1
-  simp only [coboundaryFn]
+  apply congrArg (gA.mul (alpha.val g h))
+  dsimp only [coboundaryFn]
   rw [ab_inv_mul gA]
-  -- ((l1 g * l1 h) * (l1 gh)⁻¹) * ((l2 g * l2 h) * (l2 gh)⁻¹)
-  -- = ((l1 g * l2 g) * (l1 h * l2 h)) * ((l1 gh)⁻¹ * (l2 gh)⁻¹)
   have hre : gA.mul (gA.mul (l1 g) (l1 h)) (gA.mul (l2 g) (l2 h)) =
       gA.mul (gA.mul (l1 g) (l2 g)) (gA.mul (l1 h) (l2 h)) := by
     rw [gA.mul_assoc (l1 g), ← gA.mul_assoc (l1 h), gA.mul_comm (l1 h) (l2 g),
@@ -316,17 +321,19 @@ def commFlux (alpha : TwoCocycle gG gA) (g h : G) : A :=
 
 theorem commFlux_self_one (alpha : TwoCocycle gG gA) (g : G) :
     commFlux alpha g g = gA.one := by
-  simp only [commFlux, gA.mul_right_inv]
+  dsimp only [commFlux]
+  exact gA.mul_right_inv _
 
 theorem commFlux_antisymmetric (alpha : TwoCocycle gG gA) (g h : G) :
     commFlux alpha h g = gA.inv (commFlux alpha g h) := by
-  simp only [commFlux]
+  dsimp only [commFlux]
   rw [ab_inv_mul gA, inv_inv gA.toGroupStruct, gA.mul_comm]
 
 /-- A coboundary is symmetric on every commuting pair g*h = h*g. -/
 theorem coboundaryFn_comm_symm (lam : G → A) {g h : G} (hcomm : gG.mul g h = gG.mul h g) :
     coboundaryFn gG gA lam g h = coboundaryFn gG gA lam h g := by
-  simp only [coboundaryFn, hcomm, gA.mul_comm (lam g) (lam h)]
+  dsimp only [coboundaryFn]
+  rw [hcomm, gA.mul_comm (lam g) (lam h)]
 
 /-- HEADLINE THEOREM 1: Gauge Invariance of Commuting-Pair Topological Flux.
     Cohomologous 2-cocycles yield identical flux on all commuting pairs (g, h). -/
@@ -334,7 +341,7 @@ theorem commFlux_gauge_invariant {alpha beta : TwoCocycle gG gA}
     (hcoh : Cohomologous alpha beta) {g h : G} (hcomm : gG.mul g h = gG.mul h g) :
     commFlux beta g h = commFlux alpha g h := by
   rcases hcoh with ⟨lam, _, hval⟩
-  simp only [commFlux]
+  dsimp only [commFlux]
   rw [hval g h, hval h g, coboundaryFn_comm_symm lam hcomm]
   rw [gA.mul_comm (alpha.val g h), gA.mul_comm (alpha.val h g)]
   exact ab_cancel_common_left gA (coboundaryFn gG gA lam h g) (alpha.val g h) (alpha.val h g)
@@ -344,7 +351,7 @@ theorem commFlux_trivial_of_coboundary {alpha : TwoCocycle gG gA}
     (hcob : IsCoboundary alpha) {g h : G} (hcomm : gG.mul g h = gG.mul h g) :
     commFlux alpha g h = gA.one := by
   rcases hcob with ⟨lam, _, hval⟩
-  simp only [commFlux]
+  dsimp only [commFlux]
   rw [hval g h, hval h g, coboundaryFn_comm_symm lam hcomm, gA.mul_right_inv]
 
 /-- HEADLINE THEOREM 3: Local Obstruction Witness Theorem.
@@ -393,7 +400,7 @@ theorem commFlux_pushforward_noncoboundary {G A B : Type}
   apply hflux
   apply φ.inj
   rw [φ.map_one]
-  simp only [commFlux, cocycleMap] at heq ⊢
+  dsimp only [commFlux, cocycleMap] at heq ⊢
   rw [φ.map_mul, φ.map_inv]
   exact heq
 
@@ -419,7 +426,7 @@ theorem projective_det_forces_pow_coboundary {alpha : TwoCocycle gG gA} {d : Nat
     (w : ProjectiveDetWitness alpha d) :
     IsCoboundary (cocyclePow alpha d) := by
   refine ⟨w.detMap, w.det_one, fun g h => ?_⟩
-  simp only [cocyclePow, coboundaryFn]
+  dsimp only [cocyclePow, coboundaryFn]
   apply (eq_mul_inv_iff gA.toGroupStruct).2
   exact (w.det_law g h).symm
 
@@ -441,9 +448,8 @@ theorem cocycle_order_lower_bounds_dim {alpha : TwoCocycle gG gA} {m d : Nat}
     (hord : HasCohomologyOrder alpha m)
     (hd : d ≥ 1)
     (w : ProjectiveDetWitness alpha d) :
-    d ≥ m := by
-  have hdiv : m ∣ d := cocycle_order_divides_dim hord w
-  exact Nat.le_of_dvd (Nat.lt_of_lt_of_le Nat.zero_lt_one hd) hdiv
+    d ≥ m :=
+  nat_le_of_dvd hd (cocycle_order_divides_dim hord w)
 
 /-- HEADLINE THEOREM 6 (Classical 1D Collapse Forbidden):
     Whenever [alpha] is non-trivial (not a coboundary), NO 1-dimensional
@@ -456,7 +462,8 @@ theorem nontrivial_cocycle_forbids_dim_one {alpha : TwoCocycle gG gA}
   apply hnontriv
   refine ⟨lam, h1, fun g h => ?_⟩
   have hv := hval g h
-  simp only [cocyclePow, gpow_one gA.toGroupStruct] at hv
+  dsimp only [cocyclePow] at hv
+  rw [gpow_one gA.toGroupStruct] at hv
   exact hv
 
 -- =========================================================================
@@ -534,10 +541,9 @@ theorem commFlux_eq_lifted_commutator {G E Z : Type}
   have hι_inv : ∀ z : Z, ext.ι (gZ.inv z) = gE.inv (ext.ι z) := by
     intro z
     exact (inv_eq_of_mul_eq_one gE (by rw [← ext.ι_mul, gZ.mul_right_inv, ext.ι_one])).symm
-  simp only [commFlux, extensionCocycle]
+  dsimp only [commFlux, extensionCocycle]
   rw [ext.ι_mul, hι_inv]
   apply (eq_mul_inv_iff gE).2
-  -- Show (ι(a(g,h)) * ι(a(h,g))⁻¹) * (s(h) * s(g)) = s(g) * s(h)
   rw [ext.cocycle_spec h g, ext.cocycle_spec g h, hcomm]
   rw [gE.mul_assoc, ← gE.mul_assoc (gE.inv (ext.ι (ext.cocycleVal h g))) (ext.ι (ext.cocycleVal h g)),
       gE.mul_left_inv, gE.one_mul]
@@ -556,12 +562,10 @@ theorem extensionCocycle_section_shift {G E Z : Type}
   apply ext1.ι_inj
   have hι_inv : ∀ z : Z, ext1.ι (gZ.inv z) = gE.inv (ext1.ι z) := fun z =>
     (inv_eq_of_mul_eq_one gE (by rw [← ext1.ι_mul, gZ.mul_right_inv, ext1.ι_one])).symm
-  simp only [extensionCocycle]
+  dsimp only [extensionCocycle]
   rw [← hι_eq]
   apply mul_right_cancel gE (c := ext2.sec (gG.mul g h))
   rw [← ext2.cocycle_spec g h, hshift g, hshift h, hshift (gG.mul g h)]
-  -- LHS = (ι(lam g) * s1 g) * (ι(lam h) * s1 h)
-  --     = ι(lam g) * ι(lam h) * ι(a1(g,h)) * s1(gh)
   have hL :
       gE.mul (gE.mul (ext1.ι (lam g)) (ext1.sec g)) (gE.mul (ext1.ι (lam h)) (ext1.sec h)) =
       gE.mul (gE.mul (ext1.ι (lam g)) (gE.mul (ext1.ι (lam h)) (ext1.ι (ext1.cocycleVal g h))))
@@ -573,23 +577,22 @@ theorem extensionCocycle_section_shift {G E Z : Type}
         ext1.cocycle_spec g h,
         ← gE.mul_assoc (ext1.ι (lam h)) (ext1.ι (ext1.cocycleVal g h)),
         ← gE.mul_assoc (ext1.ι (lam g))]
-  -- RHS = ι(a1(g,h) * ((lam g * lam h) * (lam gh)⁻¹)) * (ι(lam gh) * s1(gh))
   have hR :
       gE.mul (ext1.ι (gZ.mul (ext1.cocycleVal g h) (coboundaryFn gG gZ lam g h)))
              (gE.mul (ext1.ι (lam (gG.mul g h))) (ext1.sec (gG.mul g h))) =
       gE.mul (gE.mul (ext1.ι (lam g)) (gE.mul (ext1.ι (lam h)) (ext1.ι (ext1.cocycleVal g h))))
              (ext1.sec (gG.mul g h)) := by
-    simp only [coboundaryFn]
+    dsimp only [coboundaryFn]
     rw [ext1.ι_mul, ext1.ι_mul, ext1.ι_mul, hι_inv]
     rw [← gE.mul_assoc (gE.mul (ext1.ι (ext1.cocycleVal g h))
             (gE.mul (gE.mul (ext1.ι (lam g)) (ext1.ι (lam h)))
                     (gE.inv (ext1.ι (lam (gG.mul g h))))))]
-    congr 1
+    refine congrArg (fun x => gE.mul x (ext1.sec (gG.mul g h))) ?_
     rw [gE.mul_assoc (ext1.ι (ext1.cocycleVal g h)),
         gE.mul_assoc (gE.mul (ext1.ι (lam g)) (ext1.ι (lam h))),
         gE.mul_left_inv, gE.mul_one,
         ← ext1.ι_mul, ← ext1.ι_mul, ← ext1.ι_mul, ← ext1.ι_mul]
-    congr 1
+    apply congrArg ext1.ι
     rw [gZ.mul_comm (ext1.cocycleVal g h), gZ.mul_assoc]
   exact hL.trans hR.symm
 

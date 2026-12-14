@@ -3,6 +3,9 @@ version = "0.3.0"
 defaultTargets = ["AuditAll"]
 
 [[lean_lib]]
+name = "ZeroAxiomCore"
+
+[[lean_lib]]
 name = "GroupCohomologyObstruction"
 
 [[lean_lib]]
@@ -28,6 +31,9 @@ name = "HighDimCat0AndMagic"
 
 [[lean_lib]]
 name = "TitsBuildingAndBrownQuillen"
+
+[[lean_lib]]
+name = "SpectralSieveAndSingleCrossing"
 
 [[lean_lib]]
 name = "AuditAll"

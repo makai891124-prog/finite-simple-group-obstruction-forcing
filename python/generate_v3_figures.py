@@ -294,10 +294,10 @@ def make_fig7(data: dict) -> None:
         ax.text(bar.get_x() + bar.get_width() / 2, v + 0.7, str(v), ha="center", va="bottom",
                 fontsize=8.8, color=RED, fontweight="bold")
 
-    ax.annotate("Lorentz Inversion!\n$n_- = 36 > n_+ = 30$",
-                xy=(3 + w / 2, 36), xytext=(1.35, 33.0),
+    ax.annotate("Mod-4 Inertia Flip!\n$n_- = 36 > n_+ = 30$ ($4\\mid n$)",
+                xy=(3 + w / 2, 36), xytext=(1.22, 33.0),
                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.2),
-                fontsize=8.6, color=RED, fontweight="bold",
+                fontsize=8.4, color=RED, fontweight="bold",
                 bbox=dict(boxstyle="round,pad=0.25", fc="#fdedec", ec=RED))
     ax.text(0.03, 0.56,
             "Snowflake BN Blindness:\n"
@@ -311,7 +311,7 @@ def make_fig7(data: dict) -> None:
                         for n, r in zip(ns, f2_ser)])
     ax.set_ylim(0, 43)
     ax.set_ylabel("Centered Gram eigenvalue counts")
-    ax.set_title(r"(a) $\mathcal{L}(\mathbb{F}_2^n)$ Lorentz Inertia Inversion")
+    ax.set_title(r"(a) $\mathcal{L}(\mathbb{F}_2^n)$ Period-4 Sylvester Inertia")
     ax.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=8.5)
 
     # (b) Infinite M_k Obstruction Law
@@ -376,9 +376,9 @@ def make_fig7(data: dict) -> None:
     ax.text(2.2e-9, 1, "Exact T = 0.0 (diagonal classical mixture in STAB_4)",
             va="center", ha="left", fontsize=8.1, color="#9a6400", fontweight="bold")
     ax.text(vals[2] * 1.45, 2, f"≥ {vals[2]:.3e} (> 0!)",
-            va="center", ha="left", fontsize=8.5, color=PURPLE, fontweight="bold")
-    ax.text(vals[3] * 1.45, 3, f"≥ {vals[3]:.3e} (rank ≥ 2)",
-            va="center", ha="left", fontsize=8.5, color=RED, fontweight="bold")
+            va="center", ha="left", fontsize=8.4, color=PURPLE, fontweight="bold")
+    ax.text(vals[3] * 1.45, 3, f"≥ {vals[3]:.3e} (CRT: F≤1/8, rk≥8)",
+            va="center", ha="left", fontsize=8.1, color=RED, fontweight="bold")
 
     ax.set_yticks(y_pos)
     ax.set_yticklabels(cats, fontsize=8.5)
@@ -469,14 +469,14 @@ def make_fig8(data: dict) -> None:
         ax.text(ev, m + 0.2, f"×{m}", ha="center", va="bottom", fontsize=9.0, fontweight="bold",
                 color=SLATE if abs(ev) > 2 else BLUE)
 
-    ax.text(0.50, 0.87,
-            "Quillen Homotopy Match ($S_2 \\simeq \\Delta$)\n"
-            f"• $S_2(\\mathrm{{PSL}}(2,7))$: $f={tuple(psl['f_vector'])}$\n"
-            f"• Exact $\\mathbb{{F}}_p$ ranks (5 primes): $[76, 147]$\n"
-            f"• Betti: $S_2={psl['betti_numbers']} = \\Delta={hw['betti_numbers_computed']}$\n"
+    ax.text(0.50, 0.88,
+            "Brown $\\mathcal{S}_2$ / Quillen $\\mathcal{A}_2$ Homotopy ($\\mathcal{S}_2 \\simeq \\Delta$)\n"
+            f"• $\\mathcal{{S}}_2(\\mathrm{{PSL}}(2,7))$: $f={tuple(psl['f_vector'])}$ (189 collapses)\n"
+            f"• Exact $\\mathbb{{Z}}$-SNF & $\\mathbb{{F}}_p$ ranks: $[76, 147]$ (torsion-free)\n"
+            f"• Betti: $\\mathcal{{S}}_2={psl['betti_numbers']} = \\Delta={hw['betti_numbers_computed']}$\n"
             f"• $\\chi = {psl['chi']} \\equiv {psl['brown_congruence_mod_8']}\\ (\\mathrm{{mod}}\\ 8)$ (Brown)",
-            transform=ax.transAxes, ha="center", va="top", fontsize=8.0,
-            bbox=dict(boxstyle="round,pad=0.35", fc="#fdfefe", ec="#aeb6bf"))
+            transform=ax.transAxes, ha="center", va="top", fontsize=7.8,
+            bbox=dict(boxstyle="round,pad=0.33", fc="#fdfefe", ec="#aeb6bf"))
 
     ax.set_xlim(-3.7, 3.7)
     ax.set_ylim(0, 12.6)

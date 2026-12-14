@@ -522,6 +522,7 @@ def main():
         "quotient_order": gt6.n // len(Z6),
         "cover_commutator_order": gt6.commutator_subgroup_size(),
         "cover_is_perfect": (gt6.commutator_subgroup_size() == gt6.n),
+        "is_stem_extension": gt6.is_stem_extension(Z6),
         "cocycle_audit": coc6,
         "sectors": s6_metrics,
     }
@@ -542,6 +543,7 @@ def main():
         "quotient_order": gt13.n // len(Z13),
         "cover_commutator_order": gt13.commutator_subgroup_size(),
         "cover_is_perfect": (gt13.commutator_subgroup_size() == gt13.n),
+        "is_stem_extension": gt13.is_stem_extension(Z13),
         "cocycle_audit": coc13,
         "sectors": s13_metrics,
     }

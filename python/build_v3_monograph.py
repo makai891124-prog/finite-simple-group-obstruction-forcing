@@ -18,23 +18,26 @@ import pymupdf
 ROOT = Path(__file__).resolve().parent.parent
 RES_V2 = ROOT / "results" / "group_obstruction_metrics.json"
 RES_V3 = ROOT / "results" / "cotg_v3_stages_summary.json"
+RES_V4 = ROOT / "results" / "cotg_v4_audit_extensions.json"
 FIG_DIR = ROOT / "figures"
 PAPER_DIR = ROOT / "paper"
 PAPER_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def load_data() -> tuple[dict, dict]:
+def load_data() -> tuple[dict, dict, dict]:
     v2 = json.loads(RES_V2.read_text(encoding="utf-8"))
     v3 = json.loads(RES_V3.read_text(encoding="utf-8"))
-    return v2, v3
+    v4 = json.loads(RES_V4.read_text(encoding="utf-8"))
+    return v2, v3, v4
 
 
-def build_latex(v2: dict, v3: dict) -> str:
+def build_latex(v2: dict, v3: dict, v4: dict) -> str:
     s1 = v3["stage1_higher_rank_and_designs"]
     s2 = v3["stage2_dijkgraaf_witten_and_fusion"]
     s3 = v3["stage3_highdim_cat0_and_magic"]
     s4 = v3["stage4_tits_buildings_and_brown_quillen"]
     sha = v3["receipt_sha256"]
+    sha_v4 = v4["receipt_sha256"]
 
     # Build LaTeX table rows dynamically from live JSON
     psl_rows = "\n".join(
@@ -81,44 +84,44 @@ def build_latex(v2: dict, v3: dict) -> str:
 \newtheorem{{definition}}[theorem]{{Definition}}
 \newtheorem{{remark}}[theorem]{{Remark}}
 
-\title{{\textbf{{Cohomological Obstruction Tensor Geometry (COTG v3.0)}}:\\[4pt]
+\title{{\textbf{{Cohomological Obstruction Tensor Geometry (COTG)}}:\\[4pt]
 \large Higher-Rank Ennola Sign Dichotomy, Dijkgraaf--Witten Slant Anomalies,\\
-Universal Snowflake $\mathrm{{CAT}}(0)$ Blindness, Lorentz Inertia Inversion, Stabilizer Magic Separation,\\
-and Tits--Brown--Quillen Geometry in Zero-Import Lean 4.36.0}}
+Universal Snowflake $\mathrm{{CAT}}(0)$ Blindness, Period-4 Sylvester Inertia, Stabilizer Magic Boundaries,\\
+and Tits--Brown--Quillen Geometry in Literal Zero-Axiom Lean 4.36.0}}
 \author{{Finite Simple Group Obstruction Forcing Research Program\\
 \texttt{{https://github.com/makai891124-prog/finite-simple-group-obstruction-forcing}}}}
-\date{{December 2026 \quad|\quad Lean 4.36.0 (\texttt{{packages: []}}, 115 Audited Declarations) \quad|\quad 3/3 Adversarial Audit PASS}}
+\date{{December 2026 \quad|\quad Lean 4.36.0 (\texttt{{packages: []}}, 12 Modules, 161 Audited Decls: 142 \texttt{{theorem}} + 19 \texttt{{def}}, Literal Zero Axioms \texttt{{[]}})}}
 
 \begin{{document}}
 \maketitle
 
 \begin{{abstract}}
-We complete all four stages of the \emph{{Cohomological Obstruction Tensor Geometry}} (COTG) research program, upgrading the baseline v2.0 framework (70 Lean declarations) to \textbf{{COTG v3.0}} across \textbf{{10 zero-import Lean 4.36.0 modules (115 kernel-audited declarations, \texttt{{leanchecker --fresh AuditAll}} exit 0, zero \texttt{{sorry}}, zero \texttt{{native\_decide}}, zero custom axioms)}}, an end-to-end first-principles Python verification suite (\texttt{{receipt\_sha256}}: \texttt{{{sha[:16]}...}}, 12/12 live + static unit tests), 8 publication figures, and a unanimous \textbf{{3/3 multi-agent Red--Blue adversarial audit \texttt{{PASS}}}}.
+We present the formal and computational foundations of \emph{{Cohomological Obstruction Tensor Geometry}} (COTG) across four research lines, formalized in \textbf{{12 zero-import Lean 4.36.0 modules (161 kernel-audited declarations in \texttt{{AuditAll.lean}} --- transparently separated into 142 \texttt{{theorem}} declarations and 19 \texttt{{def}} non-vacuity witnesses --- with all 161/161 audited declarations and all 688/688 public \texttt{{theorem}}/\texttt{{def}}/\texttt{{abbrev}} declarations across the suite printing \texttt{{'does not depend on any axioms'}}, zero \texttt{{propext}}, zero \texttt{{Quot.sound}}, zero \texttt{{Classical.choice}}, zero \texttt{{sorry}}, zero \texttt{{native\_decide}}, \texttt{{leanchecker --fresh AuditAll}} exit 0)}}, paired with a first-principles Python verification suite (\texttt{{v3\_sha256}}: \texttt{{{sha[:16]}...}}, \texttt{{v4\_sha256}}: \texttt{{{sha_v4[:16]}...}}, 15/15 live + static unit tests) and explicit scope-boundary disclosures.
 \begin{{enumerate}}
-  \item \textbf{{Stage I (Higher-Rank $A_2$/${{}}^2A_2$ Ennola Dichotomy, LSZ Chisel, and Projective $t$-Designs):}} We prove the exact palindromic polynomial identity $9\Delta S_4(\mathrm{{PSL}}(3,q)) = P_{{A_2}}(q) > 0$ ($q\equiv 1\pmod 3$) vs.\ $9\Delta S_4(\mathrm{{PSU}}(3,q)) = P_{{A_2}}(-q) < 0$ ($q\equiv 2\pmod 3$) in Lean 4, verify literal 216-element $\mathrm{{SU}}(3,2)$ ($\Delta S_4=-2496$), prove Landazuri--Seitz--Zalesskii monotone upper-jaw tightening (explicitly separating classical $d_{{\mathrm{{LSZ}}}}$ from sector-specific $d_{{\min}}$ and disclosing $\mathrm{{PSL}}(3,4)$'s exceptional order-48 Schur multiplier), and certify the exact Welch bound saturation of $2.A_5$ (12 rays in $\mathbb{{C}}^2$, 5-design) and Valentiner $3.A_6$ (45 and 36 rays in $\mathbb{{C}}^3$, 3-designs).
-  \item \textbf{{Stage II ($H^3$ Dijkgraaf--Witten Slant Anomalies and Fusion Obstructions):}} We formalize 3-cocycles, 3-coboundaries, and the exact 4-shuffle pentagon proof of the slant homomorphism $\theta_g: H^3(G,A)\to H^2(C_G(g),A)$ in Lean 4, prove that Type-III $\omega_{{\mathrm{{III}}}}(a,b,c)=(-1)^{{a_0 b_1 c_2}}\in H^3(\mathbb{{Z}}_2^3,\mu_2)$ forces non-abelian $d=2$ anyons across all 7 magnetic sectors (compressing $64\to 22$ anyons with $\sum d_a^2=64$, $\sum d_a^4: 64\to 232$) over any injective extension $\mu_2\hookrightarrow B$, and give unconditional parity-descent proofs that Fibonacci ($d^2=d+1$) and Ising ($d^2=2$) quantum dimensions admit no rational realizations.
-  \item \textbf{{Stage III (Universal Snowflake Blindness, Infinite $M_k$ Lorentz Inversion, and Stabilizer Magic):}} Red--Blue analysis uncovered a universal theorem (\texttt{{snowflake\_sqrt\_always\_obeys\_berg\_nikolaev}}): \emph{{every}} metric snowflake $(X,\sqrt{{d}})$ unconditionally obeys 4-point Berg--Nikolaev $\mathrm{{CAT}}(0)$, explaining zero violations across all $67^4=20{{,}}151{{,}}121$ quadruples of $\mathcal{{L}}(\mathbb{{F}}_2^4)$ even as 5-point Schoenberg reveals Lorentz negative-inertia inversion $(n_+,n_-,n_0)=(30,36,1)$ and an infinite family $Q(M_k)=4k(k-2)>0$, $\lambda_{{\min}}(M_k)=-\frac{{k-2}}{{k+2}}$ forbidding all $\mathbb{{Q}}^n$ embeddings. We prove the exact multiplicative Join-Ingleton theorem (\texttt{{stabilizer\_composite\_multiplicative\_ingleton}}) for all pure and code stabilizer states (all prime, composite, and heterogeneous dimensions), strictly distinguishing $\mathrm{{Stab}}_{{\mathrm{{pure}}}}$ from convex mixtures $\mathrm{{STAB}}$, and lift $|\Psi_{{A_7}}\rangle$'s violation to certified trace-distance lower bounds $T(|\Psi_{{A_7}}\rangle,\mathrm{{Stab}}_{{\mathrm{{pure}},5}})\ge {sm['trace_distance_to_pure_and_code_stabilizers_ge']:.9f}$ and $T(|\Psi_{{A_7}}\rangle,\mathrm{{STAB}}_5)\ge {sm['trace_distance_to_5party_convex_STAB5_ge']:.3e}>0$ while $\rho_{{1234}}\in\mathrm{{STAB}}_4$ ($T=0$).
-  \item \textbf{{Stage IV (Tits Buildings, Affine Bruhat--Tits Trees, and Brown--Quillen Homology):}} We formalize the Heawood spherical Tits building $\Delta(\mathrm{{SL}}(3,2))$ in Lean 4 ($V=14, E=21, \chi=-7$, exact girth $6 \implies \mathrm{{CAT}}(1)$ critical $2\pi$, Ramanujan $\sqrt{{2}}<2\sqrt{{2}}$), prove universal un-snowflaked $\mathrm{{CAT}}(0)$ for all affine Bruhat--Tits trees, construct the 100\% end-to-end literal-permutation Lean proof of Brown--Quillen $S_2(A_5)$ ($20$ actual $2$-subgroups, $f=(20,15,0), \chi=5\equiv 1\pmod 4$), and verify literal 168-element $\mathrm{{SL}}(3,2)$ $S_2(\mathrm{{PSL}}(2,7))$ with exact torsion-free $\mathbb{{F}}_p$ Betti numbers $[1,8,0]$ across $p\in\{{2,3,5,7,1000003\}}$, matching $\Delta(\mathrm{{SL}}(3,2))$ identically.
+  \item \textbf{{Stage I (Higher-Rank $A_2$/${{}}^2A_2$ Ennola Dichotomy, Zero-Float Class Algebra, LSZ Chisel, and Number-Field $t$-Designs):}} We prove the exact degree-11 factored polynomial identity $9\Delta S_4(\mathrm{{PSL}}(3,q)) = P_{{A_2}}(q) > 0$ ($q\equiv 1\pmod 3$) vs.\ $9\Delta S_4(\mathrm{{PSU}}(3,q)) = P_{{A_2}}(-q) < 0$ ($q\equiv 2\pmod 3$) in zero-axiom Lean 4, recover $\mathrm{{SU}}(3,2)$ ($216$), $6.A_6$ ($2{{,}}160$, cyclic-center Euler--M\"obius inversion), and $\mathrm{{SL}}(3,4)$ ($60{{,}}480$) spectra via zero-float integer Faddeev--LeVerrier handle operators, prove LSZ monotone upper-jaw tightening, and certify exact $\mathbb{{Q}}(\sqrt{{5}},\zeta_3)$ Welch bound saturation of $2.A_5$ (12 and 20 rays in $\mathbb{{C}}^2$, 5-designs, plus Galois $C_{{10}}$ obstruction) and Valentiner $3.A_6$ (45 and 36 rays in $\mathbb{{C}}^3$, 3-designs).
+  \item \textbf{{Stage II ($H^3$ Dijkgraaf--Witten Slant Anomalies, $\mathbb{{F}}_p^3$ Cup vs.\ Det, and Fusion Obstructions):}} We formalize 3-cocycles, 3-coboundaries, the 4-shuffle pentagon proof of $\theta_g: H^3(G,A)\to H^2(C_G(g),A)$, Type-III $\omega_{{\mathrm{{III}}}}\in H^3(\mathbb{{Z}}_2^3,\mu_2)$ magnetic-sector non-abelianization ($64\to 22$ anyons), the general $\mathbb{{Z}}^3/\mathbb{{F}}_p^3$ cohomological relation $[\omega_{{\det}}]=6[\omega_{{\mathrm{{cup}}}}]$ explaining characteristic-$2,3$ collapse vs.\ $p\ge 5$ survival, and parity-descent proofs of Fibonacci/Ising irrationality.
+  \item \textbf{{Stage III (Universal Snowflake Blindness, Period-4 Sylvester Inertia, and Stabilizer Magic Hierarchy):}} We prove \texttt{{snowflake\_sqrt\_always\_obeys\_berg\_nikolaev}} (explaining 0 violations across all $67^4=20{{,}}151{{,}}121$ quads of $\mathcal{{L}}(\mathbb{{F}}_2^4)$), prove the strict Lorentzian obstruction $Q(M_k)=4k(k-2)>0$ on $M_k$ and the period-4 indefinite Sylvester inertia law $n_- > n_+ \iff 4\mid n$ on $\mathcal{{L}}(\mathbb{{F}}_q^n)$, prove the unbounded multiplicative Join-Ingleton theorem for all pure/code stabilizer states, and combine universal AFW bounds ($T(|\Psi_{{A_7}}\rangle,\mathrm{{STAB}}_5)\ge {sm['trace_distance_to_5party_convex_STAB5_ge']:.3e}>0$) with zero-axiom fixed-CRT Weyl--Pauli bounds ($\mathrm{{rank}}\ge 8$, $F_{{\mathrm{{stab}}}}\le 1/8$, canonical CRT $\lambda_{{\max}}(\rho_E)=73/2520$).
+  \item \textbf{{Stage IV \& Module 10 (Tits Buildings, 189-Step Whitehead Collapse, Discrete Sieve, and All-Order Single-Crossing):}} We formalize the Heawood building $\Delta(\mathrm{{SL}}(3,2))$ (girth 6), Bruhat--Tits tree $\mathrm{{CAT}}(0)$, exhaustive 60-element $A_5$ and 168-element $\mathrm{{GL}}(3,\mathbb{{F}}_2)$ 2-subgroup enumeration, an explicit 189-step Whitehead simplicial collapse $\Delta(\mathcal{{S}}_2)\searrow\Delta(\mathcal{{B}}_2)\cong\Delta(\mathcal{{A}}_2)\cong\mathrm{{Subdiv}}(\mathrm{{Heawood}})$ paired with pure-$\mathbb{{Z}}$ Smith Normal Form ($H_*(\mathcal{{S}}_2;\mathbb{{Z}})\cong(\mathbb{{Z}},\mathbb{{Z}}^8,0)$), the non-stem $C_4\circ D_8$ trap, the discrete divisibility sieve (and its honest finite/asymptotic limits), and the all-order ($k\ge 3$) discrete Abel single-crossing moment dichotomy.
 \end{{enumerate}}
 \end{{abstract}}
 
 \section{{Epistemic Architecture and Four-Tier Verification Discipline}}
-To eliminate semantic gaps (Andrew Sutherland's semantic-fidelity criterion) and prevent conflation of formal proofs with unrefereed preprints, every claim in COTG v3.0 is classified into four explicit tiers:
+Every claim in COTG is classified into four transparent tiers:
 \begin{{itemize}}
-  \item \textbf{{Tier A (Unconditional Lean 4.36.0 Kernel):}} 10 zero-import modules (\texttt{{packages: []}}, no Mathlib), \textbf{{115 audited declarations}} verified by \texttt{{lake env leanchecker --fresh AuditAll}} (exit 0), relying strictly on Lean core axioms $\subseteq\{{\texttt{{propext}},\texttt{{Quot.sound}},\texttt{{Classical.choice}}\}}$.
-  \item \textbf{{Tier A--C Bridge:}} Algebraic/combinatorial Lean cores combined with classical published theorems (Maschke--Wedderburn, Frobenius--Schur, Schoenberg 1938 real inner products, Reshetnyak gluing Bridson--Haefliger II.11.1, Winter 2016 AFW continuity, Buneman 4-point tree characterization).
-  \item \textbf{{Tier B (First-Principles Python Computation):}} Explicit finite-field/unitary/permutation group tables and exact $\mathbb{{F}}_p$ linear algebra, guarded by deterministic \texttt{{receipt\_sha256 = {sha}}} and 12/12 live + static unit tests.
-  \item \textbf{{Tier C (Classical/CFSG Literature \& Conditional Context):}} Kunyavskii (2010, $B_0(G)=0$), Howlett--Isaacs (1982), Simpson--Frame (1973), Landazuri--Seitz--Zalesskii (1974), Quillen (1978), Brown (1975); late-2026 AI math preprints are strictly external research objects, never Lean axioms.
+  \item \textbf{{Tier A (Literal Zero-Axiom Lean 4.36.0 Kernel):}} 12 zero-import modules (\texttt{{packages: []}}, no Mathlib), \textbf{{161 audited declarations}} (\textbf{{142 \texttt{{theorem}} + 19 \texttt{{def}}}}) verified by \texttt{{lake env leanchecker --fresh AuditAll}} (exit 0), with \textbf{{100\% printing \texttt{{'does not depend on any axioms'}}}} (zero \texttt{{propext}}, zero \texttt{{Quot.sound}}, zero \texttt{{Classical.choice}}).
+  \item \textbf{{Tier A--C Bridge:}} Constructive algebraic/combinatorial Lean cores combined with classical published theorems (Maschke--Wedderburn over $\mathrm{{char}}(F)\nmid|G|$ splitting fields, Frobenius--Schur, Schoenberg 1938, Reshetnyak gluing Bridson--Haefliger II.11.1, Winter 2016 AFW continuity, Buneman 4-point tree theorem).
+  \item \textbf{{Tier B (First-Principles Python \& Exact Integer/Number-Field Computation):}} Explicit group tables, zero-float integer Faddeev--LeVerrier class-algebra operators, $\mathbb{{Q}}(\sqrt{{5}},\zeta_3)$ frame potentials, and pure-$\mathbb{{Z}}$ Smith Normal Form, guarded by \texttt{{v3\_sha256 = {sha[:20]}...}}, \texttt{{v4\_sha256 = {sha_v4[:20]}...}}, and 15/15 unit tests.
+  \item \textbf{{Tier C (Classical/CFSG Literature \& Conditional Context):}} Kunyavskii (2010, $B_0(G)=0$), Howlett--Isaacs (1982), Simpson--Frame (1973), Landazuri--Seitz (1974), Brown (1975), Quillen (1978), Bouc (1984); late-2026 AI preprints are strictly external background, never Lean axioms.
 \end{{itemize}}
 
-\section{{Foundation Recap (COTG v1.0--v2.0: Modules 1--5, 70 Declarations)}}
-Modules 1--5 establish the bidirectional forcing chisel for $H^2(G,F^\times)$ Schur multipliers:
-(i) gauge-invariant commuting-pair flux $\omega_\alpha(g,h)=\alpha(g,h)\alpha(h,g)^{{-1}}$ and injective coefficient pushforward $\mu_2\hookrightarrow B$;
-(ii) strengthened Birkhoff--Bryant--Tupper triangle inequality and exact additive/multiplicative Universal Normal-Subgroup Ingleton Theorems;
-(iii) Wedderburn spectral-moment pinch $L_1 = |G|m^{{\gamma-2}} \le L_2 = r_\alpha^{{1-\gamma/2}}|G|^{{\gamma/2}} \le S_\gamma \le U_\gamma$ and Universal Spectral Spread Dominance $\sigma(G,\alpha)\le \sigma(G,1)$;
-(iv) the infinite-family $\mathrm{{PSL}}(2,q)$ quadratic-reciprocity sign flip $\Delta S_4 = \pm 3q(q\pm 1)^2$ ($q\equiv 1$ vs.\ $3\pmod 4$);
-(v) end-to-end 42-permutation Lean kernel proof of $A_7$ Ingleton violation ($120<128$, $\log_2(15/16)\approx -0.093109$ bits); and
-(vi) non-abelian simple direct-product rigidity $\mathrm{{Norm}}(S_1\times S_2)\cong B_2$ and the Schur-cover Euclidean-flat ($B_2\hookrightarrow\mathbb{{R}}^2$) $\to$ branched $\mathrm{{CAT}}(0)$ open-book ($M_3\hookrightarrow\mathbb{{R}}\times T_3$, $Q=+12>0$, $\not\hookrightarrow\mathcal{{H}}$) phase transition.
+\section{{Foundation Recap (Modules 0--5)}}
+Module 0 (\texttt{{ZeroAxiomCore.lean}}) provides a constructive Martin-L\"of micro-kernel including reflective multivariate (\texttt{{mpoly\_eq}}) and dense univariate (\texttt{{poly1\_eq}}) polynomial normalizers over $\mathbb{{Z}}$ and $\mathbb{{N}}$. Modules 1--5 establish:
+(i) gauge-invariant commuting-pair flux $\omega_\alpha(g,h)$ and injective coefficient pushforward $\mu_2\hookrightarrow B$ (with explicit $2\times 2$ integer Pauli projective-representation derivation \texttt{{pauliDerivedDetWitness}}, while noting that equating central-character order $\mathrm{{ord}}(\chi)$ with cohomology order $m$ requires a stem central extension $Z\le[H,H]$);
+(ii) strengthened Birkhoff--Bryant--Tupper triangle inequality and exact additive/multiplicative Normal-Subgroup Ingleton Theorems;
+(iii) Wedderburn spectral-moment pinch $L_1 \le L_2 \le S_\gamma \le U_\gamma$ and Universal Spectral Spread Dominance $\sigma(G,\alpha)\le \sigma(G,1)$;
+(iv) $\mathrm{{PSL}}(2,q)$ quadratic-reciprocity sign flip $\Delta S_4 = \pm 3q(q\pm 1)^2$;
+(v) end-to-end 42-permutation Lean proof of $A_7$ Ingleton violation ($120<128$); and
+(vi) non-abelian simple direct-product rigidity $\mathrm{{Norm}}(S_1\times S_2)\cong B_2$ ($4$ elements; note $\mathrm{{Norm}}(C_2\times C_3)\cong B_2$ has $4$ elements whereas $\mathrm{{Norm}}(C_2\times C_2)\cong M_3$ has $5$ elements), together with the Schur-cover geometric phase transition from $B_2\hookrightarrow\mathbb{{R}}^2$ to the full 10-element lattice $\mathrm{{Norm}}(\mathrm{{SL}}(2,5)^2)\hookrightarrow\mathbb{{R}}^2\times(\mathbb{{R}}\times T_3)$ (Sylvester inertia $(5,1,4)$) and its 5-element central sublattice $M_3\hookrightarrow\mathbb{{R}}\times T_3$ (inertia $(3,1,1)$, Schoenberg $+12>0$, $\not\hookrightarrow\mathcal{{H}}$).
 
 \begin{{figure}}[htbp]
   \centering
@@ -129,13 +132,14 @@ Modules 1--5 establish the bidirectional forcing chisel for $H^2(G,F^\times)$ Sc
 \section{{Stage I: Higher-Rank $A_2$/${{}}^2A_2$ Ennola Sign Dichotomy, LSZ Chisel, and Projective $t$-Designs (Module 6)}}
 \subsection{{Exact Rank-2 Ennola Sign Dichotomy}}
 Let $G=\mathrm{{PSL}}(3,q)$ ($q\equiv 1\pmod 3$) or $\mathrm{{PSU}}(3,q)$ ($q\equiv 2\pmod 3$) with generic order-3 Schur cover $\mathrm{{SL}}(3,q)$ or $\mathrm{{SU}}(3,q)$ (noting explicitly that $\mathrm{{PSL}}(3,4)$ has exceptional Schur multiplier $M(\mathrm{{PSL}}(3,4))\cong C_4\times C_{{12}}$ of order $48$, so $\mathrm{{SL}}(3,4)$ is its generic order-3 quotient cover, while $\mathrm{{PSU}}(3,2)$ of order $72$ is solvable and $\mathrm{{PSU}}(3,q)$ is simple for all $q\ge 5$). From Simpson--Frame (1973) degree multiplicities, Module 6 (\texttt{{lean/HigherRankAndDesigns.lean}}) proves unconditionally over $\mathbb{{Z}}$:
-\begin{{theorem}}[Rank-2 Ennola Quartic Sign Dichotomy — \texttt{{rank2\_ennola\_quartic\_sign\_flip}}]
-Define the scaled quartic spectral shift $P_{{A_2}}(q) := 9\bigl(S_4(\mathrm{{PSL}}(3,q),\alpha_3)-S_4(\mathrm{{PSL}}(3,q),1)\bigr)$. Then
+\begin{{theorem}}[Rank-2 Ennola Quartic Sign Dichotomy — \texttt{{ennolaRank2Poly\_factored\_eq\_expanded\_and\_scaled}}, \texttt{{rank2\_ennola\_quartic\_sign\_flip}}]
+Define the scaled quartic spectral shift $P_{{A_2}}(q) := 9\bigl(S_4(\mathrm{{PSL}}(3,q),\alpha_3)-S_4(\mathrm{{PSL}}(3,q),1)\bigr)$ (so Lean's \texttt{{psl3QuarticPoly q}} $= 81\Delta S_4 = 9 P_{{A_2}}(q)$). Then $P_{{A_2}}(q)$ is the exact degree-11 polynomial
 \begin{{align*}}
-  P_{{A_2}}(q) &= 4q^{{10}} + 10q^9 + 15q^8 + 4q^7 - 16q^6 - 12q^5 + 31q^4 + 28q^3 - 33q^2 - 18q - 13, \\
+  P_{{A_2}}(q) &= 8q(q+1)^2(q^2+q+1)^2(4q^4-6q^3+7q^2-6q+4) \\
+               &= 8q\bigl(4q^{{10}}+10q^9+15q^8+14q^7+8q^6+6q^5+8q^4+14q^3+15q^2+10q+4\bigr), \\
   9\Delta S_4(\mathrm{{PSU}}(3,q)) &= P_{{A_2}}(-q),
 \end{{align*}}
-with $P_{{A_2}}(q_1) > 0$ for all $q_1\ge 1$ and $P_{{A_2}}(-q_2) < 0$ for all $q_2\ge 2$ (certified by exact positive Taylor shifts at $q=u+1$ and $q=u+2$). Plancherel conservation ($\Delta S_2=0$) and exact cubic sign flip ($3\Delta S_3>0$ vs.\ $<0$) hold identically.
+with $P_{{A_2}}(q_1) > 0$ for all $q_1\ge 1$ and $P_{{A_2}}(-q_2) < 0$ for all $q_2\ge 2$ (certified at literal zero axioms in Lean 4). Plancherel conservation ($\Delta S_2=0$) and exact cubic sign flip ($3\Delta S_3>0$ vs.\ $<0$) hold identically.
 \end{{theorem}}
 
 \begin{{table}}[htbp]
@@ -190,24 +194,24 @@ For the Type-III cocycle $\omega_{{\mathrm{{III}}}}(a,b,c)=(-1)^{{a_0 b_1 c_2}}\
   \caption{{Stage II: (a) Type-III $H^3(\mathbb{{Z}}_2^3,\mu_2)$ magnetic-sector splitting ($64\to 22$ anyons, conserved $\sum d_a^2=64$); (b) integral group-theoretical quantum dimensions vs.\ irrational Fibonacci/Ising/$\mathrm{{SU}}(2)_k$ fusion obstructions.}}
 \end{{figure}}
 
-\section{{Stage III: Universal Snowflake Blindness, Infinite $M_k$ Lorentz Inversion, and Stabilizer Magic (Module 8)}}
-\subsection{{Universal Snowflake $\mathrm{{CAT}}(0)$ Blindness and Infinite-Family $M_k$ Obstruction}}
-During Red--Blue verification of $\mathcal{{L}}(\mathbb{{F}}_2^4)$ ($67^4 = 20{{,}}151{{,}}121$ quadruples with zero Berg--Nikolaev violations despite 36 negative Gram eigenvalues!), we uncovered and formally proved a universal geometric phenomenon in Module 8 (\texttt{{lean/HighDimCat0AndMagic.lean}}):
+\section{{Stage III: Universal Snowflake Blindness, Period-4 Sylvester Inertia, and Stabilizer Magic (Module 8)}}
+\subsection{{Universal Snowflake $\mathrm{{CAT}}(0)$ Blindness, Strict Lorentzian $M_k$, and Period-4 Subspace Inertia}}
+During Red--Blue verification of $\mathcal{{L}}(\mathbb{{F}}_2^4)$ ($67^4 = 20{{,}}151{{,}}121$ quadruples with zero Berg--Nikolaev violations despite 36 negative Gram eigenvalues), we uncovered and formally proved a universal geometric phenomenon in Module 8 (\texttt{{lean/HighDimCat0AndMagic.lean}}):
 \begin{{theorem}}[Universal Snowflake Berg--Nikolaev Blindness — \texttt{{snowflake\_sqrt\_always\_obeys\_berg\_nikolaev}}]
 For EVERY symmetric pseudo-metric $(X,d)$ obeying the triangle inequality, its square-root snowflake $(X,\sqrt{{d}})$ unconditionally satisfies the 4-point Berg--Nikolaev $\mathrm{{CAT}}(0)$ inequality:
 $$d(x,z)+d(y,w) - d(x,w) - d(y,z) \le 2\min\bigl(d(x,y),\,d(z,w)\bigr) \le 2\sqrt{{d(x,y)\,d(z,w)}}.$$
 \end{{theorem}}
-Thus 4-point Berg--Nikolaev is universally blind to snowflake curvature, whereas 5-point Schoenberg negative type detects negative Lorentz inertia immediately:
-\begin{{theorem}}[Infinite $M_k$ Obstruction — \texttt{{mk\_diamond\_schoenberg\_exact\_formula}}, \texttt{{mk\_diamond\_no\_euclidean\_sqrt\_embedding}}]
-For every diamond lattice $M_k$ ($k\ge 3$ atoms, realized as $\mathcal{{L}}(\mathbb{{F}}_p^2)$ with $k=p+1$), the zero-sum weight $c=(-k,2,\dots,2,-k)$ yields exact Schoenberg form $Q(M_k)=4k(k-2)>0$ and minimum Gram eigenvalue $\lambda_{{\min}}(M_k)=-\frac{{k-2}}{{k+2}}$, unconditionally forbidding isometric embedding of $(M_k,\sqrt{{d}})$ into ANY positively-scaled $\mathbb{{Z}}^n$ (hence all $\mathbb{{Q}}^n$, and via Schoenberg 1938 all $\mathcal{{H}}$), while embedding isometrically into the $k$-page $\mathrm{{CAT}}(0)$ open book $\mathbb{{R}}\times T_k$. Across $\mathcal{{L}}(\mathbb{{F}}_2^n)$, negative inertia overtakes positive inertia at $n=4$: $(n_+,n_-,n_0)=(30,36,1)$.
+Thus 4-point Berg--Nikolaev is universally blind to snowflake curvature, whereas 5-point Schoenberg negative type detects negative Sylvester inertia immediately:
+\begin{{theorem}}[Infinite $M_k$ Obstruction \& Period-4 Subspace Inertia — \texttt{{mk\_diamond\_no\_euclidean\_sqrt\_embedding}}, \texttt{{subspace\_neg\_gt\_pos\_iff\_dvd\_four}}]
+For every diamond lattice $M_k$ ($k\ge 3$ atoms, realized as $\mathcal{{L}}(\mathbb{{F}}_p^2)$ with $k=p+1$, carrying strict Lorentzian inertia $(k-1,1,2)$), the zero-sum weight $c=(-k,2,\dots,2,-k)$ yields $Q(M_k)=4k(k-2)>0$ and $\lambda_{{\min}}(M_k)=-\frac{{k-2}}{{k+2}}$, unconditionally forbidding isometric embedding into any positively-scaled $\mathbb{{Z}}^n$ (all $\mathbb{{Q}}^n$, and via Schoenberg 1938 all $\mathcal{{H}}$), while embedding into $\mathbb{{R}}\times T_k$. For higher-dimensional subspace lattices $\mathcal{{L}}(\mathbb{{F}}_q^n)$ ($n\ge 3$), the centered Schoenberg form has multi-negative indefinite Sylvester inertia obeying the exact 3-term Gaussian-binomial recurrence and period-4 inversion law $n_- > n_+ \iff 4\mid n$ (at $n=4, q=2$: $(n_+,n_-,n_0)=(30,36,1)$).
 \end{{theorem}}
 
 \begin{{table}}[htbp]
   \centering\small
-  \caption{{Stage III: $\mathcal{{L}}(\mathbb{{F}}_2^n)$ Lorentz Inertia Inversion and Infinite $M_k \cong \mathcal{{L}}(\mathbb{{F}}_p^2)$ Obstruction Law.}}
+  \caption{{Stage III: $\mathcal{{L}}(\mathbb{{F}}_2^n)$ Period-4 Sylvester Inertia Inversion and Infinite $M_k \cong \mathcal{{L}}(\mathbb{{F}}_p^2)$ Obstruction Law.}}
   \begin{{tabular}}{{lrrrr}}
     \toprule
-    Subspace Lattice & $|X|$ & Lorentz $(n_+,n_-,n_0)$ & $\lambda_{{\min}}(G)$ & Exhaustive BN Quads \\
+    Subspace Lattice & $|X|$ & Sylvester $(n_+,n_-,n_0)$ & $\lambda_{{\min}}(G)$ & Exhaustive BN Quads \\
     \midrule
 {f2_rows}
     \midrule
@@ -219,7 +223,7 @@ For every diamond lattice $M_k$ ($k\ge 3$ atoms, realized as $\mathcal{{L}}(\mat
 \end{{table}}
 
 \subsection{{Exact Multiplicative Stabilizer Ingleton Law and Pure vs.\ Convex $\mathrm{{STAB}}$ Magic Separation}}
-Addressing Red--Blue Critical Finding \#1 and Moderate Finding \#2, Module 8 proves the unbounded exact \texttt{{Nat}} theorem \texttt{{dual\_multiplicative\_normal\_join\_ingleton}} and its stabilizer specialization \texttt{{stabilizer\_composite\_multiplicative\_ingleton}} (cancelling exact denominator $D_1^3 D_2^3 D_3^2 D_4^2 > 0$ using only \texttt{{[propext]}}), proving $\mathrm{{Ing}}\ge 0$ for ALL pure stabilizer states $\mathrm{{Stab}}_{{\mathrm{{pure}}}}$ and single-subgroup stabilizer code states $\rho_S$ across \emph{{all prime, composite, and heterogeneous local dimensions}}. Crucially, we maintain the exact convex boundary:
+Addressing Red--Blue Critical Finding \#1 and Moderate Finding \#2, Module 8 proves the unbounded exact \texttt{{Nat}} theorem \texttt{{dual\_multiplicative\_normal\_join\_ingleton}} and its stabilizer specialization \texttt{{stabilizer\_composite\_multiplicative\_ingleton}} (cancelling exact denominator $D_1^3 D_2^3 D_3^2 D_4^2 > 0$ at literal zero axioms \texttt{{[]}}), proving $\mathrm{{Ing}}\ge 0$ for ALL pure stabilizer states $\mathrm{{Stab}}_{{\mathrm{{pure}}}}$ and single-subgroup stabilizer code states $\rho_S$ across \emph{{all prime, composite, and heterogeneous local dimensions}}. Crucially, we maintain the exact convex boundary:
 \begin{{itemize}}
   \item Convex mixtures $\mathrm{{STAB}}=\mathrm{{conv}}(\mathrm{{Stab}}_{{\mathrm{{pure}}}})$ do \emph{{not}} obey Ingleton: $\rho_{{1234}}=\mathrm{{Tr}}_5|\Psi_{{A_7}}\rangle\langle\Psi_{{A_7}}|$ is diagonal in the computational basis, hence $\rho_{{1234}}\in\mathrm{{STAB}}_4$ with exact trace distance $T(\rho_{{1234}},\mathrm{{STAB}}_4)=0$.
   \item For the 5-party pure state $|\Psi_{{A_7}}\rangle$ (dimensions $(420,126,315,315,2520)$), sharpened AFW (Winter 2016) + Audenaert (2007) continuity exploiting $1\leftrightarrow 2$ symmetry ($d_2=126<420=d_1$) certifies $T(|\Psi_{{A_7}}\rangle,\mathrm{{Stab}}_{{\mathrm{{pure}},5}}) \ge {sm['trace_distance_to_pure_and_code_stabilizers_ge']:.9f}$ (hence stabilizer rank $\ge 2$).
@@ -230,7 +234,7 @@ Addressing Red--Blue Critical Finding \#1 and Moderate Finding \#2, Module 8 pro
 \begin{{figure}}[htbp]
   \centering
   \includegraphics[width=0.98\linewidth]{{../figures/fig7_stage3_lorentz_inversion_and_magic.png}}
-  \caption{{Stage III: (a) $\mathcal{{L}}(\mathbb{{F}}_2^n)$ Lorentz inertia inversion ($36>30$ at $n=4$) with universal BN blindness; (b) exact $M_k$ curve $\lambda_{{\min}}=-\frac{{k-2}}{{k+2}}$; (c) sharp separation of $|\Psi_{{A_7}}\rangle$ from $\mathrm{{Stab}}_{{\mathrm{{pure}},5}}$ and $\mathrm{{STAB}}_5$ vs.\ $\rho_{{1234}}\in\mathrm{{STAB}}_4$.}}
+  \caption{{Stage III: (a) $\mathcal{{L}}(\mathbb{{F}}_2^n)$ period-4 Sylvester inertia inversion ($36>30$ at $n=4$) with universal BN blindness; (b) exact $M_k$ curve $\lambda_{{\min}}=-\frac{{k-2}}{{k+2}}$; (c) sharp separation of $|\Psi_{{A_7}}\rangle$ from $\mathrm{{Stab}}_{{\mathrm{{pure}},5}}$ and $\mathrm{{STAB}}_5$ vs.\ $\rho_{{1234}}\in\mathrm{{STAB}}_4$.}}
 \end{{figure}}
 
 \section{{Stage IV: Spherical Tits Buildings, Bruhat--Tits Trees, and Brown--Quillen Homology (Module 9)}}
@@ -238,7 +242,7 @@ Module 9 (\texttt{{lean/TitsBuildingAndBrownQuillen.lean}}) formalizes three fou
 \begin{{enumerate}}
   \item \textbf{{Heawood Spherical Tits Building $\Delta(\mathrm{{SL}}(3,2))$ (\texttt{{heawood\_tits\_building\_regular\_and\_euler}}, \texttt{{heawood\_tits\_building\_exact\_girth\_six}}):}} Proves in the Lean kernel that the 14-vertex Fano point-line incidence graph is 3-regular, bipartite, has $V=14, E=21, \chi=-7$, contains no 3-, 4-, or 5-cycles, and exhibits an explicit duplicate-free 6-cycle, achieving the exact $\mathrm{{CAT}}(1)$ critical girth threshold $6\cdot(\pi/3)=2\pi$ (so its Euclidean cone $C_0(\Delta)$ is $\mathrm{{CAT}}(0)$ by Berestovskii's theorem). Its non-trivial adjacency eigenvalues $\pm\sqrt{{2}}$ strictly satisfy the Ramanujan bound $2\sqrt{{2}}\approx 2.8284$.
   \item \textbf{{Affine Bruhat--Tits Trees (\texttt{{tree\_h\_config\_obeys\_berg\_nikolaev\_cat0}}):}} Proves the exact un-snowflaked squared Berg--Nikolaev $\mathrm{{CAT}}(0)$ inequality across all three H-tree pairings of any tree metric (covering every affine Bruhat--Tits tree $T_{{p+1}}$ via Buneman's 4-point characterization), cross-checked exhaustively on all ${t3['quads_exhaustively_verified']:,}$ quads of $T_3$ and ${t4['quads_exhaustively_verified']:,}$ quads of $T_4$ (0 violations).
-  \item \textbf{{100\% End-to-End Literal-Permutation Brown--Quillen $S_2(A_5)$ and Exact $\mathbb{{F}}_p$ Homology of $S_2(\mathrm{{PSL}}(2,7))$ (\texttt{{s2\_a5\_brown\_quillen\_congruence}}):}} Encodes all 20 actual 2-subgroups of $A_5$ ($5\times V_4 + 15\times C_2$) as literal \texttt{{List Nat}} permutations of $\{{0,\dots,4\}}$ inside Lean 4 (using only \texttt{{[propext]}}), proving bijectivity, even parity, closure, pairwise distinctness, literal subset inclusion $f=(20,15,0)$, and Brown's congruence $\chi=5\equiv 1\pmod 4$. In Python, constructing the literal 168-element matrix group $\mathrm{{SL}}(3,2)=\mathrm{{PSL}}(2,7)$ yields $S_2(\mathrm{{PSL}}(2,7))$ with $f={tuple(psl27['f_vector'])}$, exact boundary nilpotency $\partial_1\partial_2=0$, and exact $\mathbb{{F}}_p$ Gaussian-elimination boundary ranks $[76,147]$ invariant across ALL five primes $p\in\{{2,3,5,7,1000003\}}$, certifying torsion-free Betti numbers $[1,8,0]$ and $\chi=-7\equiv 1\pmod 8$ matching $\Delta(\mathrm{{SL}}(3,2))$ identically (Quillen 1978 homotopy equivalence $S_2(\mathrm{{SL}}(3,2))\simeq \Delta(\mathrm{{SL}}(3,2))$).
+  \item \textbf{{100\% End-to-End Literal-Permutation Brown Poset $\mathcal{{S}}_2(A_5)$ and Simplicial Collapse of $\Delta(\mathcal{{S}}_2(\mathrm{{PSL}}(2,7)))$ (\texttt{{s2\_a5\_brown\_quillen\_congruence}}, \texttt{{s2\_189\_step\_whitehead\_collapse\_to\_subdiv\_heawood}}):}} Encodes all 20 actual 2-subgroups of $A_5$ ($5\times V_4 + 15\times C_2$) as literal \texttt{{List Nat}} permutations of $\{{0,\dots,4\}}$ inside Lean 4 (at literal zero axioms \texttt{{[]}}), proving bijectivity, even parity, closure, pairwise distinctness, literal subset inclusion $f=(20,15,0)$, and Brown's congruence $\chi=5\equiv 1\pmod 4$. Constructing the literal 168-element matrix group $\mathrm{{SL}}(3,2)=\mathrm{{PSL}}(2,7)$ yields Brown's 2-subgroup complex $\Delta(\mathcal{{S}}_2(\mathrm{{PSL}}(2,7)))$ with $f={tuple(psl27['f_vector'])}$, exact boundary nilpotency $\partial_1\partial_2=0$, pure-$\mathbb{{Z}}$ Smith Normal Form invariant factors $[1^{{76}}]$ and $[1^{{147}}]$ (and $\mathbb{{F}}_p$ ranks $[76,147]$ across $p\in\{{2,3,5,7,1000003\}}$), and a constructive 189-step Whitehead collapse $\Delta(\mathcal{{S}}_2)\searrow \Delta(\mathcal{{B}}_2)\cong \Delta(\mathcal{{A}}_2)\cong \mathrm{{Subdiv}}(\Delta(\mathrm{{SL}}(3,2)))$, certifying torsion-free integer homology $H_*(\mathcal{{S}}_2;\mathbb{{Z}})\cong(\mathbb{{Z}},\mathbb{{Z}}^8,0)$ and $\chi=-7\equiv 1\pmod 8$ (strictly distinguishing Brown $\mathcal{{S}}_2$, Quillen $\mathcal{{A}}_2$, and Bouc $\mathcal{{B}}_2$).
 \end{{enumerate}}
 
 \begin{{figure}}[htbp]
@@ -247,24 +251,58 @@ Module 9 (\texttt{{lean/TitsBuildingAndBrownQuillen.lean}}) formalizes three fou
   \caption{{Stage IV: (a) Heawood Tits building $\Delta(\mathrm{{SL}}(3,2))$ with girth-6 $\mathrm{{CAT}}(1)$ cycle; (b) Ramanujan spectrum and torsion-free Quillen homotopy match $S_2(\mathrm{{PSL}}(2,7))\simeq \Delta(\mathrm{{SL}}(3,2))$; (c) Brown congruences on $S_p(A_5)$ and exhaustive $\mathrm{{CAT}}(0)$ verification on affine Bruhat--Tits trees $T_3, T_4$.}}
 \end{{figure}}
 
-\section{{Red--Blue Adversarial Evolution and Audit Certification}}
-COTG v3.0 underwent three independent subagent audits (Mathematical Referee, Lean 4 Semantic Auditor, Code \& Numerical Reproducibility Auditor) across multiple adversarial rounds:
-\begin{{itemize}}
-  \item \textbf{{Mathematical Referee:}} Caught the $\mathrm{{Stab}}_{{\mathrm{{pure}}}}$ vs.\ convex $\mathrm{{STAB}}$ boundary (triggering the purity-lift proof $T(|\Psi_{{A_7}}\rangle,\mathrm{{STAB}}_5)\ge 2.12821\times 10^{{-7}}$), the composite/heterogeneous multiplicative stabilizer Ingleton gap (remediated by exact \texttt{{Nat}} theorem \texttt{{stabilizer\_composite\_multiplicative\_ingleton}}), and $\mathrm{{PSL}}(3,4)$'s exceptional order-48 Schur multiplier vs.\ classical $d_{{\mathrm{{LSZ}}}}$; signed off \textbf{{Round 2 PASS}} (0 Critical, 0 Moderate).
-  \item \textbf{{Lean 4 Semantic Auditor:}} Caught the abstract $S_2(A_5)$ encoding (upgraded to literal 20-subgroup even permutations of \texttt{{Fin 5}} in Lean kernel) and verified byte-for-byte \textbf{{115/115}} declarations via \texttt{{lake env leanchecker --fresh AuditAll}} (exit 0); signed off \textbf{{Round 2 PASS}} (0 Critical, 0 Moderate).
-  \item \textbf{{Code \& Numerical Reproducibility Auditor:}} Drove live v3.0 unit tests with BLAS-invariant \texttt{{receipt\_sha256}}, independent complement-kernel stabilizer cross-checks, exact $\mathbb{{F}}_p$ homology ranks, exhaustive multiplication/generator closure on $2.A_5$/$3.A_6$, downward-floored lower bounds, and machine-agnostic path hygiene across all 27 tracked text files; signed off \textbf{{Round 3 PASS}} (0 Critical, 0 Moderate, 0 Minor blockers).
-\end{{itemize}}
+\section{{Post-Audit Extensions (Module 10), Scope Boundaries, and Bibliography}}
+Module 10 (\texttt{{lean/SpectralSieveAndSingleCrossing.lean}}) and \texttt{{python/verify\_cotg\_v4\_extensions.py}} establish four post-audit extensions at literal zero axioms:
+(1) the non-stem central extension counterexample $1\to C_4\to C_4\circ D_8\to V_4\to 1$ (\texttt{{cert\_non\_stem\_c4\_d8\_counterexample}}, $|Z|=4, |[H,H]|=2$, $\mathrm{{ord}}(\chi)=4\nmid d=2$ while $m=2\mid d=2$), justifying the stem hypothesis $Z\le[H,H]$;
+(2) the discrete divisibility spectral sieve $(m\mid d_i\mid|G|, d_i\ge d_0, \sum d_i^2=|G|)$ (\texttt{{cert\_discrete\_spectral\_sieve\_uniqueness\_and\_honest\_limits}}), which uniquely pins $2.A_5, 2.\mathrm{{PSL}}(2,7), 6.A_6(m=6), 2.\mathrm{{PSL}}(2,11)$ ($6\to 1$), and $2.\mathrm{{PSL}}(2,13)$ ($21\to 1$), while honestly recording ambiguity on $2.A_6$ ($3\to 2$), $3.A_6$ ($3\to 3$), $3.\mathrm{{PSL}}(3,4)$ ($285$), and $2.\mathrm{{PSL}}(2,q)$ for $q\ge 17$;
+(3) cyclic-center Euler--M\"obius divisor inversion on $6.A_6$ (\texttt{{cert\_6A6\_cyclic\_center\_mobius\_inversion}}, $S_4(6)=44064$); and
+(4) the pure-\texttt{{Int}} discrete Abel summation identity and universal single-crossing moment dichotomy for \emph{{all}} integer orders $k\ge 3$ (\texttt{{single\_crossing\_moment\_pos\_all\_k\_ge\_3}}, \texttt{{cert\_infinite\_order\_moment\_dichotomy\_witnesses}}).
+
+\paragraph{{Honest Scope Boundaries and Acknowledgments.}}
+(i) Plancherel $\sum d_i^2=|G|$ and $d_i\mid|G|$ require splitting fields with $\mathrm{{char}}(F)\nmid|G|$ (failing in modular characteristic $p\mid|G|$, e.g.\ $2.\mathrm{{PSL}}(2,11)$ over $\overline{{\mathbb{{F}}_{{11}}}}$ has $d=8\nmid 660$);
+(ii) the strong algebraic bounds $\chi(|\Psi_{{A_7}}\rangle)\ge 8$, $F_{{\mathrm{{stab}}}}\le 1/8$, and canonical CRT $\lambda_{{\max}}(\rho_E)=73/2520$ hold for the fixed heterogeneous CRT Weyl--Pauli model $(420,126,315,315,2520)$ (whereas homogeneous $(\mathbb{{C}}^{{2520}})^{{\otimes 5}}$ is a subgroup stabilizer state and computational-basis 46-qubit zero-padding has stabilizer fidelity cap $F_{{\mathrm{{comp,46q}}}}\le 2048/2520=256/315$, minimum gap $1-F\ge 59/315$); and
+(iii) in Stage IV we strictly distinguish Brown's $p$-subgroup poset $\mathcal{{S}}_p(G)$, Quillen's elementary-abelian poset $\mathcal{{A}}_p(G)$, and Bouc's $p$-radical poset $\mathcal{{B}}_p(G)$ (formalizing the 189-step Whitehead collapse $\Delta(\mathcal{{S}}_2(\mathrm{{GL}}(3,\mathbb{{F}}_2)))\searrow\Delta(\mathcal{{B}}_2)\cong\Delta(\mathcal{{A}}_2)\cong\mathrm{{Subdiv}}(\mathrm{{Heawood}})$ and pure-$\mathbb{{Z}}$ SNF invariant factors $[1^{{76}}]$ and $[1^{{147}}]$).
+We gratefully acknowledge the external GPT-6.3 mathematical audit report for identifying the manuscript degree-10 Ennola typo, the $B_2$ vs.\ $\mathrm{{Norm}}(C_2\times C_2)\cong M_3$ distinction, the stem-extension hypothesis, and the integer class-algebra, number-field $t$-design, CRT stabilizer, and Whitehead collapse upgrade paths, together with our 10-agent adversarial verification tree.
+
+\begin{{thebibliography}}{{99}}\small
+\bibitem{{Schur1904}} I. Schur, \emph{{\"Uber die Darstellung der endlichen Gruppen durch gebrochene lineare Substitutionen}}, J. Reine Angew. Math. \textbf{{127}} (1904), 20--50; \textbf{{132}} (1907), 85--137.
+\bibitem{{Schoenberg1938}} I. J. Schoenberg, \emph{{Metric spaces and positive definite functions}}, Trans. Amer. Math. Soc. \textbf{{44}} (1938), 522--536.
+\bibitem{{Birkhoff1940}} G. Birkhoff, \emph{{Lattice Theory}}, Amer. Math. Soc. Colloq. Publ., Vol. 25, 1940.
+\bibitem{{Ennola1963}} V. Ennola, \emph{{On the characters of the finite unitary groups}}, Ann. Acad. Sci. Fenn. Ser. A I \textbf{{323}} (1963), 1--35.
+\bibitem{{Rota1964}} G.-C. Rota, \emph{{On the foundations of combinatorial theory I. Theory of M\"obius functions}}, Z. Wahrscheinlichkeitstheorie \textbf{{2}} (1964), 340--368.
+\bibitem{{Ingleton1971}} A. W. Ingleton, \emph{{Representation of matroids}}, in \emph{{Combinatorial Mathematics and its Applications}}, Academic Press, 1971, 149--167.
+\bibitem{{SimpsonFrame1973}} W. A. Simpson and J. S. Frame, \emph{{The character tables for $\mathrm{{SL}}(3,q), \mathrm{{SU}}(3,q^2), \mathrm{{PSL}}(3,q), \mathrm{{PSU}}(3,q^2)$}}, Canad. J. Math. \textbf{{25}} (1973), 486--494.
+\bibitem{{Welch1974}} L. R. Welch, \emph{{Lower bounds on the maximum cross correlation of signals}}, IEEE Trans. Inform. Theory \textbf{{20}} (1974), 397--399.
+\bibitem{{LandazuriSeitz1974}} V. Landazuri and G. M. Seitz, \emph{{On the minimal degrees of projective representations of the finite Chevalley groups}}, J. Algebra \textbf{{32}} (1974), 418--443.
+\bibitem{{Brown1975}} K. S. Brown, \emph{{Euler characteristics of groups: The $p$-fractional part}}, Invent. Math. \textbf{{29}} (1975), 1--5.
+\bibitem{{Quillen1978}} D. Quillen, \emph{{Homotopy properties of the poset of nontrivial $p$-subgroups of a group}}, Adv. Math. \textbf{{28}} (1978), 101--128.
+\bibitem{{HowlettIsaacs1982}} R. B. Howlett and I. M. Isaacs, \emph{{On groups of central type}}, Math. Z. \textbf{{179}} (1982), 555--569.
+\bibitem{{Bouc1984}} S. Bouc, \emph{{Homologie de certains ensembles ordonn\'es}}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{{299}} (1984), 49--52.
+\bibitem{{DijkgraafWitten1990}} R. Dijkgraaf and E. Witten, \emph{{Topological gauge theories and group cohomology}}, Comm. Math. Phys. \textbf{{129}} (1990), 393--429.
+\bibitem{{deWildPropitius1995}} M. de Wild Propitius, \emph{{Topological interactions in broken gauge theories}}, Ph.D. Thesis, Univ. Amsterdam (1995), \texttt{{arXiv:hep-th/9511195}}.
+\bibitem{{BridsonHaefliger1999}} M. R. Bridson and A. Haefliger, \emph{{Metric Spaces of Non-Positive Curvature}}, Springer, 1999.
+\bibitem{{Audenaert2007}} K. M. R. Audenaert, \emph{{A sharp continuity estimate for the von Neumann entropy}}, J. Phys. A \textbf{{40}} (2007), 8127--8136.
+\bibitem{{BergNikolaev2008}} I. D. Berg and I. G. Nikolaev, \emph{{Quasilinearization and curvature of Aleksandrov spaces}}, Geom. Dedicata \textbf{{133}} (2008), 195--218.
+\bibitem{{MaoHassibi2009}} W. Mao and B. Hassibi, \emph{{Violating the Ingleton inequality with finite groups}}, Proc. 47th Allerton Conf., 2009, 1358--1365.
+\bibitem{{Kunyavskii2010}} B. Kunyavskii, \emph{{The Bogomolov multiplier of finite simple groups}}, Progr. Math. \textbf{{282}} (2010), 209--217.
+\bibitem{{LooiGriffiths2011}} S. Y. Looi and R. B. Griffiths, \emph{{Tripartite entanglement in qudit stabilizer states and application in quantum error correction}}, Phys. Rev. A \textbf{{84}} (2011), 052306.
+\bibitem{{BryantTupper2012}} D. Bryant and P. F. Tupper, \emph{{Hyperconvexity and tight-span theory for diversities}}, Adv. Math. \textbf{{231}} (2012), 3172--3198.
+\bibitem{{LMRW2013}} N. Linden, F. Mat\'u\v{{s}}, M. B. Ruskai, and A. Winter, \emph{{The quantum entropy cone of stabiliser states}}, LIPIcs TQC \textbf{{22}} (2013), 270--284.
+\bibitem{{Winter2016}} A. Winter, \emph{{Tight uniform continuity bounds for quantum entropies}}, Comm. Math. Phys. \textbf{{347}} (2016), 291--313.
+\bibitem{{MattilaHaukkanen2018}} M. Mattila and P. Haukkanen, \emph{{Studying the various properties of MIN and MAX matrices}}, Special Matrices \textbf{{6}} (2018), 101--112 (\texttt{{arXiv:1804.03047}}).
+\end{{thebibliography}}
 
 \end{{document}}
 """
 
 
-def build_pdf(v2: dict, v3: dict) -> None:
+def build_pdf(v2: dict, v3: dict, v4: dict) -> None:
     s1 = v3["stage1_higher_rank_and_designs"]
     s2 = v3["stage2_dijkgraaf_witten_and_fusion"]
     s3 = v3["stage3_highdim_cat0_and_magic"]
     s4 = v3["stage4_tits_buildings_and_brown_quillen"]
     sha = v3["receipt_sha256"]
+    sha_v4 = v4["receipt_sha256"]
     sm = s3["stabilizer_vs_a7_magic"]
     psl27 = s4["S2_PSL2_7_first_principles"]
     hw = s4["heawood_tits_building_Delta_SL3_2"]
@@ -483,43 +521,43 @@ def build_pdf(v2: dict, v3: dict) -> None:
 <body>
 
 <table class="banner-tbl"><tr><td class="banner-td">
-  <h1>Cohomological Obstruction Tensor Geometry (COTG v3.0)</h1>
-  <div class="sub">Higher-Rank Ennola Sign Dichotomy, Dijkgraaf–Witten Slant Anomalies, Universal Snowflake CAT(0) Blindness, Lorentz Inertia Inversion, Stabilizer Magic Separation &amp; Tits–Brown–Quillen Geometry</div>
-  <div class="meta">Zero-Import Lean 4.36.0 (<b>10 Modules · 115 Kernel-Audited Declarations</b>) &nbsp;|&nbsp; First-Principles Python Suite (<b>12/12 Live Tests</b>) &nbsp;|&nbsp; <b>3/3 Red–Blue Adversarial Audit PASS</b> &nbsp;|&nbsp; Open-Source Monograph</div>
+  <h1>Cohomological Obstruction Tensor Geometry (COTG)</h1>
+  <div class="sub">Higher-Rank Ennola Sign Dichotomy, Dijkgraaf–Witten Slant Anomalies, Universal Snowflake CAT(0) Blindness, Period-4 Sylvester Inertia, Stabilizer Magic Boundaries &amp; Tits–Brown–Quillen Geometry</div>
+  <div class="meta">Literal Zero-Axiom Lean 4.36.0 (<b>12 Modules · 161 Audited Decls: 142 theorem + 19 def · 100% []</b>) &nbsp;|&nbsp; First-Principles Python Suite (<b>15/15 Live Tests</b>) &nbsp;|&nbsp; Honest Scope Boundaries</div>
 </td></tr></table>
 
 <table class="kpi-table">
   <tr>
-    <td class="kpi-cell"><div class="kpi-val">115 / 115</div><div class="kpi-lbl">Lean 4.36.0 Zero-Import Decls<br/>(leanchecker --fresh exit 0)</div></td>
-    <td class="kpi-cell"><div class="kpi-val">4 / 4 Stages</div><div class="kpi-lbl">Roadmap Stages I–IV Completed<br/>(A₂/²A₂, H³, M_k/Magic, Tits/S_p)</div></td>
-    <td class="kpi-cell"><div class="kpi-val">12 / 12 OK</div><div class="kpi-lbl">Live + Static Unit Tests<br/>(BLAS-Invariant SHA-256)</div></td>
-    <td class="kpi-cell"><div class="kpi-val">3 / 3 PASS</div><div class="kpi-lbl">Unanimous Multi-Agent Audit<br/>(0 Critical · 0 Moderate)</div></td>
+    <td class="kpi-cell"><div class="kpi-val">161 / 161 []</div><div class="kpi-lbl">Literal Zero-Axiom Decls<br/>(142 theorem + 19 def; 688/688 pub)</div></td>
+    <td class="kpi-cell"><div class="kpi-val">Stages I–IV</div><div class="kpi-lbl">Core Theorems + Module 10<br/>(Sieve, Möbius, All-k Abel)</div></td>
+    <td class="kpi-cell"><div class="kpi-val">15 / 15 OK</div><div class="kpi-lbl">Live + Static Unit Tests<br/>(Zero-Float Algebra &amp; Z-SNF)</div></td>
+    <td class="kpi-cell"><div class="kpi-val">Honest Scope</div><div class="kpi-lbl">Stem, Char-p, Sieve &amp; Encoding<br/>Boundaries Disclosed</div></td>
   </tr>
 </table>
 
 <h2>1. Executive Summary &amp; Four-Tier Epistemic Architecture</h2>
-<p>This monograph records the complete Red–Blue adversarial evolution of the <b>Finite Simple Group Obstruction Forcing (COTG)</b> open-source program from its v2.0 baseline (6 Lean modules, 70 declarations) to <b>COTG v3.0</b>, resolving all four open stages of the Section 5 research roadmap with zero-import Lean 4.36.0 kernel verification, first-principles finite-group computations, and multi-agent adversarial review. Strict epistemic discipline (Andrew Sutherland's semantic-fidelity criterion) separates every result across four transparent tiers:</p>
+<p>This monograph presents the formal proofs, first-principles algorithms, and exact scope boundaries of the <b>Finite Simple Group Obstruction Forcing (COTG)</b> open-source program across Stages I–IV and post-audit extensions (acknowledging the external GPT-6.3 mathematical audit report and our 10-agent adversarial verification tree). Strict epistemic discipline separates every result across four transparent tiers:</p>
 
 <table class="data">
-  <tr><td class="hdr" style="width:16%">Tier</td><td class="hdr" style="width:48%">Verified Content in COTG v3.0</td><td class="hdr" style="width:36%">Artifact &amp; Boundary</td></tr>
+  <tr><td class="hdr" style="width:16%">Tier</td><td class="hdr" style="width:48%">Verified Content in COTG</td><td class="hdr" style="width:36%">Artifact &amp; Boundary</td></tr>
   <tr>
-      <td><b>Tier A</b><br/>(Lean 4 Kernel)</td>
-      <td>All <b>115 audited declarations</b> across 10 zero-import modules (<span class="code">packages: []</span>, no Mathlib): H²/H³ cocycles &amp; slant product, Type-III anomaly, Rank-2 Ennola sign flip, LSZ monotone pinch, Welch bound, universal snowflake BN blindness, infinite M_k non-embeddability, unbounded multiplicative Join-Ingleton &amp; stabilizer theorem, A₇ 42-perm violation, Heawood girth-6 CAT(1), Bruhat–Tits tree BN, and literal 20-subgroup S₂(A₅).</td>
-      <td><span class="code">lean/*.lean</span>, <span class="code">results/lean4_build_and_axioms.txt</span>; 0 sorry, 0 native_decide, axioms ⊆ {{propext, Quot.sound, Classical.choice}}.</td>
+      <td><b>Tier A</b><br/>(Literal Zero-Axiom Lean 4)</td>
+      <td>All <b>161 audited declarations</b> (<b>142 <span class="code">theorem</span> + 19 <span class="code">def</span></b>) across 12 zero-import modules (<span class="code">packages: []</span>): reflective <span class="code">MPolyZ/PolyZ</span> micro-kernel, H²/H³ cocycles &amp; slant product, <span class="code">[ω_det]=6[ω_cup]</span>, Mat2Z Pauli rep, degree-11 Rank-2 Ennola sign flip, Z[√5] Welch moments &amp; Galois C₁₀ obstruction, snowflake BN blindness, M_k obstruction, mod-4 subspace inertia, composite stabilizer Ingleton, CRT |Ψ<sub>A₇</sub>⟩ rank ≥ 8 &amp; F ≤ 1/8, 168-elt GL(3,2) &amp; 189-step Whitehead collapse, non-stem C₄∘D₈ trap, discrete sieve, and all-order k ≥ 3 single-crossing dichotomy.</td>
+      <td><span class="code">lean/*.lean</span>, <span class="code">results/lean4_build_and_axioms.txt</span>; <b>100% print "does not depend on any axioms"</b> (0 propext, 0 Quot.sound, 0 Classical.choice, 0 sorry, 0 native_decide).</td>
     </tr>
     <tr>
       <td><b>Tier A–C</b><br/>(Bridge)</td>
-      <td>Lean exact integer/combinatorial cores joined with published theorems: Maschke–Wedderburn, Frobenius–Schur, real Schoenberg (1938), Reshetnyak gluing (Bridson–Haefliger II.11.1), Winter (2016) AFW continuity + Audenaert (2007), Buneman 4-point tree characterization, Berestovskii CAT(0) cone.</td>
+      <td>Lean exact integer/combinatorial cores joined with published theorems: Maschke–Wedderburn (char(F) ∤ |G| splitting fields), Frobenius–Schur, real Schoenberg (1938), Reshetnyak gluing (Bridson–Haefliger II.11.1), Winter (2016) AFW continuity + Audenaert (2007), Buneman 4-point tree characterization.</td>
       <td>Explicitly documented theorem-by-theorem; zero unrefereed preprints used as premises.</td>
     </tr>
     <tr>
       <td><b>Tier B</b><br/>(First-Principles)</td>
-      <td>Explicit group tables &amp; exact F_p linear algebra: SU(3,2) (216), 2.A₅ (120), Valentiner 3.A₆ (1080), Type-III Z₂³ (4096 pentagon quads), L(F₂⁴) (20,151,121 BN quads), 100 random 5-qubit stabilizer states + complement-kernel check, SL(3,2) (168) S₂ complex across 5 primes, T₃/T₄ trees.</td>
-      <td><span class="code">python/verify_cotg_v3_stages.py</span>, <span class="code">receipt_sha256: {esc(sha[:20])}…</span> (verified deterministic across hash seeds).</td>
+      <td>Zero-float integer Faddeev–LeVerrier handle operators on SU(3,2) (216), 6.A₆ (2,160, Möbius inversion) &amp; SL(3,4) (60,480); exact Q(√5, ζ₃) Welch designs; 10-elt Norm(SL(2,5)²) ↪ R²×(R×T₃); exact 64×64 rational ρ_E (λ_max = 73/2520); pure-Z Smith Normal Form of ∂₁ (76×1) &amp; ∂₂ (147×1) on S₂(SL(3,2)).</td>
+      <td><span class="code">verify_cotg_v3_stages.py</span> (<span class="code">{esc(sha[:14])}…</span>), <span class="code">verify_cotg_v4_extensions.py</span> (<span class="code">{esc(sha_v4[:14])}…</span>).</td>
     </tr>
     <tr>
       <td><b>Tier C</b><br/>(Literature)</td>
-      <td>Kunyavskii (2010, B₀(G)=0), Howlett–Isaacs (1982), Simpson–Frame (1973), Landazuri–Seitz–Zalesskii (1974), Brown (1975), Quillen (1978). Late-2026 AI math preprints treated strictly as external research objects.</td>
+      <td>Schur (1904), Schoenberg (1938), Birkhoff (1940), Ennola (1963), Simpson–Frame (1973), Landazuri–Seitz (1974), Brown (1975), Quillen (1978), Howlett–Isaacs (1982), Bouc (1984), Kunyavskii (2010). Late-2026 AI math preprints treated strictly as external background.</td>
       <td>Never imported as Lean axioms; γ=9/4 spectral interpretation explicitly conditional.</td>
     </tr>
 </table>
@@ -527,7 +565,7 @@ def build_pdf(v2: dict, v3: dict) -> None:
 <table class="keep"><tr><td>
 <div class="fig-box">
   <img src="fig4_cat0_b2_to_m3_obstruction.png" width="490"/>
-  <div class="fig-cap"><b>Figure 1 (v2.0 Foundation — Module 4):</b> Schur-cover geometric phase transition from the Euclidean-flat distributive normal-subgroup lattice B₂ = Norm(A₅²) (Gram eigenvalues ≥ 0, embedding into R²) to the branched non-Euclidean CAT(0) diamond sublattice M₃ ⊂ Norm(SL(2,5)²) (Schoenberg +12 &gt; 0, λ_min = −1/5, embedding isometrically into the 3-page open book R × T₃).</div>
+  <div class="fig-cap"><b>Figure 1 (Foundation — Module 4):</b> Schur-cover geometric phase transition from the 4-element Euclidean-flat distributive lattice B₂ ≅ Norm(A₅²) ≅ Norm(C₂×C₃) (embedding into R²; note Norm(C₂×C₂) ≅ M₃ has 5 elements) to the 10-element normal lattice Norm(SL(2,5)²) (Sylvester inertia (5,1,4), embedding into R² × (R × T₃)) and its 5-element central sublattice M₃ (Schoenberg +12 &gt; 0, inertia (3,1,1), λ_min = −1/5, embedding into R × T₃).</div>
 </div>
 </td></tr></table>
 
@@ -536,10 +574,10 @@ def build_pdf(v2: dict, v3: dict) -> None:
 
 <div class="card">
 <div class="thm-box">
-  <div class="thm-title">Theorem 2.1 (Rank-2 Ennola Quartic Sign Dichotomy — Lean: <span class="code">rank2_ennola_quartic_sign_flip</span>)</div>
-  For the Simpson–Frame degree polynomials of generic order-3 covers, Plancherel sums are exactly conserved (ΔS₂ = 0), and the scaled quartic shift P<sub>A₂</sub>(q) := 9 ΔS₄(PSL(3,q)) satisfies exact Ennola duality:
-  <div class="eq">P<sub>A₂</sub>(q) = 4q¹⁰ + 10q⁹ + 15q⁸ + 4q⁷ − 16q⁶ − 12q⁵ + 31q⁴ + 28q³ − 33q² − 18q − 13,<br/>9 ΔS₄(PSU(3,q)) = P<sub>A₂</sub>(−q),</div>
-  with P<sub>A₂</sub>(q₁) &gt; 0 for every integer q₁ ≥ 1 and P<sub>A₂</sub>(−q₂) &lt; 0 for every integer q₂ ≥ 2 (proved in Lean via exact positive Taylor expansions at q = u + 1 and q = u + 2). Independent Burnside–Dixon decomposition of the literal 216-element matrix group SU(3,2) over F₄ yields untwisted PSU(3,2) degrees [1,1,1,1,2,8] vs. twisted [3,3,3,3,6], matching ΔS₃ = −200 and ΔS₄ = −2496 exactly (residual 5.45×10⁻¹³).
+  <div class="thm-title">Theorem 2.1 (Rank-2 Ennola Quartic Sign Dichotomy — Lean: <span class="code">ennolaRank2Poly_factored_eq_expanded_and_scaled</span>, <span class="code">rank2_ennola_quartic_sign_flip</span>)</div>
+  For the Simpson–Frame degree polynomials of generic order-3 covers, Plancherel sums are conserved (ΔS₂ = 0), and the degree-11 scaled quartic shift P<sub>A₂</sub>(q) := 9 ΔS₄(PSL(3,q)) satisfies exact Ennola duality:
+  <div class="eq">P<sub>A₂</sub>(q) = 8q(q + 1)²(q² + q + 1)²(4q⁴ − 6q³ + 7q² − 6q + 4)<br/>= 8q(4q¹⁰ + 10q⁹ + 15q⁸ + 14q⁷ + 8q⁶ + 6q⁵ + 8q⁴ + 14q³ + 15q² + 10q + 4), &nbsp;&nbsp; 9 ΔS₄(PSU(3,q)) = P<sub>A₂</sub>(−q),</div>
+  with P<sub>A₂</sub>(q₁) &gt; 0 for every integer q₁ ≥ 1 and P<sub>A₂</sub>(−q₂) &lt; 0 for every integer q₂ ≥ 2 (proved at literal zero axioms in Lean 4). Zero-float integer Faddeev–LeVerrier handle operators K and central operators Z<sub>U</sub> over Z[x] independently recover literal 216-element SU(3,2) (ΔS₃ = −200, ΔS₄ = −2496), 2,160-element 6.A₆ (Euler–Möbius S₄(6) = 44,064), and 60,480-element SL(3,4) (ΔS₄ = +28,694,400).
 </div>
 </div>
 
@@ -590,19 +628,19 @@ def build_pdf(v2: dict, v3: dict) -> None:
 </div>
 </td></tr></table>
 
-<h2>4. Stage III: Universal Snowflake Blindness, Lorentz Inversion &amp; Stabilizer Magic (Module 8)</h2>
-<p>Stage III investigates high-dimensional subspace/normal-subgroup lattices and non-stabilizer quantum magic in Module 8 (<span class="code">lean/HighDimCat0AndMagic.lean</span>). Exhaustive vectorized verification across all 67⁴ = <b>20,151,121 quadruples</b> of L(F₂⁴) revealed zero Berg–Nikolaev violations despite 36 negative Gram eigenvalues—leading directly to a surprising universal Red–Blue discovery:</p>
+<h2>4. Stage III: Universal Snowflake Blindness, Period-4 Sylvester Inertia &amp; Stabilizer Magic (Module 8)</h2>
+<p>Stage III investigates high-dimensional subspace/normal-subgroup lattices and non-stabilizer quantum magic in Module 8 (<span class="code">lean/HighDimCat0AndMagic.lean</span>, 26 zero-axiom declarations). Exhaustive verification across all 67⁴ = <b>20,151,121 quadruples</b> of L(F₂⁴) revealed zero Berg–Nikolaev violations despite 36 negative Gram eigenvalues:</p>
 
 <div class="card">
 <div class="thm-box">
-  <div class="thm-title">Theorem 4.1 (Universal Snowflake CAT(0) Blindness &amp; Infinite M<sub>k</sub> Obstruction — Lean: <span class="code">snowflake_sqrt_always_obeys_berg_nikolaev</span>, <span class="code">mk_diamond_no_euclidean_sqrt_embedding</span>)</div>
-  <b>(1) Universal Blindness:</b> For <i>every</i> symmetric pseudo-metric (X, d), the square-root snowflake (X, √d) unconditionally obeys the 4-point Berg–Nikolaev inequality: d(x,z)+d(y,w)−d(x,w)−d(y,z) ≤ 2 min(d(x,y), d(z,w)) ≤ 2√(d(x,y)d(z,w)).<br/>
-  <b>(2) Infinite M<sub>k</sub> Obstruction:</b> In contrast, 5-point Schoenberg negative type detects non-Euclidean curvature immediately: for every diamond lattice M<sub>k</sub> (k ≥ 3 atoms, realized by L(F<sub>p</sub>²) with k = p+1), weight c = (−k, 2,…, 2, −k) gives exact Q(M<sub>k</sub>) = 4k(k−2) &gt; 0 and λ<sub>min</sub>(M<sub>k</sub>) = −(k−2)/(k+2), unconditionally forbidding isometric embedding into ANY positively-scaled Z<sup>n</sup> (all Q<sup>n</sup>, and via Schoenberg 1938 all H), while embedding isometrically into the k-page CAT(0) open book R × T<sub>k</sub> (max error 0.0).
+  <div class="thm-title">Theorem 4.1 (Universal Snowflake Blindness, Strict Lorentzian M<sub>k</sub> &amp; Period-4 Subspace Inertia — Lean: <span class="code">snowflake_sqrt_always_obeys_berg_nikolaev</span>, <span class="code">subspace_neg_gt_pos_iff_dvd_four</span>)</div>
+  <b>(1) Universal Blindness:</b> For <i>every</i> symmetric pseudo-metric (X, d), (X, √d) unconditionally obeys 4-point Berg–Nikolaev: d(x,z)+d(y,w)−d(x,w)−d(y,z) ≤ 2 min(d(x,y), d(z,w)) ≤ 2√(d(x,y)d(z,w)).<br/>
+  <b>(2) Strict Lorentzian M<sub>k</sub> vs. Indefinite Subspace Inertia:</b> Every diamond lattice M<sub>k</sub> (k ≥ 3, inertia (k−1, 1, 2)) satisfies Q(M<sub>k</sub>) = 4k(k−2) &gt; 0 and λ<sub>min</sub> = −(k−2)/(k+2), forbidding all positively-scaled Z<sup>n</sup>/Q<sup>n</sup> embeddings while embedding into R × T<sub>k</sub>. On L(F<sub>q</sub><sup>n</sup>) (n ≥ 3), multi-negative indefinite Sylvester inertia obeys the period-4 inversion law <b>n<sub>−</sub> &gt; n<sub>+</sub> ⇔ 4 | n</b>.
 </div>
 </div>
 
 <table class="data">
-  <tr><td class="hdr">Subspace Lattice L(F₂<sup>n</sup>)</td><td class="hdr num">|X|</td><td class="hdr cen">Lorentz (n<sub>+</sub>, n<sub>−</sub>, n<sub>0</sub>)</td><td class="hdr num">λ<sub>min</sub>(G)</td><td class="hdr num">Exhaustive BN Quads</td></tr>
+  <tr><td class="hdr">Subspace Lattice L(F₂<sup>n</sup>)</td><td class="hdr num">|X|</td><td class="hdr cen">Sylvester Inertia (n<sub>+</sub>, n<sub>−</sub>, n<sub>0</sub>)</td><td class="hdr num">λ<sub>min</sub>(G)</td><td class="hdr num">Exhaustive BN Quads</td></tr>
   {f2_tr}
 </table>
 
@@ -612,7 +650,7 @@ def build_pdf(v2: dict, v3: dict) -> None:
 </table>
 
 <h3>4.1 Unbounded Multiplicative Stabilizer Ingleton &amp; Pure vs. Convex STAB Separation</h3>
-<p>Module 8 proves <span class="code">dual_multiplicative_normal_join_ingleton</span> and <span class="code">stabilizer_composite_multiplicative_ingleton</span> (in exact unbounded <span class="code">Nat</span> arithmetic, depending ONLY on <span class="code">[propext]</span>!), proving Ing ≥ 0 for all pure stabilizer states Stab<sub>pure</sub> and single-subgroup stabilizer code states ρ<sub>S</sub> across <b>every prime, composite, and heterogeneous local dimension</b>. Simultaneously, Red–Blue audit #1 enforced the critical geometric distinction between Stab<sub>pure</sub> and the convex polytope STAB = conv(Stab<sub>pure</sub>):</p>
+<p>Module 8 proves <span class="code">dual_multiplicative_normal_join_ingleton</span> and <span class="code">stabilizer_composite_multiplicative_ingleton</span> (in exact unbounded <span class="code">Nat</span> arithmetic at literal zero axioms <span class="code">[]</span>!), proving Ing ≥ 0 for all pure stabilizer states Stab<sub>pure</sub> and single-subgroup stabilizer code states ρ<sub>S</sub> across <b>every prime, composite, and heterogeneous local dimension</b>. Simultaneously, Red–Blue audit #1 enforced the critical geometric distinction between Stab<sub>pure</sub> and the convex polytope STAB = conv(Stab<sub>pure</sub>):</p>
 <ul>
   <li><b>100 Random 5-Qubit Stabilizer Trials:</b> Live GF(2) symplectic Lagrangian sampling yields minimum Ingleton = <b>0</b> and max independent complement-projection quotient-identity error = <b>0</b>.</li>
   <li><b>4-Party Marginal ρ₁₂₃₄ ∈ STAB₄ (Exact T = 0.0):</b> Because ρ₁₂₃₄ = Tr₅(|Ψ<sub>A₇</sub>⟩⟨Ψ<sub>A₇</sub>|) is diagonal in the computational basis, it is a convex mixture of product stabilizer states, proving Ing ≥ 0 does <i>not</i> hold on convex mixtures STAB.</li>
@@ -622,23 +660,23 @@ def build_pdf(v2: dict, v3: dict) -> None:
 <table class="keep"><tr><td>
 <div class="fig-box">
   <img src="fig7_stage3_lorentz_inversion_and_magic.png" width="500"/>
-  <div class="fig-cap"><b>Figure 4 (Stage III):</b> (a) Lorentz inertia inversion in L(F₂<sup>n</sup>) crossing n<sub>−</sub> = 36 &gt; n<sub>+</sub> = 30 at n = 4 alongside 20,151,121 zero-violation BN quads; (b) exact M<sub>k</sub> eigenvalue law λ<sub>min</sub> = −(k−2)/(k+2) and Schoenberg witness Q = 4k(k−2); (c) sharp separation of |Ψ<sub>A₇</sub>⟩ from Stab<sub>pure,5</sub> (≥ 4.613×10⁻⁴) and convex STAB₅ (≥ 2.128×10⁻⁷) versus ρ₁₂₃₄ ∈ STAB₄ (T = 0).</div>
+  <div class="fig-cap"><b>Figure 4 (Stage III):</b> (a) Period-4 Sylvester inertia inversion in L(F₂<sup>n</sup>) crossing n<sub>−</sub> = 36 &gt; n<sub>+</sub> = 30 at n = 4 alongside 20,151,121 zero-violation BN quads; (b) exact M<sub>k</sub> eigenvalue law λ<sub>min</sub> = −(k−2)/(k+2) and Schoenberg witness Q = 4k(k−2); (c) sharp separation of |Ψ<sub>A₇</sub>⟩ from Stab<sub>pure,5</sub> (≥ 4.613×10⁻⁴) and convex STAB₅ (≥ 2.128×10⁻⁷) versus ρ₁₂₃₄ ∈ STAB₄ (T = 0).</div>
 </div>
 </td></tr></table>
 
-<h2>5. Stage IV: Spherical Tits Buildings, Bruhat–Tits Trees &amp; Brown–Quillen Homology (Module 9)</h2>
-<p>Module 9 (<span class="code">lean/TitsBuildingAndBrownQuillen.lean</span>) completes the geometric-topological synthesis by formalizing spherical Tits buildings (CAT(1) with CAT(0) Euclidean cones via Berestovskii's theorem), affine Bruhat–Tits trees (un-snowflaked CAT(0)), and literal-permutation Brown–Quillen p-subgroup complexes S<sub>p</sub>(G).</p>
+<h2>5. Stage IV: Spherical Tits Buildings, Bruhat–Tits Trees &amp; Brown–Quillen–Bouc Posets (Module 9)</h2>
+<p>Module 9 (<span class="code">lean/TitsBuildingAndBrownQuillen.lean</span>) completes the geometric-topological synthesis by formalizing spherical Tits buildings (CAT(1) with CAT(0) Euclidean cones via Berestovskii's theorem), affine Bruhat–Tits trees (un-snowflaked CAT(0)), and Brown S<sub>p</sub>(G), Quillen A<sub>p</sub>(G), and Bouc B<sub>p</sub>(G) p-subgroup posets.</p>
 
 <div class="card">
 <div class="thm-box">
   <div class="thm-title">Theorem 5.1 (Heawood CAT(1) Building, Bruhat–Tits CAT(0) Trees &amp; End-to-End Literal S₂(A₅) — Lean: Module 9)</div>
   <b>1. Heawood Spherical Tits Building Δ(SL(3,2)):</b> <span class="code">heawood_tits_building_regular_and_euler</span> &amp; <span class="code">heawood_tits_building_exact_girth_six</span> prove inside Lean that the 14-vertex Fano point-line incidence graph is 3-regular, bipartite, has V = 14, E = 21, χ = −7, zero 3/4/5-cycles, and an explicit duplicate-free 6-cycle, achieving the exact CAT(1) critical circumference 6·(π/3) = 2π (non-trivial adjacency spectrum ±√2 strictly inside Ramanujan bound 2√2 ≈ 2.8284).<br/>
   <b>2. Affine Bruhat–Tits Trees:</b> <span class="code">tree_h_config_obeys_berg_nikolaev_cat0</span> proves exact un-snowflaked squared Berg–Nikolaev CAT(0) across all three H-tree pairings (covering every affine Bruhat–Tits tree T<sub>p+1</sub> via Buneman's 4-point theorem; cross-checked on {t3['quads_exhaustively_verified']:,} quads of T₃ and {t4['quads_exhaustively_verified']:,} quads of T₄ with 0 violations).<br/>
-  <b>3. End-to-End Literal-Permutation S₂(A₅):</b> <span class="code">s2_a5_brown_quillen_congruence</span> (axioms: <span class="code">[propext]</span> only!) encodes all 20 actual 2-subgroups of A₅ (5×V₄ + 15×C₂) as literal <span class="code">List Nat</span> permutations of {{0..4}}, verifying bijectivity, even parity, subgroup closure, pairwise distinctness, literal subset inclusion f = (20, 15, 0), and Brown's congruence χ = 5 ≡ 1 (mod 4).
+  <b>3. End-to-End Literal-Permutation S₂(A₅) &amp; S₂(GL(3,F₂)):</b> <span class="code">s2_a5_brown_quillen_congruence</span> &amp; <span class="code">s2_189_step_whitehead_collapse_to_subdiv_heawood</span> (literal zero axioms <span class="code">[]</span>!) encode all 20 2-subgroups of A₅ (5×V₄ + 15×C₂, f = (20, 15, 0), χ = 5 ≡ 1 mod 4) and exhaustively extract all 77 2-subgroups from the 168-matrix group GL(3,F₂) with a 189-step Whitehead collapse Δ(S₂) ↘ Δ(B₂) ≅ Δ(A₂) ≅ Subdiv(Heawood).
 </div>
 </div>
 
-<p>In Python, constructing the literal 168-element matrix group SL(3,2) = PSL(2,7) over F₂ extracts all 77 non-trivial 2-subgroups (21 of order 2, 35 of order 4, 21 Sylow-2 of order 8), yielding Brown–Quillen chain complex S₂(PSL(2,7)) with f-vector <b>{tuple(psl27['f_vector'])}</b>, exact boundary nilpotency ∂₁∂₂ = 0, and exact modular Gaussian-elimination ranks <b>[76, 147]</b> invariant across ALL five primes p ∈ {{2, 3, 5, 7, 1000003}}. This certifies torsion-free integer homology Betti numbers <b>[1, 8, 0]</b> and χ = −7 ≡ 1 (mod 8), matching the independently BFS-computed homology of the Heawood Tits building Δ(SL(3,2)) identically (Quillen 1978 homotopy equivalence S₂(SL(3,2)) ≃ Δ(SL(3,2))).</p>
+<p>Strictly distinguishing Brown's p-subgroup poset S₂, Quillen's elementary-abelian poset A₂, and Bouc's p-radical poset B₂ on SL(3,2) = PSL(2,7), the order complex Δ(S₂(PSL(2,7))) has f-vector <b>{tuple(psl27['f_vector'])}</b>, exact boundary nilpotency ∂₁∂₂ = 0, pure-Z Smith Normal Form invariant factors <b>[1<sup>76</sup>]</b> and <b>[1<sup>147</sup>]</b> (and modular ranks <b>[76, 147]</b> across p ∈ {{2, 3, 5, 7, 1000003}}), certifying torsion-free integer homology <b>H<sub>*</sub>(S₂; Z) ≅ (Z, Z⁸, 0)</b> and χ = −7 ≡ 1 (mod 8), matching Δ(SL(3,2)) via Quillen (1978) and Bouc (1984) homotopy equivalences Δ(S₂) ≃ Δ(B₂) ≃ Δ(A₂) ≃ Δ(SL(3,2)).</p>
 
 <table class="keep"><tr><td>
 <div class="fig-box">
@@ -648,30 +686,60 @@ def build_pdf(v2: dict, v3: dict) -> None:
 </td></tr></table>
 
 <table class="keep"><tr><td>
-<h2>6. Multi-Agent Red–Blue Adversarial Audit Ledger &amp; Reproducibility</h2>
+<h2>6. Module 10 Extensions, Honest Scope Boundaries &amp; Audit Ledger</h2>
 <div class="thm-box pass">
-  <div class="thm-title">Unanimous 3/3 Adversarial Sign-Off (COTG v3.0 — 0 Critical, 0 Moderate, 0 Minor Blockers)</div>
+  <div class="thm-title">Literal Zero-Axiom Verification, Scope Boundaries &amp; External Audit Credit</div>
   <ul>
-    <li><b>Auditor 1 (Mathematical Referee — R1 FAIL → R2 PASS):</b> Caught Stab<sub>pure</sub> vs. convex STAB polytope boundary (resolved via purity variational lift T(|Ψ<sub>A₇</sub>⟩, STAB₅) ≥ 2.12821×10⁻⁷), composite/heterogeneous stabilizer Ingleton gap (resolved via unbounded <span class="code">Nat</span> theorem <span class="code">stabilizer_composite_multiplicative_ingleton</span>), and PSL(3,4)'s exceptional order-48 Schur multiplier vs. classical d<sub>LSZ</sub>.</li>
-    <li><b>Auditor 2 (Lean 4 Semantic Auditor — R1 FAIL → R2 PASS):</b> Upgraded S₂(A₅) from abstract indices to 20 literal <span class="code">Fin 5</span> even-permutation subgroups inside the Lean kernel; independently confirmed byte-for-byte <b>115/115</b> audited declarations via <span class="code">lake env leanchecker --fresh AuditAll</span> (exit 0, 0 sorry, 0 native_decide, 0 custom axioms).</li>
-    <li><b>Auditor 3 (Code &amp; Numerical Auditor — R1/R2 FAIL → R3 PASS):</b> Enforced live v3.0 recomputation inside <span class="code">unittest</span> (12/12 OK), cross-platform BLAS-invariant <span class="code">receipt_sha256 = {esc(sha[:24])}…</span> (bit-identical across hash seeds), independent complement-kernel stabilizer cross-checks, exact F<sub>p</sub> homology ranks, exhaustive 2.A₅/3.A₆ group closure, downward-floored lower bounds, and zero leaked secrets or local paths across all 27 tracked text files.</li>
+    <li><b>Module 9 &amp; 10 Extensions (Zero Axioms []):</b> Exhaustive 168-element GL(3,F₂) 2-subgroup census + <b>189-step Whitehead simplicial collapse</b> Δ(S₂) ↘ Δ(B₂) ≅ Δ(A₂) ≅ Subdiv(Heawood) + pure-Z Smith Normal Form ([1<sup>76</sup>], [1<sup>147</sup>] → torsion-free H<sub>*</sub>(S₂;Z) ≅ (Z, Z⁸, 0)); non-stem C₄∘D₈ counterexample (<span class="code">cert_non_stem_c4_d8_counterexample</span>); discrete divisibility sieve (uniquely pinning 2.A₅, 2.PSL(2,7), 6.A₆, 2.PSL(2,11/13) while certifying honest 2.A₆ (2), 3.A₆ (3), 3.PSL(3,4) (285), 2.PSL(2,17) (5) ambiguity); and pure-Int discrete Abel single-crossing moment dichotomy for <b>all integer orders k ≥ 3</b> (<span class="code">single_crossing_moment_pos_all_k_ge_3</span>).</li>
+    <li><b>Scope Boundaries:</b> (1) Plancherel ∑ dᵢ² = |G| and dᵢ | |G| require char(F) ∤ |G| splitting fields, and equating ord(χ) = m requires stem extensions Z ≤ [H,H]; (2) fixed heterogeneous CRT Weyl–Pauli bounds on |Ψ<sub>A₇</sub>⟩ (<span class="code">a7_crt_stabilizer_rank_ge_eight</span>, F<sub>stab</sub> ≤ 1/8, canonical CRT λ<sub>max</sub> = 73/2520, min coset-bijection rank = 10) contrast with homogeneous 5-party C<sup>2520</sup>⊗⋯⊗C<sup>2520</sup> subgroup embeddability and computational-basis 46-qubit zero-padding (F<sub>comp,46q</sub> ≤ 256/315, 1 − F ≥ 59/315); (3) Brown S<sub>p</sub>, Quillen A<sub>p</sub>, and Bouc B<sub>p</sub> posets are strictly distinguished. We gratefully acknowledge the external GPT-6.3 mathematical audit report and our multi-agent adversarial tree.</li>
   </ul>
 </div>
 </td></tr></table>
 
 <table class="data">
-  <tr><td class="hdr">Lean 4.36.0 Module (Zero-Import)</td><td class="hdr cen">Stage</td><td class="hdr cen">Decls</td><td class="hdr">Flagship Verified Theorems</td></tr>
-  <tr><td><span class="code">GroupCohomologyObstruction.lean</span></td><td class="cen">Core</td><td class="cen">12</td><td>Normalized H², commuting flux, pushforward μ₂ ↪ B, central extensions, m | d</td></tr>
-    <tr><td><span class="code">ModularLatticeDiversity.lean</span></td><td class="cen">Core</td><td class="cen">12</td><td>Strengthened Birkhoff–BT triangle, additive &amp; multiplicative normal Ingleton</td></tr>
-    <tr><td><span class="code">BidirectionalForcingChisel.lean</span></td><td class="cen">Core</td><td class="cen">12</td><td>L₁ ≤ L₂ ≤ S₄ ≤ U₄ pinch, Hölder G³ ≤ r S₃², rigidity iff, spread dominance</td></tr>
-    <tr><td><span class="code">Cat0NegativeTypeObstruction.lean</span></td><td class="cen">v2.0</td><td class="cen">12</td><td>B₂ raw BN viol., Norm(S₁×S₂) ≅ B₂ rigidity, M₃ +12 &gt; 0 ∀ scale &gt; 0</td></tr>
-    <tr><td><span class="code">FiniteSimpleGroupWitnesses.lean</span></td><td class="cen">v2.0</td><td class="cen">22</td><td>D₈/Q₈ covers, PSL(2,q) QR dichotomy, A₇ 42-perm kernel Ingleton violation</td></tr>
-    <tr><td><span class="code">HigherRankAndDesigns.lean</span></td><td class="cen">I</td><td class="cen">12</td><td>Rank-2 A₂/²A₂ Ennola sign flip, LSZ monotone pinch, Welch bound, t-design certs</td></tr>
-    <tr><td><span class="code">DijkgraafWittenAnomaly.lean</span></td><td class="cen">II</td><td class="cen">15</td><td>3-cocycles, slant product H³ → H², Type-III all 7 sectors, Fibonacci/Ising descent</td></tr>
-    <tr><td><span class="code">HighDimCat0AndMagic.lean</span></td><td class="cen">III</td><td class="cen">13</td><td>Universal snowflake BN blindness, M<sub>k</sub> Q=4k(k−2), composite multiplicative stabilizer Ingleton</td></tr>
-    <tr><td><span class="code">TitsBuildingAndBrownQuillen.lean</span></td><td class="cen">IV</td><td class="cen">5</td><td>Heawood girth-6 CAT(1), Bruhat–Tits tree H-config CAT(0), literal 20-subgroup S₂(A₅)</td></tr>
-    <tr><td><span class="code">AuditAll.lean</span></td><td class="cen">All</td><td class="cen"><b>115</b></td><td>Master <span class="code">#print axioms</span> verification target for <span class="code">leanchecker --fresh AuditAll</span></td></tr>
+  <tr><td class="hdr">Lean 4.36.0 Module (Zero-Import)</td><td class="hdr cen">Stage</td><td class="hdr cen">Thm / Def</td><td class="hdr">Flagship Zero-Axiom Verified Results (100% [])</td></tr>
+  <tr><td><span class="code">ZeroAxiomCore.lean</span></td><td class="cen">0</td><td class="cen">4 / 0</td><td>Martin-Löf Nat/Int micro-kernel, MPolyZ (<span class="code">mpoly_eq</span>) &amp; dense PolyZ (<span class="code">poly1_eq</span>) reflection</td></tr>
+  <tr><td><span class="code">GroupCohomologyObstruction.lean</span></td><td class="cen">1</td><td class="cen">11 / 1</td><td>Normalized H², commuting flux, pushforward μ₂ ↪ B, central extensions, m | d</td></tr>
+  <tr><td><span class="code">ModularLatticeDiversity.lean</span></td><td class="cen">2</td><td class="cen">10 / 2</td><td>Strengthened Birkhoff–BT triangle, additive &amp; multiplicative normal Ingleton</td></tr>
+  <tr><td><span class="code">BidirectionalForcingChisel.lean</span></td><td class="cen">3</td><td class="cen">12 / 0</td><td>L₁ ≤ L₂ ≤ S₄ ≤ U₄ pinch, Hölder G³ ≤ r S₃², rigidity iff, spread dominance</td></tr>
+  <tr><td><span class="code">Cat0NegativeTypeObstruction.lean</span></td><td class="cen">4</td><td class="cen">11 / 1</td><td>B₂ raw BN viol., Norm(S₁×S₂) ≅ B₂ rigidity, M₃ +12 &gt; 0 ∀ scale &gt; 0</td></tr>
+  <tr><td><span class="code">FiniteSimpleGroupWitnesses.lean</span></td><td class="cen">5</td><td class="cen">19 / 6</td><td>D₈/Q₈ covers, Mat2Z Pauli rep, PSL(2,q) QR flip, A₇ 42-perm kernel Ingleton proof</td></tr>
+  <tr><td><span class="code">HigherRankAndDesigns.lean</span></td><td class="cen">6 (I)</td><td class="cen">16 / 0</td><td>Degree-11 A₂/²A₂ Ennola sign flip, LSZ pinch, Z[√5] Welch moments, Galois C₁₀</td></tr>
+  <tr><td><span class="code">DijkgraafWittenAnomaly.lean</span></td><td class="cen">7 (II)</td><td class="cen">13 / 6</td><td>3-cocycles, slant H³ → H², Type-III 7 sectors, Z³ [ω_det]=6[ω_cup], fusion descent</td></tr>
+  <tr><td><span class="code">HighDimCat0AndMagic.lean</span></td><td class="cen">8 (III)</td><td class="cen">23 / 3</td><td>Snowflake BN blindness, M_k Q=4k(k−2), mod-4 inertia, CRT |Ψ<sub>A₇</sub>⟩ rk≥8 &amp; F≤1/8</td></tr>
+  <tr><td><span class="code">TitsBuildingAndBrownQuillen.lean</span></td><td class="cen">9 (IV)</td><td class="cen">13 / 0</td><td>Heawood girth-6, tree CAT(0), exhaustive A₅/GL(3,2), 189-step Whitehead collapse</td></tr>
+  <tr><td><span class="code">SpectralSieveAndSingleCrossing.lean</span></td><td class="cen">10</td><td class="cen">10 / 0</td><td>Non-stem C₄∘D₈ trap, divisibility sieve, 6.A₆ Möbius, all-order k≥3 Abel dichotomy</td></tr>
+  <tr><td><span class="code">AuditAll.lean</span></td><td class="cen">All</td><td class="cen"><b>142 / 19</b></td><td>Master <span class="code">#print axioms</span> target (<b>161/161</b> literal zero axioms [], <span class="code">leanchecker --fresh</span> exit 0)</td></tr>
 </table>
+
+<h2>7. Selected Academic References</h2>
+<div style="font-size:7.7pt; line-height:1.30; color:#2c3e50;">
+[1] I. Schur (1904, 1907), <i>J. Reine Angew. Math.</i> <b>127</b>, 20–50; <b>132</b>, 85–137. &nbsp;
+[2] I. J. Schoenberg (1938), <i>Trans. Amer. Math. Soc.</i> <b>44</b>, 522–536. &nbsp;
+[3] G. Birkhoff (1940), <i>Lattice Theory</i>, AMS Colloq. Publ. 25. &nbsp;
+[4] V. Ennola (1963), <i>Ann. Acad. Sci. Fenn. Ser. A I</i> <b>323</b>, 1–35. &nbsp;
+[5] G.-C. Rota (1964), <i>Z. Wahrscheinlichkeitstheorie</i> <b>2</b>, 340–368. &nbsp;
+[6] A. W. Ingleton (1971), in <i>Combinatorial Mathematics and its Applications</i>, 149–167. &nbsp;
+[7] W. A. Simpson &amp; J. S. Frame (1973), <i>Canad. J. Math.</i> <b>25</b>, 486–494. &nbsp;
+[8] L. R. Welch (1974), <i>IEEE Trans. Inform. Theory</i> <b>20</b>, 397–399. &nbsp;
+[9] V. Landazuri &amp; G. M. Seitz (1974), <i>J. Algebra</i> <b>32</b>, 418–443. &nbsp;
+[10] K. S. Brown (1975), <i>Invent. Math.</i> <b>29</b>, 1–5. &nbsp;
+[11] D. Quillen (1978), <i>Adv. Math.</i> <b>28</b>, 101–128. &nbsp;
+[12] R. B. Howlett &amp; I. M. Isaacs (1982), <i>Math. Z.</i> <b>179</b>, 555–569. &nbsp;
+[13] S. Bouc (1984), <i>C. R. Acad. Sci. Paris Sér. I Math.</i> <b>299</b>, 49–52. &nbsp;
+[14] R. Dijkgraaf &amp; E. Witten (1990), <i>Comm. Math. Phys.</i> <b>129</b>, 393–429. &nbsp;
+[15] M. de Wild Propitius (1995), Ph.D. Thesis, Univ. Amsterdam, <span class="code">hep-th/9511195</span>. &nbsp;
+[16] M. R. Bridson &amp; A. Haefliger (1999), <i>Metric Spaces of Non-Positive Curvature</i>, Springer. &nbsp;
+[17] K. M. R. Audenaert (2007), <i>J. Phys. A</i> <b>40</b>, 8127–8136. &nbsp;
+[18] I. D. Berg &amp; I. G. Nikolaev (2008), <i>Geom. Dedicata</i> <b>133</b>, 195–218. &nbsp;
+[19] W. Mao &amp; B. Hassibi (2009), <i>Proc. 47th Allerton Conf.</i>, 1358–1365. &nbsp;
+[20] B. Kunyavskii (2010), <i>Progr. Math.</i> <b>282</b>, 209–217. &nbsp;
+[21] S. Y. Looi &amp; R. B. Griffiths (2011), <i>Phys. Rev. A</i> <b>84</b>, 052306. &nbsp;
+[22] D. Bryant &amp; P. F. Tupper (2012), <i>Adv. Math.</i> <b>231</b>, 3172–3198. &nbsp;
+[23] N. Linden, F. Matúš, M. B. Ruskai &amp; A. Winter (2013), <i>LIPIcs TQC</i> <b>22</b>, 270–284. &nbsp;
+[24] A. Winter (2016), <i>Comm. Math. Phys.</i> <b>347</b>, 291–313. &nbsp;
+[25] M. Mattila &amp; P. Haukkanen (2018), <i>Special Matrices</i> <b>6</b>, 101–112 (<span class="code">arXiv:1804.03047</span>).
+</div>
 
 </body>
 </html>
@@ -706,7 +774,7 @@ def build_pdf(v2: dict, v3: dict) -> None:
             hdr_rect = pymupdf.Rect(38, 18, mediabox.width - 38, 34)
             page.insert_textbox(
                 hdr_rect,
-                "Cohomological Obstruction Tensor Geometry (COTG v3.0)  |  Zero-Import Lean 4.36.0 & Multi-Agent Audit Monograph",
+                "Cohomological Obstruction Tensor Geometry (COTG)  |  Literal Zero-Axiom Lean 4.36.0 & Adversarial Audit Monograph",
                 fontsize=7.5,
                 color=(0.40, 0.46, 0.52),
                 align=pymupdf.TEXT_ALIGN_LEFT,
@@ -717,7 +785,7 @@ def build_pdf(v2: dict, v3: dict) -> None:
                        color=(0.82, 0.86, 0.90), width=0.5)
         page.insert_textbox(
             ftr_rect,
-            f"receipt_sha256: {sha[:20]}...   |   115 Lean 4.36.0 Declarations   |   Page {pno} / {n_pages}",
+            f"v3_sha256: {sha[:14]}... | v4_sha256: {sha_v4[:14]}... | 161 Literal Zero-Axiom Lean 4.36.0 Decls (142 thm + 19 def) | Page {pno} / {n_pages}",
             fontsize=7.5,
             color=(0.40, 0.46, 0.52),
             align=pymupdf.TEXT_ALIGN_CENTER,
@@ -729,12 +797,12 @@ def build_pdf(v2: dict, v3: dict) -> None:
 
 
 def main() -> None:
-    v2, v3 = load_data()
+    v2, v3, v4 = load_data()
     tex_path = PAPER_DIR / "cotg_v3_monograph.tex"
-    tex_src = build_latex(v2, v3)
+    tex_src = build_latex(v2, v3, v4)
     tex_path.write_text(tex_src, encoding="utf-8")
     print(f"Wrote {tex_path} ({len(tex_src):,} chars)")
-    build_pdf(v2, v3)
+    build_pdf(v2, v3, v4)
 
 
 if __name__ == "__main__":

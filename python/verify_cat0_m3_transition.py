@@ -224,11 +224,158 @@ def main():
     # Also record log2(60)-scaled D_norm Gram eigenvalues on B_2 = Norm(A_5 x A_5)
     eigs_B2_log2_60 = [0.0 if abs(x) < 1e-12 else round(float(x * math.log2(60.0)), 6) for x in eigs_B2]
 
+    # 3c. Explicit audit correction: Norm(C_2 x C_2) has 5 normal subgroups (= M_3, inertia (3,1,1)),
+    #     whereas Norm(C_2 x C_3) and Norm(A_5 x A_5) have 4 normal subgroups (= B_2, inertia (2,0,2)).
+    v4_elems = [(0, 0), (1, 0), (0, 1), (1, 1)]
+    v4_subs = []
+    for r_sub in range(1, 5):
+        for comb in [c for c in __import__("itertools").combinations(v4_elems, r_sub) if (0, 0) in c]:
+            S_v4 = set(comb)
+            if all(((a[0] ^ b[0], a[1] ^ b[1]) in S_v4) for a in S_v4 for b in S_v4):
+                v4_subs.append(frozenset(S_v4))
+    assert len(v4_subs) == 5
+    c6_elems = [(a, b) for a in range(2) for b in range(3)]
+    c6_subs = []
+    for r_sub in range(1, 7):
+        for comb in [c for c in __import__("itertools").combinations(c6_elems, r_sub) if (0, 0) in c]:
+            S_c6 = set(comb)
+            if all((((a[0] + b[0]) % 2, (a[1] + b[1]) % 3) in S_c6) for a in S_c6 for b in S_c6):
+                c6_subs.append(frozenset(S_c6))
+    assert len(c6_subs) == 4
+
+    # 3d. Exhaustive first-principles enumeration of ALL 10 normal subgroups of SL(2,5) x SL(2,5)
+    #     via the 9 x 9 = 81 conjugacy classes of SL(2,5)^2 (order 14,400), verifying:
+    #       - |Norm(SL(2,5)^2)| = 10, orders = [1, 2, 2, 2, 4, 120, 120, 240, 240, 14400];
+    #       - Sylvester inertia of centered Schoenberg matrix B_10 = -1/2 J D_10 J is (5, 1, 4);
+    #       - Global isometric embedding of all 10 normal subgroups (45 pairs) into R^2 x (R x T_3)!
+    sl_classes = gt_sl25.conjugacy_classes()
+    assert len(sl_classes) == 9
+    pair_classes = []
+    pair_class_of = np.zeros((gt_sl25.n, gt_sl25.n), dtype=np.int32)
+    for ca in sl_classes:
+        for cb in sl_classes:
+            pid = len(pair_classes)
+            pts = [(u, v) for u in ca for v in cb]
+            for u, v in pts:
+                pair_class_of[u, v] = pid
+            pair_classes.append(pts)
+    assert len(pair_classes) == 81
+
+    class_prod_mask = [[0] * 81 for _ in range(81)]
+    for p_id in range(81):
+        u0, v0 = pair_classes[p_id][0]
+        for q_id in range(81):
+            msk = 0
+            for u1, v1 in pair_classes[q_id]:
+                w_cls = int(pair_class_of[gt_sl25.mul[u0, u1], gt_sl25.mul[v0, v1]])
+                msk |= (1 << w_cls)
+            class_prod_mask[p_id][q_id] = msk
+
+    id_pc = int(pair_class_of[z0, z0])
+
+    def sl25x2_normal_closure(seed_mask: int) -> int:
+        cur = seed_mask | (1 << id_pc)
+        while True:
+            nxt = cur
+            bits = [idx_b for idx_b in range(81) if (cur >> idx_b) & 1]
+            for b1 in bits:
+                row = class_prod_mask[b1]
+                for b2 in bits:
+                    nxt |= row[b2]
+            if nxt == cur:
+                return cur
+            cur = nxt
+
+    norm_masks_10 = {1 << id_pc}
+    for c_id in range(81):
+        norm_masks_10.add(sl25x2_normal_closure(1 << c_id))
+    while True:
+        added_m = set()
+        mlist = list(norm_masks_10)
+        for idx_a in range(len(mlist)):
+            for idx_b in range(idx_a + 1, len(mlist)):
+                jm = sl25x2_normal_closure(mlist[idx_a] | mlist[idx_b])
+                if jm not in norm_masks_10:
+                    added_m.add(jm)
+        if not added_m:
+            break
+        norm_masks_10.update(added_m)
+
+    def mask_ord(m_val: int) -> int:
+        return sum(len(pair_classes[idx_c]) for idx_c in range(81) if (m_val >> idx_c) & 1)
+
+    norm_list_10 = sorted(norm_masks_10, key=lambda m_val: (mask_ord(m_val), m_val))
+    orders_10 = [mask_ord(m_val) for m_val in norm_list_10]
+    assert len(norm_list_10) == 10 and orders_10 == [1, 2, 2, 2, 4, 120, 120, 240, 240, 14400]
+
+    D_full10 = np.zeros((10, 10), dtype=np.float64)
+    for i in range(10):
+        for j in range(10):
+            meet_m = norm_list_10[i] & norm_list_10[j]
+            join_m = sl25x2_normal_closure(norm_list_10[i] | norm_list_10[j])
+            assert mask_ord(join_m) * mask_ord(meet_m) == orders_10[i] * orders_10[j]
+            D_full10[i, j] = math.log2(mask_ord(join_m)) - math.log2(mask_ord(meet_m))
+
+    eigs_full10 = centered_gram_eigs(D_full10)
+    inertia_full10 = [
+        int(np.sum(eigs_full10 > 1e-9)),
+        int(np.sum(eigs_full10 < -1e-9)),
+        int(np.sum(np.abs(eigs_full10) <= 1e-9)),
+    ]
+    assert inertia_full10 == [5, 1, 4]
+
+    # Exact isometric embedding of all 10 normal subgroups into R^2 x (R x T_3):
+    pc_zl = int(pair_class_of[z1, z0])
+    pc_zr = int(pair_class_of[z0, z1])
+    pc_zd = int(pair_class_of[z1, z1])
+    non_z = next(g for g in range(gt_sl25.n) if g not in Z_sl25)
+    pc_ql = int(pair_class_of[non_z, z0])
+    pc_qr = int(pair_class_of[z0, non_z])
+    rt_s = math.sqrt(math.log2(60.0))
+    s2h = math.sqrt(0.5)
+    emb_full10 = []
+    for m_val in norm_list_10:
+        x_c = rt_s if ((m_val >> pc_ql) & 1) else 0.0
+        y_c = rt_s if ((m_val >> pc_qr) & 1) else 0.0
+        zl_b = bool((m_val >> pc_zl) & 1)
+        zr_b = bool((m_val >> pc_zr) & 1)
+        zd_b = bool((m_val >> pc_zd) & 1)
+        if not zl_b and not zr_b and not zd_b:
+            ob_c = (-s2h, -1)
+        elif zl_b and not zr_b and not zd_b:
+            ob_c = (0.0, 0)
+        elif not zl_b and zr_b and not zd_b:
+            ob_c = (0.0, 1)
+        elif not zl_b and not zr_b and zd_b:
+            ob_c = (0.0, 2)
+        else:
+            ob_c = (+s2h, -1)
+        emb_full10.append((x_c, y_c, ob_c))
+
+    full10_max_err = max(
+        abs(
+            ((emb_full10[i][0] - emb_full10[j][0]) ** 2
+             + (emb_full10[i][1] - emb_full10[j][1]) ** 2
+             + open_book_dist_sq(emb_full10[i][2], emb_full10[j][2]))
+            - D_full10[i, j]
+        )
+        for i in range(10)
+        for j in range(10)
+    )
+    assert full10_max_err < 1e-12
+
     out = {
         "a5x2_distinct_normal_subgroup_orders": unique_orders,
-        "a5x2_normal_lattice_isomorphic_to": "B_2 (4 normal subgroups: {1}, A_5x1, 1xA_5, A_5xA_5)",
-        "sl25x2_central_normal_subgroups": "M_3 diamond sublattice (5 central subgroups: {1}, Z_left, Z_right, Z_diag, Z_2xZ_2; exact isometric sublattice of Norm(SL(2,5)^2))",
-        "phase_transition_classification": "Euclidean Flat (B_2 -> R^2) -> Branched Non-Euclidean CAT(0) Open Book (M_3 -> R x T_3, non-embeddable in any Hilbert flat H)",
+        "a5x2_normal_lattice_isomorphic_to": "B_2 (4 normal subgroups: {1}, A_5x1, 1xA_5, A_5xA_5; note Norm(C_2xC_3) ~= B_2 has 4 elements whereas Norm(C_2xC_2) ~= M_3 has 5 elements)",
+        "norm_c2xc2_cardinality_is_5_M3": len(v4_subs),
+        "norm_c2xc3_cardinality_is_4_B2": len(c6_subs),
+        "sl25x2_full_normal_lattice_count": len(norm_list_10),
+        "sl25x2_full_normal_subgroup_orders": orders_10,
+        "sl25x2_full_schoenberg_inertia_pos_neg_zero": inertia_full10,
+        "sl25x2_full_gram_eigenvalues": [0.0 if abs(x) < 1e-12 else round(float(x), 6) for x in sorted(eigs_full10)],
+        "sl25x2_full_R2xRxT3_isometry_max_err": float(f"{full10_max_err:.3e}"),
+        "sl25x2_central_normal_subgroups": "M_3 diamond sublattice (5 central subgroups: {1}, Z_left, Z_right, Z_diag, Z_2xZ_2; exact isometric sublattice of 10-element Norm(SL(2,5)^2))",
+        "phase_transition_classification": "Euclidean Flat (B_2 -> R^2) -> Branched Non-Euclidean CAT(0) Product (10-elt Norm(SL(2,5)^2) -> R^2 x (R x T_3) with inertia (5,1,4); 5-elt central M_3 -> R x T_3 with inertia (3,1,1))",
         "berg_nikolaev_raw_B2_lhs": bn_raw_lhs,
         "berg_nikolaev_raw_B2_rhs": bn_raw_rhs,
         "berg_nikolaev_sqrt_B2_lhs": bn_sqrt_lhs,
@@ -251,7 +398,7 @@ def main():
 
     # Left panel: Gram eigenvalues of (B_2, sqrt(d)) vs (M_3, sqrt(d))
     ax1.bar(np.arange(4) - 0.18, sorted(eigs_B2), width=0.34, color="#2ca02c", label=r"$\mathrm{Norm}(A_5^2)\cong B_2$ (all $\lambda \geq 0$, Euclidean flat $\mathbb{R}^2$)")
-    ax1.bar(np.arange(5) + 0.18, sorted(eigs_M3), width=0.34, color="#d62728", label=r"$\mathrm{Center}(\mathrm{SL}(2,5)^2)\cong M_3$ ($\lambda_{\min}=-1/5$: $\not\hookrightarrow\mathcal{H}$, $\hookrightarrow \mathbb{R}\times T_3$)")
+    ax1.bar(np.arange(5) + 0.18, sorted(eigs_M3), width=0.34, color="#d62728", label=r"$\mathrm{Center}(\mathrm{SL}(2,5)^2)\cong M_3$ ($\lambda_{\min}=-1/5;\ \not\hookrightarrow\mathcal{H}$, $\hookrightarrow \mathbb{R}\times T_3$)")
     ax1.axhline(0.0, color="black", linewidth=1.1)
     ax1.set_xlabel("Centered Schoenberg Gram Eigenvalue Index")
     ax1.set_ylabel(r"Eigenvalue $\lambda_i$ of $G = -\frac{1}{2} J D J$")
@@ -271,11 +418,13 @@ def main():
     bars = ax2.bar(np.arange(4), vals, color=cols, alpha=0.88)
     ax2.axhline(0.0, color="black", linewidth=1.1)
     for bar, v in zip(bars, vals):
-        ax2.text(bar.get_x() + bar.get_width() / 2, v + (0.35 if v >= 0 else -0.9), f"{v:+.2f}", ha="center", fontweight="bold", fontsize=9)
+        y_txt = max(v, 0.0) + 0.35 if v >= -0.2 else v - 0.9
+        lbl = "+0.00" if abs(v) < 1e-12 else ("-0.00" if -0.005 < v < 0 else f"{v:+.2f}")
+        ax2.text(bar.get_x() + bar.get_width() / 2, y_txt, lbl, ha="center", fontweight="bold", fontsize=9)
     ax2.set_xticks(np.arange(4))
     ax2.set_xticklabels(categories, fontsize=8.3)
     ax2.set_ylabel("Obstruction Value (> 0 = Violated)")
-    ax2.set_title(r"(b) Euclidean Flat ($B_2$) $\to$ Branched CAT(0) Open Book ($M_3 \hookrightarrow \mathbb{R}\times T_3$)")
+    ax2.set_title(r"(b) Flat $B_2 \hookrightarrow \mathbb{R}^2$ vs. Branched CAT(0) $M_3 \hookrightarrow \mathbb{R}\times T_3$", fontsize=9.8)
     ax2.grid(True, alpha=0.25)
 
     plt.tight_layout()

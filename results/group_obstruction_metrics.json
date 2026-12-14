@@ -7,6 +7,7 @@
       "quotient_order": 4,
       "cover_commutator_order": 2,
       "cover_is_perfect": false,
+      "is_stem_extension": true,
       "cocycle_audit": {
         "quotient_order": 4,
         "center_order": 2,
@@ -152,6 +153,7 @@
       "quotient_order": 9,
       "cover_commutator_order": 3,
       "cover_is_perfect": false,
+      "is_stem_extension": true,
       "cocycle_audit": {
         "quotient_order": 9,
         "center_order": 3,
@@ -366,6 +368,7 @@
       "quotient_order": 24,
       "cover_commutator_order": 24,
       "cover_is_perfect": false,
+      "is_stem_extension": true,
       "cocycle_audit": {
         "quotient_order": 24,
         "center_order": 2,
@@ -514,6 +517,7 @@
       "quotient_order": 60,
       "cover_commutator_order": 120,
       "cover_is_perfect": true,
+      "is_stem_extension": true,
       "cocycle_audit": {
         "quotient_order": 60,
         "center_order": 2,
@@ -663,6 +667,7 @@
       "quotient_order": 168,
       "cover_commutator_order": 336,
       "cover_is_perfect": true,
+      "is_stem_extension": true,
       "cocycle_audit": {
         "quotient_order": 168,
         "center_order": 2,
@@ -814,6 +819,7 @@
       "quotient_order": 504,
       "cover_commutator_order": 504,
       "cover_is_perfect": true,
+      "is_stem_extension": true,
       "cocycle_audit": {
         "quotient_order": 504,
         "center_order": 1,
@@ -899,6 +905,7 @@
       "quotient_order": 360,
       "cover_commutator_order": 720,
       "cover_is_perfect": true,
+      "is_stem_extension": true,
       "cocycle_audit": {
         "quotient_order": 360,
         "center_order": 2,
@@ -1052,6 +1059,7 @@
       "quotient_order": 360,
       "cover_commutator_order": 1080,
       "cover_is_perfect": true,
+      "is_stem_extension": true,
       "cocycle_audit": {
         "quotient_order": 360,
         "center_order": 3,
@@ -1272,6 +1280,7 @@
       "quotient_order": 660,
       "cover_commutator_order": 1320,
       "cover_is_perfect": true,
+      "is_stem_extension": true,
       "cocycle_audit": {
         "quotient_order": 660,
         "center_order": 2,
@@ -1427,6 +1436,7 @@
       "quotient_order": 360,
       "cover_commutator_order": 2160,
       "cover_is_perfect": true,
+      "is_stem_extension": true,
       "cocycle_audit": {
         "quotient_order": 360,
         "center_order": 6,
@@ -1808,6 +1818,7 @@
       "quotient_order": 1092,
       "cover_commutator_order": 2184,
       "cover_is_perfect": true,
+      "is_stem_extension": true,
       "cocycle_audit": {
         "quotient_order": 1092,
         "center_order": 2,
@@ -2136,6 +2147,18 @@
       "ingleton_bits": -0.093109,
       "all_elements_verified_even_in_A7": true
     }
+  },
+  "non_stem_extension_counterexample": {
+    "extension": "1 -> C_4 -> (C_4 o D_8) -> V_4 -> 1",
+    "cover_order": 16,
+    "center_order": 4,
+    "commutator_order": 2,
+    "is_stem_extension": false,
+    "faithful_central_char_order": 4,
+    "induced_cohomology_order_m": 2,
+    "irrep_degree_d": 2,
+    "central_char_order_divides_d": false,
+    "cohomology_order_m_divides_d": true
   },
   "twisted_algebra_center_audit": {
     "V4_Q8_untwisted_center_dim": 4,

@@ -22,9 +22,9 @@ from verify_group_obstruction_metrics import FiniteGroupTable, build_q8, build_s
 
 class TestCOTGArtifacts(unittest.TestCase):
     def test_lean_static_hygiene(self):
-        """Zero sorry, zero admit, zero custom axiom, zero native_decide across all 10 .lean files."""
+        """Zero sorry, zero admit, zero custom axiom, zero native_decide across all 12 .lean files."""
         lean_files = sorted(LEAN_DIR.glob("*.lean"))
-        self.assertGreaterEqual(len(lean_files), 10)
+        self.assertEqual(len(lean_files), 12)
         forbidden = [
             (r"\bsorry\b", "sorry"),
             (r"\badmit\b", "admit"),
@@ -208,6 +208,12 @@ class TestCOTGArtifacts(unittest.TestCase):
         self.assertLess(min(d["gram_eigenvalues_sqrt_M3"]), -0.1)
         self.assertLessEqual(d["berg_nikolaev_sqrt_M3_max_margin_all_625_quads"], 1e-12)
         self.assertLess(d["m3_open_book_RxT3_isometry_max_err"], 1e-12)
+        self.assertEqual(d["norm_c2xc2_cardinality_is_5_M3"], 5)
+        self.assertEqual(d["norm_c2xc3_cardinality_is_4_B2"], 4)
+        self.assertEqual(d["sl25x2_full_normal_lattice_count"], 10)
+        self.assertEqual(d["sl25x2_full_normal_subgroup_orders"], [1, 2, 2, 2, 4, 120, 120, 240, 240, 14400])
+        self.assertEqual(d["sl25x2_full_schoenberg_inertia_pos_neg_zero"], [5, 1, 4])
+        self.assertLess(d["sl25x2_full_R2xRxT3_isometry_max_err"], 1e-12)
 
         # Live computation of centered Schoenberg Gram matrices, +12 witness, and R x T_3 isometry
         D_B2 = np.array([[0, 1, 1, 2], [1, 0, 2, 1], [1, 2, 0, 1], [2, 1, 1, 0]], dtype=float)
@@ -240,19 +246,123 @@ class TestCOTGArtifacts(unittest.TestCase):
                             1e-12,
                         )
 
-    def test_lean4_115_declarations_and_receipt(self):
-        """Verify archived Lean 4.36.0 receipt covers all 115 audited declarations with only core axioms."""
+    def test_lean4_161_literal_zero_axiom_declarations_and_receipt(self):
+        """Verify archived Lean 4.36.0 receipt covers all 161 audited declarations with LITERAL zero axioms ([])."""
         receipt = (ROOT / "results" / "lean4_build_and_axioms.txt").read_text(encoding="utf-8")
         self.assertIn("exit_code: 0", receipt)
-        allowed = {"propext", "Classical.choice", "Quot.sound"}
+        self.assertNotIn("depends on axioms:", receipt)
         decl_lines = [ln for ln in receipt.splitlines() if ln.startswith("'COTG.")]
-        self.assertEqual(len(decl_lines), 115)
+        self.assertEqual(len(decl_lines), 161)
         for ln in decl_lines:
-            if "depends on axioms:" in ln:
-                m = re.search(r"\[([^\]]+)\]", ln)
-                self.assertIsNotNone(m, ln)
-                axioms = {a.strip() for a in m.group(1).split(",")}
-                self.assertTrue(axioms.issubset(allowed), f"Disallowed axiom in: {ln}")
+            self.assertTrue(
+                ln.endswith("does not depend on any axioms"),
+                f"Non-zero axiom dependency detected in: {ln}",
+            )
+        # Verify exact suite-wide public theorem/def/abbrev declaration count (356 + 319 + 13 = 688)
+        top_pat = re.compile(r"^(theorem|def|abbrev)\s+([A-Za-z0-9_.']+)", re.M)
+        counts = {"theorem": 0, "def": 0, "abbrev": 0}
+        for fp in sorted((ROOT / "lean").glob("*.lean")):
+            if fp.name == "AuditAll.lean":
+                continue
+            txt = fp.read_text(encoding="utf-8")
+            txt = re.sub(r"/-.*?-/", "", txt, flags=re.S)
+            txt = re.sub(r"--.*$", "", txt, flags=re.M)
+            for m in top_pat.finditer(txt):
+                counts[m.group(1)] += 1
+        self.assertEqual(counts, {"theorem": 356, "def": 319, "abbrev": 13})
+        self.assertEqual(sum(counts.values()), 688)
+
+    def test_stem_extension_and_non_stem_counterexample(self):
+        """Verify explicit stem-extension checks Z <= [H, H] and the C_4 o D_8 non-stem counterexample."""
+        from verify_group_obstruction_metrics import verify_non_stem_c4_d8_counterexample
+
+        data = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
+        for gname, g in data["groups"].items():
+            self.assertTrue(g.get("is_stem_extension"), f"Expected stem extension for {gname}")
+        ns = data["non_stem_extension_counterexample"]
+        ns_live = verify_non_stem_c4_d8_counterexample()
+        self.assertEqual(ns, ns_live)
+        self.assertEqual(ns["cover_order"], 16)
+        self.assertEqual(ns["center_order"], 4)
+        self.assertEqual(ns["commutator_order"], 2)
+        self.assertFalse(ns["is_stem_extension"])
+        self.assertEqual(ns["faithful_central_char_order"], 4)
+        self.assertEqual(ns["induced_cohomology_order_m"], 2)
+        self.assertEqual(ns["irrep_degree_d"], 2)
+        self.assertFalse(ns["central_char_order_divides_d"])
+        self.assertTrue(ns["cohomology_order_m_divides_d"])
+
+    def test_v4_post_audit_extensions_and_sha256(self):
+        """Verify deterministic SHA-256 receipt and mathematical invariants of cotg_v4_audit_extensions.json."""
+        import hashlib
+
+        v4_path = ROOT / "results" / "cotg_v4_audit_extensions.json"
+        self.assertTrue(v4_path.exists())
+        d = json.loads(v4_path.read_text(encoding="utf-8"))
+        saved_sha = d["receipt_sha256"]
+        payload = {k: v for k, v in d.items() if k != "receipt_sha256"}
+        recomputed = hashlib.sha256(
+            json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
+        self.assertEqual(saved_sha, recomputed)
+
+        self.assertEqual(d["section1_rank2_ennola_polynomial"]["degree"], 11)
+        sl34 = d["section2_integer_class_algebra_and_mobius"]["f4_exact_integer_handle_operators"]["SL(3,4)"]
+        self.assertEqual(sl34["group_order"], 60480)
+        self.assertEqual(sl34["dS4"], 28694400)
+        mob6 = d["section2_integer_class_algebra_and_mobius"]["universal_6A6_cyclic_center_mobius"]
+        self.assertEqual(mob6["6"]["sector_S4"], 44064)
+        q8c2 = d["section2_integer_class_algebra_and_mobius"]["non_cyclic_Q8xC2_control"]
+        self.assertEqual(q8c2["group_order"], 16)
+        self.assertTrue(q8c2["inequivalent_same_order_sectors"])
+
+        sieve_map = {r["sector"]: r["count_with_div_N"] for r in d["section3_sieve_and_single_crossing"]["sieve_witness_audit"]}
+        self.assertEqual(sieve_map["2.PSL(2,11)"], 1)
+        self.assertEqual(sieve_map["2.PSL(2,13)"], 1)
+        self.assertEqual(sieve_map["2.A_6 (ambiguous)"], 2)
+        self.assertEqual(sieve_map["3.A_6 (ambiguous)"], 3)
+
+        inert = d["section4_subspace_mobius_and_mod4_inertia"]["f2_subspace_mod4_inertia_table_n_1_to_8"]
+        self.assertEqual([r["n_pos_minus_n_neg"] for r in inert], [1, 2, 1, -6, 1, 218, 1, -27558])
+        for r in inert:
+            self.assertEqual(r["neg_strictly_exceeds_pos"], r["n"] % 4 == 0)
+
+        a7m = d["section5_a7_magic_strengthened_hierarchy"]
+        self.assertEqual(a7m["canonical_crt_basis"]["rank_rho_E"], 64)
+        self.assertEqual(a7m["canonical_crt_basis"]["lambda_max_fraction"], "73/2520")
+        self.assertEqual(a7m["universal_crt_weyl_pauli_bounds"]["extremal_coset_bijection_min_rank"], 10)
+        self.assertEqual(a7m["encoding_scope_contrasts"]["zero_padded_46_qubit_comp_fidelity_cap"], "256/315")
+        self.assertEqual(a7m["encoding_scope_contrasts"]["zero_padded_46_qubit_min_fidelity_gap"], "59/315")
+
+        des = d["section6_exact_number_field_t_designs"]
+        self.assertTrue(des["zero_float_arithmetic"])
+        self.assertEqual(des["2A5_12rays_CP1"]["exact_t_design"], 5)
+        self.assertEqual(des["3A6_45rays_CP2"]["exact_t_design"], 3)
+        self.assertEqual(des["3A6_36rays_CP2"]["exact_t_design"], 3)
+
+        snf = d["section8_sl3_2_snf_and_whitehead_collapse"]
+        self.assertTrue(snf["d1_torsion_free"])
+        self.assertTrue(snf["d2_torsion_free"])
+        self.assertEqual((snf["d1_snf_rank"], snf["d2_snf_rank"]), (76, 147))
+        self.assertEqual(snf["whitehead_elementary_collapses_count"], 189)
+
+    def test_errata_regression_guards(self):
+        """Ensure historical degree-10 Ennola typo and B_2 = Norm(C_2 x C_2) typo never recur anywhere in repo."""
+        forbidden_substrings = [
+            "- 33q^2 - 18q - 13",
+            "− 33q² − 18q − 13",
+            "B_2 = Norm(C_2 x C_2)",
+            "B_2 = \\mathrm{Norm}(C_2\\times C_2)",
+            "B_2 = \\mathrm{Norm}(C_2 \\times C_2)",
+            "B₂ = Norm(C₂ × C₂)",
+        ]
+        for ext in ("*.md", "*.tex", "*.py", "*.lean"):
+            for fp in ROOT.rglob(ext):
+                if ".lake" in fp.parts or ".git" in fp.parts or fp.name == "test_cotg_all.py":
+                    continue
+                txt = fp.read_text(encoding="utf-8", errors="ignore")
+                for bad in forbidden_substrings:
+                    self.assertNotIn(bad, txt, f"Historical erratum '{bad}' recurred in {fp.relative_to(ROOT)}")
 
     def test_v3_live_recomputation_and_receipt_sha256(self):
         """Live execution of ALL 4 v3.0 stages and exact bit-for-bit verification of receipt_sha256."""
@@ -363,6 +473,8 @@ class TestCOTGArtifacts(unittest.TestCase):
                 for sp in secret_pats:
                     self.assertIsNone(re.search(sp, txt), f"Secret match in {fp}")
                 self.assertIsNone(user_pat.search(txt), f"User/local path leak in {fp}")
+        pyc_files = [fp for fp in ROOT.rglob("*.pyc") if ".lake" not in fp.parts and ".git" not in fp.parts]
+        self.assertEqual(pyc_files, [], f"Found stray .pyc bytecode files embedding local paths: {pyc_files}")
 
 
 if __name__ == "__main__":
